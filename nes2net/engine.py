@@ -45,8 +45,9 @@ class EpochSampler(torch.utils.data.Sampler):
     The sampler is iterated in the main process, so this works with persistent DataLoader workers.
     """
 
-    def __init__(self, n: int, seed: int):
+    def __init__(self, n: int, seed: int, rank: int = 0, world: int = 1):
         self.n, self.seed, self.epoch, self.skip = n, int(seed), 1, 0
+        self.rank, self.world = rank, world     # DDP: deal the same order round-robin to the ranks
 
     def set_epoch(self, epoch: int, skip: int = 0):
         self.epoch, self.skip = int(epoch), int(skip)
@@ -57,10 +58,12 @@ class EpochSampler(torch.utils.data.Sampler):
         return torch.randperm(self.n, generator=g).tolist()
 
     def __iter__(self):
-        return iter(self.order(self.epoch)[self.skip:])
+        rest = self.order(self.epoch)[self.skip:]
+        per = len(rest) // self.world
+        return iter(rest[self.rank:per * self.world:self.world])
 
     def __len__(self):
-        return self.n - self.skip
+        return (self.n - self.skip) // self.world
 
 
 class _SeededAug(torch.utils.data.Dataset):
@@ -177,7 +180,9 @@ def write_scores(scores: dict, path: str):
 @torch.no_grad()
 def val_loss(model, loader, crit, device, amp=True, return_eer=False):
     """Exact weighted-CE loss over the full loader (invariant to batching/class order).
-    With return_eer=True also returns the EER (%) of logit[:, 1]."""
+    With return_eer=True also returns the EER (%) of logit[:, 1].
+    Under DDP each rank scores its shard of the loader; sums and scores are combined across ranks."""
+    from . import ddp
     model.eval()
     w = getattr(crit, 'weight', None)
     crit_sum = nn.CrossEntropyLoss(weight=w, reduction='sum') if isinstance(crit, nn.CrossEntropyLoss) else None
@@ -195,10 +200,15 @@ def val_loss(model, loader, crit, device, amp=True, return_eer=False):
             denom += float(x.size(0))
         if return_eer:
             S.append(out[:, 1].float().cpu()); Y.append(y.cpu())
+    tot, denom = ddp.all_reduce_sum(tot, denom, device=device)
     loss = tot / max(denom, 1e-12)
     if not return_eer:
         return loss
-    s, yy = torch.cat(S).numpy(), torch.cat(Y).numpy()
+    s = torch.cat(S).numpy() if S else np.zeros(0, np.float32)
+    yy = torch.cat(Y).numpy() if Y else np.zeros(0, np.int64)
+    if ddp.active():
+        parts = ddp.gather_objects((s, yy))
+        s, yy = np.concatenate([a for a, _ in parts]), np.concatenate([b for _, b in parts])
     eer = 100 * compute_eer(s[yy == 1], s[yy == 0])[0] if (yy == 1).any() and (yy == 0).any() else float('nan')
     return loss, eer
 
@@ -228,6 +238,19 @@ def _prune(out_dir, hist, keep_k):
             os.remove(f)
 
 
+class _NullLogger:
+    """RunLogger stand-in for DDP ranks > 0 (only rank 0 writes logs / metrics)."""
+
+    def info(self, *a, **k):
+        pass
+
+    def metric(self, *a, **k):
+        pass
+
+    def close(self):
+        pass
+
+
 def train(model, train_items, dev_items, out_dir, epochs=100, lr=1e-6, wd=1e-4, bs=12,
           algo=4, val_aug=True, device='cuda', amp=True, accum=1, workers=4,
           time_budget_h: float | None = None, log=None, resume: bool = True,
@@ -252,7 +275,16 @@ def train(model, train_items, dev_items, out_dir, epochs=100, lr=1e-6, wd=1e-4, 
     data-loading share, GPU memory and epoch ETA -> console + out_dir/train.log; the same values
     plus per-epoch val loss / val EER go to out_dir/metrics.jsonl and TensorBoard (out_dir/tb).
     ``log`` (a callable) is kept for backward compatibility and receives the text lines too.
+
+    Multi-GPU: when a torch.distributed process group is initialised (see nes2net/ddp.py), each rank
+    takes bs / world utterances of every global batch (same utterances per step as on one GPU),
+    BatchNorm is synchronised, the weighted CE is normalised over the global batch, validation is
+    sharded, and only rank 0 writes files / logs / calls on_save.
     """
+    from . import ddp
+    rank, world, main = ddp.rank(), ddp.world(), ddp.is_main()
+    assert bs % world == 0, f'global batch {bs} must be divisible by the number of GPUs ({world})'
+    bs_local = bs // world
     os.makedirs(out_dir, exist_ok=True)
     if device.startswith('cuda'):
         # fixed 64,600-sample inputs -> let cuDNN pick the fastest conv kernels; TF32 matmuls on Ampere+
@@ -260,35 +292,49 @@ def train(model, train_items, dev_items, out_dir, epochs=100, lr=1e-6, wd=1e-4, 
         torch.backends.cuda.matmul.allow_tf32 = True
         torch.backends.cudnn.allow_tf32 = True
     eval_bs = eval_bs or bs           # validation is forward-only: a larger batch keeps the GPU busy
-    R = RunLogger(out_dir, tb=tb)
+    R = RunLogger(out_dir, tb=tb) if main else _NullLogger()
     _ext = log
 
     def log(msg):
+        if not main:
+            return
         R.info(msg)
         if _ext is not None:
             _ext(msg)
     model.to(device)
+    if world > 1 and device.startswith('cuda'):
+        model = nn.SyncBatchNorm.convert_sync_batchnorm(model)      # BN statistics over the global batch
     opt = torch.optim.Adam([p for p in model.parameters() if p.requires_grad], lr=lr, weight_decay=wd)
     scaler = torch.amp.GradScaler('cuda', enabled=amp and device.startswith('cuda'))
     crit = weighted_ce(device)
+    crit_sum = nn.CrossEntropyLoss(weight=crit.weight, reduction='sum')
     shuffle_seed = int(torch.randint(0, 2 ** 31 - 1, (1,)).item())      # follows the global torch seed
-    sampler = EpochSampler(len(train_items), shuffle_seed)
-    tr = _loader(train_items, bs, algo=algo, shuffle=True, workers=workers, drop_last=True, sampler=sampler)
+    sampler = EpochSampler(len(train_items), shuffle_seed, rank, world)
+    tr = _loader(train_items, bs_local, algo=algo, shuffle=True, workers=workers, drop_last=True, sampler=sampler)
     steps = len(train_items) // bs                                      # full epoch, drop_last
-    dv0 = _loader(dev_items, eval_bs, algo=0, workers=workers)
+    shard = (lambda n: ddp.ShardSampler(n)) if world > 1 else (lambda n: None)
+    dv0 = _loader(dev_items, eval_bs, algo=0, workers=workers, sampler=shard(len(dev_items)))
     if val_aug and algo and val_aug_cache:
-        build_aug_cache(dev_items, val_aug_cache, algo=algo, seed=val_aug_seed, workers=workers, log=log)
+        if main:
+            build_aug_cache(dev_items, val_aug_cache, algo=algo, seed=val_aug_seed, workers=workers, log=log)
+        ddp.barrier()
         extra = {'prefetch_factor': 4} if workers > 0 else {}
         dv1 = DataLoader(CachedWaves(val_aug_cache), batch_size=eval_bs, num_workers=workers,
+                         sampler=shard(len(dev_items)),
                          pin_memory=torch.cuda.is_available(), persistent_workers=workers > 0, **extra)
     else:
-        dv1 = _loader(dev_items, eval_bs, algo=algo, workers=workers) if val_aug and algo else None
+        dv1 = (_loader(dev_items, eval_bs, algo=algo, workers=workers, sampler=shard(len(dev_items)))
+               if val_aug and algo else None)
     best0 = best1 = best_eer = math.inf
     hist, start_ep, start_step, carry = [], 1, 0, (0.0, 0)
     exact_resume = True
     state_path = os.path.join(out_dir, 'last_state.pth')
 
     def save_state(ep, step, run, n):
+        if world > 1:                          # every rank calls this at the same points: store the
+            run, n = ddp.all_reduce_sum(run, n, device=device)   # global running loss, not rank 0's
+        if not main:
+            return
         tmp = state_path + '.tmp'
         torch.save({'model': model.state_dict(), 'opt': opt.state_dict(), 'scaler': scaler.state_dict(),
                     'epoch': ep, 'step': step, 'run': run, 'n': n, 'best0': best0, 'best1': best1,
@@ -310,9 +356,21 @@ def train(model, train_items, dev_items, out_dir, epochs=100, lr=1e-6, wd=1e-4, 
             start_ep = st['epoch'] + 1
         else:                                    # saved mid-epoch
             start_ep, start_step, carry = st['epoch'], st['step'], (st['run'], st['n'])
+            if rank:
+                carry = (0.0, 0)               # the saved running loss is already the global sum
         log(f'resumed from {state_path}: epoch {start_ep}, step {start_step}'
             + ('' if exact or not start_step else ' (state has no shuffle seed: remaining steps use a new shuffle)'))
         R.metric('resume', epoch=start_ep, step=start_step)
+    if world > 1:
+        # identical weights on every rank (all loaded the same file / same init), then wrap; the
+        # other ranks get their own RNG stream so RawBoost noise differs between GPUs
+        if rank:
+            torch.manual_seed(int(torch.randint(0, 2 ** 31 - 1, (1,)).item()) + 7919 * rank)
+        dev_idx = torch.device(device).index
+        net = nn.parallel.DistributedDataParallel(model, device_ids=[dev_idx] if dev_idx is not None else None,
+                                                  static_graph=_grad_ckpt_on(model))
+    else:
+        net = model
 
     n_par = sum(p.numel() for p in model.parameters())
     n_tr = sum(p.numel() for p in model.parameters() if p.requires_grad)
@@ -320,13 +378,15 @@ def train(model, train_items, dev_items, out_dir, epochs=100, lr=1e-6, wd=1e-4, 
         f'train {len(train_items)} / dev {len(dev_items)} utts, lr {lr:g}, RawBoost algo {algo}, '
         f'params {n_par / 1e6:.1f}M ({n_tr / 1e6:.1f}M trainable), device {device}'
         f'{" (" + torch.cuda.get_device_name(0) + ")" if device.startswith("cuda") else ""}, amp {amp}, '
-        f'workers {workers}, eval_bs {eval_bs}, grad_ckpt {_grad_ckpt_on(model)}, attn {_attn_impl(model)}')
+        f'workers {workers}, eval_bs {eval_bs}, grad_ckpt {_grad_ckpt_on(model)}, attn {_attn_impl(model)}'
+        + (f', DDP {world} GPUs x {bs_local} utts' if world > 1 else ''))
     R.metric('start', lr=lr, bs=bs, accum=accum, algo=algo, steps_per_epoch=steps, n_train=len(train_items),
              n_dev=len(dev_items), params_m=n_par / 1e6, trainable_m=n_tr / 1e6)
     t0 = time.time()
-    out_of_time = lambda: bool(time_budget_h) and (time.time() - t0) / 3600 > time_budget_h
+    out_of_time = lambda: ddp.any_true(bool(time_budget_h) and (time.time() - t0) / 3600 > time_budget_h,
+                                       device=device)
     for ep in range(start_ep, epochs + 1):
-        model.train(); te = time.time()
+        net.train(); te = time.time()
         run, n = carry if ep == start_ep else (0.0, 0)
         skip = start_step if ep == start_ep else 0
         sampler.set_epoch(ep, skip * bs if exact_resume else 0)
@@ -340,12 +400,22 @@ def train(model, train_items, dev_items, out_dir, epochs=100, lr=1e-6, wd=1e-4, 
             w_data += time.time() - t_fetch                       # time spent waiting for the DataLoader
             x, y = x.to(device, non_blocking=True), torch.as_tensor(y).long().to(device)
             with torch.autocast('cuda', dtype=torch.float16, enabled=amp and device.startswith('cuda')):
-                out = model(x)
-            loss = crit(out.float(), y) / accum
+                out = net(x)
+            if world > 1:
+                # weighted mean over the GLOBAL batch: sum_i w_i l_i / sum_i w_i across ranks; DDP then
+                # averages gradients over ranks, hence the factor world
+                s_loc = crit_sum(out.float(), y)
+                tot = torch.stack([crit.weight[y].sum(), s_loc.detach()])
+                torch.distributed.all_reduce(tot)                          # [sum w, sum w*l] over ranks
+                loss = s_loc * world / tot[0].clamp_min(1e-12) / accum
+                li = (tot[1] / tot[0].clamp_min(1e-12)).item()             # global-batch loss, as on 1 GPU
+            else:
+                loss = crit(out.float(), y) / accum
             scaler.scale(loss).backward()
             if (step + 1) % accum == 0:
                 scaler.step(opt); scaler.update(); opt.zero_grad(set_to_none=True)
-            li = loss.item() * accum
+            if world == 1:
+                li = loss.item() * accum
             run += li * x.size(0); n += x.size(0)
             w_loss += li * x.size(0); w_n += x.size(0)
             if not math.isfinite(li):
@@ -358,7 +428,7 @@ def train(model, train_items, dev_items, out_dir, epochs=100, lr=1e-6, wd=1e-4, 
                 rate = (done - skip) / max(time.time() - te, 1e-9)
                 eta = (total - done) / max(rate, 1e-9)
                 m = dict(epoch=ep, step=done, steps=total, loss=w_loss / max(w_n, 1), loss_epoch=run / max(n, 1),
-                         lr=opt.param_groups[0]['lr'], utt_per_s=w_n / max(wt, 1e-9),
+                         lr=opt.param_groups[0]['lr'], utt_per_s=world * w_n / max(wt, 1e-9),
                          data_frac=w_data / max(wt, 1e-9), amp_scale=scaler.get_scale() if scaler.is_enabled() else 1.0,
                          eta_epoch_min=eta / 60, elapsed_h=(time.time() - t0) / 3600, **gpu_mem_gb())
                 log(f"ep {ep} {done}/{total} | loss {m['loss']:.4f} (ep avg {m['loss_epoch']:.4f}) | "
@@ -377,6 +447,8 @@ def train(model, train_items, dev_items, out_dir, epochs=100, lr=1e-6, wd=1e-4, 
             log(f'time budget reached mid-epoch {ep} (step {step + 1}/{steps}); state saved, rerun to resume')
             R.metric('stop', epoch=ep, step=step + 1, reason='time_budget'); R.close()
             return hist
+        if world > 1:
+            run, n = ddp.all_reduce_sum(run, n, device=device)
         t_train = time.time() - te; tv = time.time()
         l0, e0 = val_loss(model, dv0, crit, device, amp, return_eer=True)
         l1, e1 = val_loss(model, dv1, crit, device, amp, return_eer=True) if dv1 is not None else (float('nan'),) * 2
@@ -384,11 +456,12 @@ def train(model, train_items, dev_items, out_dir, epochs=100, lr=1e-6, wd=1e-4, 
         save = False
         if l0 <= best0: best0, save = l0, True
         if dv1 is not None and l1 <= best1: best1, save = l1, True
-        if save:
+        if save and main:
             torch.save(model.state_dict(), os.path.join(out_dir, f'epoch_{ep}.pth'))
         if not math.isnan(e0) and e0 <= best_eer:
             best_eer = e0
-            torch.save(model.state_dict(), os.path.join(out_dir, 'best_eer.pth'))
+            if main:
+                torch.save(model.state_dict(), os.path.join(out_dir, 'best_eer.pth'))
         h = dict(epoch=ep, train_loss=run / max(n, 1), val_loss_wo_aug=l0, val_loss_w_aug=l1,
                  val_eer_wo_aug=e0, val_eer_w_aug=e1, saved=save, sec=time.time() - te,
                  train_sec=t_train, val_sec=t_val)
@@ -397,10 +470,11 @@ def train(model, train_items, dev_items, out_dir, epochs=100, lr=1e-6, wd=1e-4, 
             f"val EER {e0:.2f}% / aug {e1:.2f}% | best {best0:.4f} / {best1:.4f} | "
             f"{'saved' if save else 'not saved'} | train {t_train / 60:.1f} + val {t_val / 60:.1f} min")
         R.metric('epoch', tb_step=ep, **h, best_val_loss_wo_aug=best0, best_val_loss_w_aug=best1, **gpu_mem_gb())
-        with open(os.path.join(out_dir, 'history.json'), 'w') as f:
-            json.dump(hist, f, indent=1)
-        if keep_best_k:
-            _prune(out_dir, hist, keep_best_k)
+        if main:
+            with open(os.path.join(out_dir, 'history.json'), 'w') as f:
+                json.dump(hist, f, indent=1)
+            if keep_best_k:
+                _prune(out_dir, hist, keep_best_k)
         save_state(ep, 0, 0.0, 0)
         if out_of_time():
             log(f'time budget reached after epoch {ep}; rerun to resume')

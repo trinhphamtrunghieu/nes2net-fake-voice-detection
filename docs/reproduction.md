@@ -75,3 +75,18 @@ Từ bản sửa, `B.ssl_dropout='fairseq'` là mặc định (mọi dropout = 0
 "val loss w/ aug" cần RawBoost trên toàn bộ 24,844 câu dev. Code gốc augment lại mỗi epoch; trên runtime 2 CPU, lượt này mất khoảng 35 phút trong khi GPU đứng không.
 Mặc định giờ là `B.val_aug_cache=True`: dev được augment **một lần** (seed cố định theo từng câu), lưu vào `TMP/dev_aug_*`, rồi các epoch sau đọc lại.
 Khác code gốc: bản augment cố định giữa các epoch, nên val loss giữa các epoch so sánh được với nhau. Muốn chạy đúng như code gốc thì đặt `B.val_aug_cache=false`.
+
+## Multi-GPU (DDP) and Hub sync
+
+- `B.ddp='auto'`: with more than one visible GPU (Kaggle "GPU T4 x2"), `run.train` relaunches itself
+  with `torchrun` (one process per GPU, `nes2net/ddp.py`). The recipe does not change: the global batch
+  stays `B.bs` = 12 (6 per GPU), the weighted CE is normalised over the global batch, BatchNorm is
+  synchronised (SyncBatchNorm), and every step sees the same utterances as on one GPU (the
+  (seed, epoch) shuffle is dealt round-robin). Validation is sharded; rank 0 writes all files.
+  Gradient checkpointing is skipped under DDP (`grad_ckpt='auto'`). If the DDP run exits with an
+  error, training falls back to one GPU and resumes from the last saved state. `tests/test_ddp.py`
+  checks on CPU that 2 processes give the same losses and weights as 1.
+- `B.hub_repo` (paper_train: a private HF repo): with an HF token (env `HF_TOKEN`, or a Kaggle/Colab
+  secret `HF_TOKEN`) the run directory is pulled when absent and pushed back (state, `epoch_*.pth`,
+  history, logs) at most every 10 min and on exit, so a run can move between Colab, Kaggle and
+  rented GPUs. Without a token and without local state, training stops instead of restarting at epoch 1.

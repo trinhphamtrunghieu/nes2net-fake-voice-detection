@@ -154,8 +154,11 @@ def resolve_grad_ckpt(setting, device: str = 'cuda') -> bool:
 
 def _build_train_model(cfg, device='cuda'):
     from .model import SSLNes2Net
+    from . import ddp
     b = cfg['B']
-    gc = resolve_grad_ckpt(b.get('grad_ckpt', 'auto'), device)
+    setting = b.get('grad_ckpt', 'auto')
+    # DDP: each GPU holds only bs / N utterances, so 'auto' skips checkpointing (~30 % faster)
+    gc = False if (setting == 'auto' and ddp.world() > 1) else resolve_grad_ckpt(setting, device)
     return SSLNes2Net(b['ssl'], backend=b['backend'], gradient_checkpointing=gc,
                       attn_implementation=b.get('attn', 'sdpa'), ssl_dropout=b.get('ssl_dropout', 'fairseq'))
 
@@ -182,13 +185,30 @@ def _hub_sync(b: dict, out: str):
 
 def train(cfg: dict, env: Env):
     from .datasets_zoo import get_items
+    from . import ddp
     b, out = cfg['B'], os.path.join(env.work, cfg['B']['out'])
-    if env.platform == 'kaggle' and b['resume_from_kaggle_input']:
-        _restore_from_kaggle_input(out)
-    sync = _hub_sync(b, out)
+    nproc = ddp.wanted(b.get('ddp', 'auto'), torch.cuda.device_count()) if env.device.startswith('cuda') else 1
+    if nproc > 1 and not ddp.active():
+        log.info('B: training on %d GPUs (DDP, %d utts per GPU)', nproc, b['bs'] // nproc)
+        code = ddp.launch(cfg, env, nproc, env.tmp)
+        hp = os.path.join(out, 'history.json')
+        if code == 0:
+            return json.load(open(hp)) if os.path.exists(hp) else []
+        # safety net: continue on one GPU from the last saved state instead of losing the session
+        log.warning('DDP training exited with code %s: falling back to one GPU (resumes from %s)', code, out)
+        cfg = {**cfg, 'B': {**b, 'ddp': False}}
+        return train(cfg, env)
+    sync = None
+    if ddp.is_main():                                 # rank 0 fetches the run + data; the others wait
+        if env.platform == 'kaggle' and b['resume_from_kaggle_input']:
+            _restore_from_kaggle_input(out)
+        sync = _hub_sync(b, out)
+        tr, dv = get_items(b['train']), get_items(b['dev'])
+    ddp.barrier()
+    if not ddp.is_main():
+        tr, dv = get_items(b['train']), get_items(b['dev'])    # now from the local cache
     engine.set_seed(b['seed'])
     model = _build_train_model(cfg, env.device)
-    tr, dv = get_items(b['train']), get_items(b['dev'])
     hist = engine.train(model, tr, dv, out, epochs=b['epochs'], lr=b['lr'], bs=b['bs'], algo=b['algo'],
                         device=env.device, amp=True, workers=env.workers, time_budget_h=b['time_budget_h'],
                         resume=True, keep_best_k=b['keep_best_k'], save_every_steps=b['save_every_steps'],

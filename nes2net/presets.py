@@ -53,6 +53,7 @@ _BASE = {
           # ssl_dropout 'fairseq' = all XLS-R dropouts 0, as in the official code (HF hub config has 0.1).
           # out 'runB2': runs started before this fix (out 'runB', dropout 0.1) are not resumed.
           'ssl_dropout': 'fairseq', 'out': 'runB2', 'resume_from_kaggle_input': True,
+          'ddp': 'auto',   # >1 GPU visible (Kaggle T4 x2): one process per GPU, same global batch
           # speed settings (do not change the recipe): gradient checkpointing only when VRAM < 22 GB,
           # fused SDPA attention, bigger batch for forward-only validation
           'grad_ckpt': 'auto', 'attn': 'sdpa', 'eval_bs': 48,
