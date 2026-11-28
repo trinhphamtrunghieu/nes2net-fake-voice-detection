@@ -78,6 +78,9 @@ Khác code gốc: bản augment cố định giữa các epoch, nên val loss gi
 
 ## Multi-GPU (DDP) and Hub sync
 
+- **DDP is OFF by default (`B.ddp=False`).** On Kaggle T4 x2 the eval-mode model broke within two epochs
+  (epoch 24: train loss 0.014, dev EER 91 %) while the 1-GPU run had been stable; suspected SyncBatchNorm + AMP.
+  The code path is kept for experiments (`B.ddp='auto'`).
 - `B.ddp='auto'`: with more than one visible GPU (Kaggle "GPU T4 x2"), `run.train` relaunches itself
   with `torchrun` (one process per GPU, `nes2net/ddp.py`). The recipe does not change: the global batch
   stays `B.bs` = 12 (6 per GPU), the weighted CE is normalised over the global batch, BatchNorm is
@@ -90,3 +93,6 @@ Khác code gốc: bản augment cố định giữa các epoch, nên val loss gi
   secret `HF_TOKEN`) the run directory is pulled when absent and pushed back (state, `epoch_*.pth`,
   history, logs) at most every 10 min and on exit, so a run can move between Colab, Kaggle and
   rented GPUs. Without a token and without local state, training stops instead of restarting at epoch 1.
+- `B.init_from` = {'weights', 'history', 'upto_epoch'} (files in `B.hub_repo`): a run folder with no state yet starts
+  from those weights with a fresh optimiser and inherits the history up to that epoch. Used to restart the broken
+  runB2 (DDP epochs 23-24) as runB3 from runB2/best_eer.pth (epoch-22 weights).

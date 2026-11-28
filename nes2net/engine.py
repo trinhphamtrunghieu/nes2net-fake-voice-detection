@@ -256,7 +256,8 @@ def train(model, train_items, dev_items, out_dir, epochs=100, lr=1e-6, wd=1e-4, 
           time_budget_h: float | None = None, log=None, resume: bool = True,
           keep_best_k: int | None = None, save_every_steps: int | None = None,
           log_every: int = 50, tb: bool = True, eval_bs: int | None = None,
-          val_aug_cache: str | None = None, val_aug_seed: int = 0, on_save=None):
+          val_aug_cache: str | None = None, val_aug_seed: int = 0, on_save=None,
+          init_weights: str | None = None, init_hist: list | None = None):
     """Official recipe: Adam(lr, wd=1e-4), weighted CE, RawBoost on train; keep a checkpoint
     whenever val loss (w/ or w/o aug) improves. Returns history list.
 
@@ -267,6 +268,8 @@ def train(model, train_items, dev_items, out_dir, epochs=100, lr=1e-6, wd=1e-4, 
                            batches already trained (states saved before this fix: new shuffle)
       keep_best_k=K        delete epoch checkpoints outside the K best (saves disk / Drive quota)
       on_save=f            called (no args) after every state/checkpoint write, e.g. HubSync.request
+      init_weights=P       no last_state.pth yet: start from these model weights (fresh Adam/scaler);
+      init_hist=H          ... and continue the epoch count / best-so-far values of history H
       val_aug_cache=DIR    RawBoost the dev set once (fixed per-utterance seed) and reuse it every epoch
                            for "val loss w/ aug" instead of re-augmenting on the CPU (official code
                            re-augments each epoch; on 2-CPU runtimes that pass took ~35 min)
@@ -344,6 +347,16 @@ def train(model, train_items, dev_items, out_dir, epochs=100, lr=1e-6, wd=1e-4, 
         if on_save is not None:
             on_save()
 
+    if init_weights and not (resume and os.path.exists(state_path)):
+        model.load_state_dict(torch.load(init_weights, map_location='cpu'))
+        hist = [dict(h, inherited=True) for h in (init_hist or [])]
+        fin = lambda key: [h[key] for h in hist if not math.isnan(h[key])]
+        best0 = min(fin('val_loss_wo_aug'), default=math.inf)
+        best1 = min(fin('val_loss_w_aug'), default=math.inf)
+        best_eer = min(fin('val_eer_wo_aug'), default=math.inf)
+        start_ep = len(hist) + 1
+        log(f'initialised from {init_weights} (fresh optimiser); continuing at epoch {start_ep}')
+        R.metric('init', epoch=start_ep, weights=init_weights)
     if resume and os.path.exists(state_path):
         st = torch.load(state_path, map_location='cpu', weights_only=False)
         model.load_state_dict(st['model']); opt.load_state_dict(st['opt']); scaler.load_state_dict(st['scaler'])

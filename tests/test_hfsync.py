@@ -44,3 +44,23 @@ def test_hub_sync_without_token(monkeypatch, tmp_path):
         run._hub_sync({'hub_repo': 'u/r'}, str(tmp_path))
     (tmp_path / 'last_state.pth').write_bytes(b'x')                # local state: resume, just no sync
     assert run._hub_sync({'hub_repo': 'u/r'}, str(tmp_path)) is None
+
+
+def test_engine_init_from_weights(tmp_path):
+    """A new run folder can start from weights + inherited history (restart after a broken run)."""
+    import sys
+    import torch
+    sys.path.insert(0, os.path.dirname(__file__))
+    from test_ddp import TinyNet, _items
+    from nes2net import engine
+    items = _items(str(tmp_path))
+    kw = dict(lr=1e-2, bs=4, algo=0, val_aug=False, device='cpu', amp=False, workers=0, log_every=0, tb=False)
+    old = str(tmp_path / 'old'); new = str(tmp_path / 'new')
+    h_old = engine.train(TinyNet(), items, items, old, epochs=2, **kw)
+    h = engine.train(TinyNet(), items, items, new, epochs=3, init_weights=os.path.join(old, 'best_eer.pth'),
+                     init_hist=h_old[:2], **kw)
+    assert [x['epoch'] for x in h] == [1, 2, 3] and h[0]['inherited'] and not h[2].get('inherited')
+    st = torch.load(os.path.join(new, 'last_state.pth'), weights_only=False)
+    assert st['epoch'] == 3 and st['step'] == 0
+    h2 = engine.train(TinyNet(), items, items, new, epochs=3, init_weights='ignored-when-state-exists', **kw)
+    assert len(h2) == 3                                   # resumes from its own state, not the init weights

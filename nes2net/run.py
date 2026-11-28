@@ -187,6 +187,24 @@ def _hub_sync(b: dict, out: str, start: bool = True):
     return hfsync.HubSync(repo, sub, out, tok, min_interval=b.get('hub_sync_min_s', 600))
 
 
+def _init_from(b: dict, out: str):
+    """B.init_from = {'weights': 'runB2/best_eer.pth', 'history': 'runB2/history.json', 'upto_epoch': 22}:
+    when this run has no state yet, start from those weights (files in B.hub_repo) and inherit the history
+    up to that epoch, so a broken run can be restarted in a NEW folder from its last good weights."""
+    spec = b.get('init_from')
+    if not spec or os.path.exists(os.path.join(out, 'last_state.pth')):
+        return None, None
+    from huggingface_hub import hf_hub_download
+    from . import hfsync
+    tok, repo, d = hfsync.hf_token(), b['hub_repo'], os.path.join(os.path.dirname(out), '_init_' + os.path.basename(out))
+    w = hf_hub_download(repo, spec['weights'], token=tok, local_dir=d)
+    hist = json.load(open(hf_hub_download(repo, spec['history'], token=tok, local_dir=d)))
+    hist = [h for h in hist if h['epoch'] <= spec['upto_epoch']]
+    assert [h['epoch'] for h in hist] == list(range(1, spec['upto_epoch'] + 1)), 'history has gaps'
+    log.info('B: init from %s/%s, history epochs 1..%d', repo, spec['weights'], spec['upto_epoch'])
+    return w, hist
+
+
 def train(cfg: dict, env: Env):
     from .datasets_zoo import get_items
     from . import ddp
@@ -222,6 +240,7 @@ def train(cfg: dict, env: Env):
     ddp.barrier()
     if not ddp.is_main():
         tr, dv = get_items(b['train']), get_items(b['dev'])    # now from the local cache
+    init_w, init_h = _init_from(b, out) if ddp.is_main() else (None, None)
     engine.set_seed(b['seed'])
     model = _build_train_model(cfg, env.device)
     hist = engine.train(model, tr, dv, out, epochs=b['epochs'], lr=b['lr'], bs=b['bs'], algo=b['algo'],
@@ -229,7 +248,7 @@ def train(cfg: dict, env: Env):
                         resume=True, keep_best_k=b['keep_best_k'], save_every_steps=b['save_every_steps'],
                         log_every=b['log_every'], eval_bs=b.get('eval_bs'),
                         val_aug_cache=aug_dir,
-                        on_save=sync.request if sync else None)
+                        on_save=sync.request if sync else None, init_weights=init_w, init_hist=init_h)
     if sync:
         sync.close()
     log.info('%d/%d epochs done; state in %s (rerun to resume)', len(hist), b['epochs'], out)
