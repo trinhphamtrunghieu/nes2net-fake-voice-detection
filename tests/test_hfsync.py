@@ -36,7 +36,11 @@ def test_hub_sync_throttles_and_flushes(monkeypatch, tmp_path):
     assert len(calls) == 2
 
 
-def test_hub_sync_disabled_without_token(monkeypatch, tmp_path):
+def test_hub_sync_without_token(monkeypatch, tmp_path):
+    import pytest
     monkeypatch.setattr(hfsync, 'hf_token', lambda: None)
+    assert run._hub_sync({}, str(tmp_path)) is None               # no hub_repo: nothing to do
+    with pytest.raises(RuntimeError, match='HF_TOKEN'):            # would silently restart from epoch 1
+        run._hub_sync({'hub_repo': 'u/r'}, str(tmp_path))
+    (tmp_path / 'last_state.pth').write_bytes(b'x')                # local state: resume, just no sync
     assert run._hub_sync({'hub_repo': 'u/r'}, str(tmp_path)) is None
-    assert run._hub_sync({}, str(tmp_path)) is None

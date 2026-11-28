@@ -168,8 +168,12 @@ def _hub_sync(b: dict, out: str):
     from . import hfsync
     tok = hfsync.hf_token()
     if not tok:
-        log.warning('B.hub_repo=%s but no HF token (env HF_TOKEN / Kaggle or Colab secret HF_TOKEN): '
-                    'not syncing', repo)
+        if not os.path.exists(os.path.join(out, 'last_state.pth')):
+            # without the token we cannot pull the run, and silently starting from epoch 1 wastes a session
+            raise RuntimeError(f'B.hub_repo={repo} but no HF token (env HF_TOKEN, or Kaggle/Colab secret '
+                               f'HF_TOKEN attached to this notebook). Add the secret, or set '
+                               f"OVERRIDES={{'B': {{'hub_repo': None}}}} to train from scratch without the Hub.")
+        log.warning('B.hub_repo=%s but no HF token: resuming from local state, not syncing', repo)
         return None
     sub = os.path.basename(out)
     hfsync.pull(repo, sub, out, tok)
