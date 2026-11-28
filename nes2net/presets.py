@@ -114,7 +114,9 @@ _PRESETS = {
     'paper_train': {
         'run': {'B': True},
         'B': {'lr': 2.5e-7, 'bs': 12, 'epochs': 100, 'algo': 4, 'dev': 'asv19:validation',
-              'keep_best_k': 3, 'avg_k': 3},
+              'keep_best_k': 3, 'avg_k': 3,
+              # private run repo: resume from / sync to it when an HF token is available (else ignored)
+              'hub_repo': 'trinhphamtrunghieu/nes2net-runs'},
     },
 }
 

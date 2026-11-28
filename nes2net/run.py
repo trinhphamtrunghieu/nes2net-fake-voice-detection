@@ -160,11 +160,28 @@ def _build_train_model(cfg, device='cuda'):
                       attn_implementation=b.get('attn', 'sdpa'), ssl_dropout=b.get('ssl_dropout', 'fairseq'))
 
 
+def _hub_sync(b: dict, out: str):
+    """B.hub_repo set + a token found -> pull the run from the Hub if missing here, then keep it synced."""
+    repo = b.get('hub_repo')
+    if not repo:
+        return None
+    from . import hfsync
+    tok = hfsync.hf_token()
+    if not tok:
+        log.warning('B.hub_repo=%s but no HF token (env HF_TOKEN / Kaggle or Colab secret HF_TOKEN): '
+                    'not syncing', repo)
+        return None
+    sub = os.path.basename(out)
+    hfsync.pull(repo, sub, out, tok)
+    return hfsync.HubSync(repo, sub, out, tok, min_interval=b.get('hub_sync_min_s', 600))
+
+
 def train(cfg: dict, env: Env):
     from .datasets_zoo import get_items
     b, out = cfg['B'], os.path.join(env.work, cfg['B']['out'])
     if env.platform == 'kaggle' and b['resume_from_kaggle_input']:
         _restore_from_kaggle_input(out)
+    sync = _hub_sync(b, out)
     engine.set_seed(b['seed'])
     model = _build_train_model(cfg, env.device)
     tr, dv = get_items(b['train']), get_items(b['dev'])
@@ -173,7 +190,10 @@ def train(cfg: dict, env: Env):
                         resume=True, keep_best_k=b['keep_best_k'], save_every_steps=b['save_every_steps'],
                         log_every=b['log_every'], eval_bs=b.get('eval_bs'),
                         val_aug_cache=(os.path.join(env.tmp, f"dev_aug_{_tag(b['dev'])}_algo{b['algo']}")
-                                       if b.get('val_aug_cache', True) else None))
+                                       if b.get('val_aug_cache', True) else None),
+                        on_save=sync.request if sync else None)
+    if sync:
+        sync.close()
     log.info('%d/%d epochs done; state in %s (rerun to resume)', len(hist), b['epochs'], out)
     del model; _free()
     return hist
@@ -185,13 +205,22 @@ def eval_trained(cfg: dict, env: Env) -> dict:
     from .model import SSLNes2Net
     b, out = cfg['B'], os.path.join(env.work, cfg['B']['out'])
     hist = json.load(open(os.path.join(out, 'history.json')))
-    best = engine.best_epochs(hist, k=b['avg_k'])
-    assert best, 'no finished epoch yet: run training first'
+    assert hist, 'no finished epoch yet: run training first'
+    # best by val loss among checkpoints that still exist (files lost with a recycled runtime are skipped)
+    have = [h for h in hist if os.path.exists(os.path.join(out, f"epoch_{h['epoch']}.pth"))]
+    best = engine.best_epochs(have, k=b['avg_k'])
+    missing = [e for e in engine.best_epochs(hist, k=b['avg_k']) if e not in best]
     model = SSLNes2Net(pretrained_ssl=False, backend=b['backend'])
-    engine.average_checkpoints(model, [os.path.join(out, f'epoch_{e}.pth') for e in best],
-                               os.path.join(out, 'avg.pth'))
+    if best:
+        engine.average_checkpoints(model, [os.path.join(out, f'epoch_{e}.pth') for e in best],
+                                   os.path.join(out, 'avg.pth'))
+    else:
+        log.warning('no epoch checkpoint on disk: scoring best_eer.pth instead')
+        model.load_state_dict(torch.load(os.path.join(out, 'best_eer.pth'), map_location='cpu'))
+    if missing:
+        log.warning('best epochs %s have no checkpoint file; averaged %s instead', missing, best or 'none')
     model.to(env.device)
-    res = {'averaged_epochs': best}
+    res = {'averaged_epochs': best, 'missing_best_epochs': missing}
     for name, spec in b['eval_sets']:
         items = get_items(spec)
         s = engine.score(model, items, device=env.device, workers=env.workers, desc=name)

@@ -233,7 +233,7 @@ def train(model, train_items, dev_items, out_dir, epochs=100, lr=1e-6, wd=1e-4, 
           time_budget_h: float | None = None, log=None, resume: bool = True,
           keep_best_k: int | None = None, save_every_steps: int | None = None,
           log_every: int = 50, tb: bool = True, eval_bs: int | None = None,
-          val_aug_cache: str | None = None, val_aug_seed: int = 0):
+          val_aug_cache: str | None = None, val_aug_seed: int = 0, on_save=None):
     """Official recipe: Adam(lr, wd=1e-4), weighted CE, RawBoost on train; keep a checkpoint
     whenever val loss (w/ or w/o aug) improves. Returns history list.
 
@@ -243,6 +243,7 @@ def train(model, train_items, dev_items, out_dir, epochs=100, lr=1e-6, wd=1e-4, 
                            interrupted epoch continues the same (seed, epoch) shuffle and skips the
                            batches already trained (states saved before this fix: new shuffle)
       keep_best_k=K        delete epoch checkpoints outside the K best (saves disk / Drive quota)
+      on_save=f            called (no args) after every state/checkpoint write, e.g. HubSync.request
       val_aug_cache=DIR    RawBoost the dev set once (fixed per-utterance seed) and reuse it every epoch
                            for "val loss w/ aug" instead of re-augmenting on the CPU (official code
                            re-augments each epoch; on 2-CPU runtimes that pass took ~35 min)
@@ -294,6 +295,8 @@ def train(model, train_items, dev_items, out_dir, epochs=100, lr=1e-6, wd=1e-4, 
                     'best_eer': best_eer, 'hist': hist, 'rng': torch.get_rng_state(),
                     'shuffle_seed': sampler.seed}, tmp)
         os.replace(tmp, state_path)            # atomic: a disconnect never leaves a broken file
+        if on_save is not None:
+            on_save()
 
     if resume and os.path.exists(state_path):
         st = torch.load(state_path, map_location='cpu', weights_only=False)
