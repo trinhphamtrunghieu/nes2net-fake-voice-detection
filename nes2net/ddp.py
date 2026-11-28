@@ -100,6 +100,9 @@ def launch(cfg: dict, env, nproc: int, job_dir: str) -> int:
     root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
     penv = dict(os.environ, PYTHONPATH=root + os.pathsep + os.environ.get('PYTHONPATH', ''),
                 OMP_NUM_THREADS=os.environ.get('OMP_NUM_THREADS', '1'))
+    # rank 0 alone writes 3.8 GB checkpoints while rank 1 waits in the next collective; give the
+    # NCCL heartbeat monitor room so a slow disk is not mistaken for a hang (default 480 s)
+    penv.setdefault('TORCH_NCCL_HEARTBEAT_TIMEOUT_SEC', '3600')
     cmd = [sys.executable, '-m', 'torch.distributed.run', '--standalone', f'--nproc_per_node={nproc}',
            '-m', 'nes2net.ddp', job]
     p = subprocess.Popen(cmd, env=penv, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, bufsize=1)
@@ -117,7 +120,8 @@ def _worker(job_path: str):
     if cuda:
         torch.cuda.set_device(local)
     # long timeout: rank 0 alone pulls the run, loads the data and builds the dev-aug cache first
-    dist.init_process_group('nccl' if cuda else 'gloo', timeout=timedelta(hours=3))
+    kw = {'device_id': torch.device('cuda', local)} if cuda else {}
+    dist.init_process_group('nccl' if cuda else 'gloo', timeout=timedelta(hours=3), **kw)
     e = job['env']
     env = Env(e['platform'], e['work'], e['tmp'], max(1, e['workers'] // world()),
               f'cuda:{local}' if cuda else 'cpu')

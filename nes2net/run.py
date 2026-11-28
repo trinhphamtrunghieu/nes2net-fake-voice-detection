@@ -163,8 +163,9 @@ def _build_train_model(cfg, device='cuda'):
                       attn_implementation=b.get('attn', 'sdpa'), ssl_dropout=b.get('ssl_dropout', 'fairseq'))
 
 
-def _hub_sync(b: dict, out: str):
-    """B.hub_repo set + a token found -> pull the run from the Hub if missing here, then keep it synced."""
+def _hub_sync(b: dict, out: str, start: bool = True):
+    """B.hub_repo set + a token found -> pull the run from the Hub if missing here, then keep it synced
+    (``start=False``: pull only)."""
     repo = b.get('hub_repo')
     if not repo:
         return None
@@ -178,8 +179,11 @@ def _hub_sync(b: dict, out: str):
                                f"OVERRIDES={{'B': {{'hub_repo': None}}}} to train from scratch without the Hub.")
         log.warning('B.hub_repo=%s but no HF token: resuming from local state, not syncing', repo)
         return None
+    os.environ.setdefault('HF_TOKEN', tok)            # also authenticates model / dataset downloads
     sub = os.path.basename(out)
     hfsync.pull(repo, sub, out, tok)
+    if not start:
+        return None
     return hfsync.HubSync(repo, sub, out, tok, min_interval=b.get('hub_sync_min_s', 600))
 
 
@@ -188,7 +192,18 @@ def train(cfg: dict, env: Env):
     from . import ddp
     b, out = cfg['B'], os.path.join(env.work, cfg['B']['out'])
     nproc = ddp.wanted(b.get('ddp', 'auto'), torch.cuda.device_count()) if env.device.startswith('cuda') else 1
+    aug_dir = (os.path.join(env.tmp, f"dev_aug_{_tag(b['dev'])}_algo{b['algo']}")
+               if b.get('val_aug_cache', True) else None)
     if nproc > 1 and not ddp.active():
+        # do every long single-process step here, BEFORE the process group exists: a rank busy for
+        # minutes while the other waits in a collective trips the NCCL watchdog (seen on Kaggle)
+        if env.platform == 'kaggle' and b['resume_from_kaggle_input']:
+            _restore_from_kaggle_input(out)
+        _hub_sync(b, out, start=False)
+        tr, dv = get_items(b['train']), get_items(b['dev'])
+        if aug_dir and b['algo']:
+            engine.build_aug_cache(dv, aug_dir, algo=b['algo'], seed=0, workers=env.workers, log=log.info)
+        del tr, dv; _free()
         log.info('B: training on %d GPUs (DDP, %d utts per GPU)', nproc, b['bs'] // nproc)
         code = ddp.launch(cfg, env, nproc, env.tmp)
         hp = os.path.join(out, 'history.json')
@@ -213,8 +228,7 @@ def train(cfg: dict, env: Env):
                         device=env.device, amp=True, workers=env.workers, time_budget_h=b['time_budget_h'],
                         resume=True, keep_best_k=b['keep_best_k'], save_every_steps=b['save_every_steps'],
                         log_every=b['log_every'], eval_bs=b.get('eval_bs'),
-                        val_aug_cache=(os.path.join(env.tmp, f"dev_aug_{_tag(b['dev'])}_algo{b['algo']}")
-                                       if b.get('val_aug_cache', True) else None),
+                        val_aug_cache=aug_dir,
                         on_save=sync.request if sync else None)
     if sync:
         sync.close()
