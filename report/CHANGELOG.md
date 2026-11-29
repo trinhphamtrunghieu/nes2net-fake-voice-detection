@@ -2,6 +2,13 @@
 
 Newest first. One entry per manifest version.
 
+## v15 · 2026-11-29T11:12+00:00 (auto)
+
+- `history_runB3` (runB3/history.json): updated
+- `ablation` (runB3_eval/partC_ablation.csv): updated, status partial
+- Regenerate: Fig. dev EER, Section V (ablation grid), Training section
+- Note: runB3 at epoch 59 (val EER 0.13%); ablation now in A2_se_ratio group; VI track s0 reading VSASV shards (80/94).
+
 ## v14 · 2026-11-29T11:00+00:00 (auto)
 
 - `history_runB3` (runB3/history.json): updated

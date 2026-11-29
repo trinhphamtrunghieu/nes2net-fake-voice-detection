@@ -1,3 +1,11 @@
 ===== 10:53 build
 2026-11-29 10:56:53,778 INFO nes2net.vi_track | VSASV census: 220963 rows in 432 shards
 2026-11-29 10:56:54,400 INFO nes2net.vi_track | VSASV plan: {'train/bonafide': {'n': 6000, 'shards': 26, 'speakers': 125}, 'train/voice_conversion': {'n': 3000, 'shards': 9, 'speakers': 10}, 'train/adversarial_attack': {'n': 3000, 'shards': 10, 'speakers': 12}, 'train/replay': {'n': 600, 'shards': 4, 'speakers': 15}, 'dev/bonafide': {'n': 800, 'shards': 10, 'speakers': 11}, 'dev/voice_conversion': {'n': 400, 'shards': 5, 'speakers': 5}, 'dev/adversarial_attack': {'n': 400, 'shards': 2, 'speakers': 2}, 'dev/replay': {'n': 40, 'shards': 1, 'speakers': 1}, 'test/bonafide': {'n': 3000, 'shards': 19, 'speakers': 29}, 'test/voice_conversion': {'n': 1500, 'shards': 12, 'speakers': 15}, 'test/adversarial_attack': {'n': 1500, 'shards': 6, 'speakers': 5}, 'test/replay': {'n': 120, 'shards': 3, 'speakers': 3}}
+2026-11-29 10:57:48,276 INFO nes2net.vi_track | VSASV: 10/94 shards read
+2026-11-29 10:58:58,310 INFO nes2net.vi_track | VSASV: 20/94 shards read
+2026-11-29 11:00:24,144 INFO nes2net.vi_track | VSASV: 30/94 shards read
+2026-11-29 11:02:23,731 INFO nes2net.vi_track | VSASV: 40/94 shards read
+2026-11-29 11:04:09,564 INFO nes2net.vi_track | VSASV: 50/94 shards read
+2026-11-29 11:05:59,321 INFO nes2net.vi_track | VSASV: 60/94 shards read
+2026-11-29 11:07:16,254 INFO nes2net.vi_track | VSASV: 70/94 shards read
+2026-11-29 11:08:24,216 INFO nes2net.vi_track | VSASV: 80/94 shards read

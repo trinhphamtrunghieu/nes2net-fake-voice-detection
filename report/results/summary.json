@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-11-29T11:00+00:00",
+ "generated_at": "2026-11-29T11:12+00:00",
  "jobs": {
   "eval": {
    "steps": [
@@ -29,7 +29,7 @@
  },
  "training": {
   "status": "partial",
-  "epochs": 58,
+  "epochs": 59,
   "invalid_epochs": [
    24,
    25
@@ -39,7 +39,7 @@
    0.005144071246393514,
    47
   ],
-  "dev_eer_last": 0.117,
+  "dev_eer_last": 0.126,
   "dev_eer_by_epoch": {
    "1": 20.525,
    "2": 7.615,
@@ -98,7 +98,8 @@
    "55": 0.314,
    "56": 0.117,
    "57": 0.117,
-   "58": 0.117
+   "58": 0.117,
+   "59": 0.126
   }
  },
  "english": {
@@ -584,18 +585,35 @@
    {
     "group": "A1_nest_ratio",
     "cfg": "{\"Nes_ratio\": [32, 4], \"backend\": \"nes2net_x\"}",
-    "n_seeds": 2,
+    "n_seeds": 3,
     "dev_eer": {
-     "mean": 2.661,
-     "std": 0.934
+     "mean": 2.415,
+     "std": 0.838
     },
     "asv19_test_n4000_eer": {
-     "mean": 4.543,
-     "std": 0.917
+     "mean": 3.978,
+     "std": 1.094
     },
     "hfbench_InTheWild_n4000_eer": {
-     "mean": 22.527,
-     "std": 2.699
+     "mean": 22.652,
+     "std": 2.211
+    }
+   },
+   {
+    "group": "A2_se_ratio",
+    "cfg": "{\"SE_ratio\": [1], \"backend\": \"nes2net_x\"}",
+    "n_seeds": 3,
+    "dev_eer": {
+     "mean": 0.792,
+     "std": 0.244
+    },
+    "asv19_test_n4000_eer": {
+     "mean": 1.834,
+     "std": 0.34
+    },
+    "hfbench_InTheWild_n4000_eer": {
+     "mean": 24.318,
+     "std": 2.888
     }
    }
   ]
