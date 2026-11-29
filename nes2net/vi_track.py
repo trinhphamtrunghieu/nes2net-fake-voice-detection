@@ -186,7 +186,7 @@ def main(argv=None):
         print(build(a.work)); return
     dev = 'cuda'; workers = min(8, os.cpu_count() or 2)
     root = os.path.join(a.work, 'vi_track'); os.makedirs(root, exist_ok=True)
-    tag = a.variant if a.variant == 'P0' else f'{a.variant}_s{a.seed}'
+    tag = a.variant if a.variant == 'P0' else (f'{a.variant}_s{a.seed}' if a.epochs == 3 else f'{a.variant}_e{a.epochs}_s{a.seed}')
     rp = os.path.join(root, f'{tag}.json')
     vs = load_vsasv(a.work)
     sets = {'vsasv_test': vs['test']}

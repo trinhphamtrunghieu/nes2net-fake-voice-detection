@@ -221,12 +221,13 @@ def summarize():
     for f in sorted(glob.glob(os.path.join(RAW, 'runB3_vitrack', '*.json'))):
         r = json.load(open(f)); name = os.path.basename(f)[:-5]
         vt[name] = {'variant': r['variant'], 'seed': r.get('seed'), 'cfg': r.get('cfg'), 'n': r.get('n'),
-                    'train_min': r.get('train_min'),
+                    'train_min': r.get('train_min'), 'epochs': r.get('epochs', 3),
                     'eval': {s: {k: (round(v['eer'], 3) if isinstance(v, dict) and 'eer' in v else v)
                                  for k, v in e.items()} for s, e in r['eval'].items()}}
     S['vi_track'] = {'status': 'partial' if vt else 'pending', 'runs': vt,
                      'note': 'init = released checkpoint; vsasv_test is speaker-disjoint from train/dev; tts_* = '
-                             'cross-source probe (P3); itw_subset = English forgetting check'}
+                             'cross-source probe (P3); itw_subset = English forgetting check; '
+                             '<V>_e10_s<seed> = same variant fine-tuned 10 epochs instead of 3'}
     return S
 
 

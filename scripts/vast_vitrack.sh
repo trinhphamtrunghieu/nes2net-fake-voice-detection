@@ -1,6 +1,6 @@
 #!/bin/bash
 # vast.ai onstart: Vietnamese track, reduced (report/VI_PLAN.md): VSASV subset build, P0, V0/V1/V2 seed 0.
-# Env: HF_TOKEN, REPO_REF, SEEDS (default 0), WAIT_FOR_SUBSET, SKIP_P0. Results: <hub_repo>/runB3_vitrack/*.json, logs runB3_vitrack_logs/.
+# Env: HF_TOKEN, REPO_REF, SEEDS (default 0), WAIT_FOR_SUBSET, SKIP_P0, VARIANTS (default 'V0 V1 V2'; 'auto' = pick V0 or V2 by TTS probe), FT_EPOCHS (default 3; tag gets _e<N>). Results: <hub_repo>/runB3_vitrack/*.json, logs runB3_vitrack_logs/.
 # Image pytorch/pytorch:2.5.1-cuda12.4-cudnn9-runtime; pick hosts with inet cost ~0.001 $/GB (setup pulls ~15 GB).
 exec >> /root/onstart.log 2>&1
 set -x
@@ -46,6 +46,18 @@ else
   python -c "$HAS" || R build
 fi
 [ -n "$SKIP_P0" ] || R run --variant P0
-for s in ${SEEDS:-0}; do for v in V0 V1 V2; do R run --variant $v --seed $s; done; done
+# VARIANTS=auto: wait for V0/V2 seeds 0+1 results, pick V2 if its mean TTS-FLEURS EER is lower than V0's, else V0
+if [ "$VARIANTS" = auto ]; then
+  PICK='import json,sys
+from huggingface_hub import HfApi, hf_hub_download
+R="trinhphamtrunghieu/nes2net-runs"; need=["V0_s0","V0_s1","V2_s0","V2_s1"]
+fs=HfApi().list_repo_files(R)
+if any(f"runB3_vitrack/{t}.json" not in fs for t in need): sys.exit(1)
+m=lambda v: sum(json.load(open(hf_hub_download(R,f"runB3_vitrack/{v}_s{s}.json")))["eval"]["tts_fleurs_bona"]["pooled_all"]["eer"] for s in (0,1))/2
+print("V2" if m("V2") < m("V0") else "V0")'
+  until VARIANTS=$(python -c "$PICK"); do echo "waiting for V0/V2 results" >> $L; sleep 120; done
+  echo "auto-picked variant $VARIANTS" >> $L
+fi
+for s in ${SEEDS:-0}; do for v in ${VARIANTS:-V0 V1 V2}; do R run --variant $v --seed $s --epochs ${FT_EPOCHS:-3}; done; done
 echo "== VITRACK DONE" >> $L
 sleep 600
