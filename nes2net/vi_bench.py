@@ -66,14 +66,14 @@ def _batch_mms(texts, device):
     return [f(t) for t in texts]
 
 
-def _batch_gtts(texts, device, workers=8):
+def _batch_gtts(texts, device, workers=8, lang='vi'):
     from concurrent.futures import ThreadPoolExecutor
     from gtts import gTTS
 
     def one(t):
         for k in range(4):
             try:
-                buf = io.BytesIO(); gTTS(t, lang='vi').write_to_fp(buf)
+                buf = io.BytesIO(); gTTS(t, lang=lang).write_to_fp(buf)
                 return _to16k(buf.getvalue())
             except Exception as e:
                 time.sleep(2 + 3 * k); err = e
@@ -143,6 +143,10 @@ def synthesize(system: str, rows, cache: str, device='cuda'):
                 ys = _batch_edge(texts, device, 'vi-VN-HoaiMyNeural')
             elif system == 'edge_m':
                 ys = _batch_edge(texts, device, 'vi-VN-NamMinhNeural')
+            elif system == 'gtts_en':
+                ys = _batch_gtts(texts, device, lang='en')
+            elif system == 'edge_en':
+                ys = _batch_edge(texts, device, 'en-US-AriaNeural')
             elif system == 'vixtts':
                 ys = _batch_vixtts(texts, device, [r['audio'] for r in todo])
             else:
