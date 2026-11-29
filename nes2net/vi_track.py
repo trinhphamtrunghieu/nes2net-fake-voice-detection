@@ -190,6 +190,8 @@ def main(argv=None):
     p.add_argument('--epochs', type=int, default=3)
     p.add_argument('--lr', type=float, default=1e-6)
     p.add_argument('--itw_n', type=int, default=2000)
+    p.add_argument('--export_weights', action='store_true', help='upload fp16 weights (fine-tuned + WiSE) to HF demo_weights/')
+    p.add_argument('--skip_eval', action='store_true', help='train/export only: no probe synthesis, no scoring, no json')
     p.add_argument('--wise', default='', help='comma-separated WiSE-FT alphas scored after fine-tuning, e.g. 0.25,0.5')
     a = p.parse_args(argv)
     logging.basicConfig(level=logging.INFO, format='%(asctime)s %(levelname)s %(name)s | %(message)s')
@@ -202,8 +204,9 @@ def main(argv=None):
     rp = os.path.join(root, f'{tag}.json')
     vs = load_vsasv(a.work)
     sets = {'vsasv_test': vs['test']}
-    sets.update(tts_probe_items(a.work))
-    sets['itw_subset'] = get_items(f'hfbench:InTheWild@{a.itw_n}')
+    if not a.skip_eval:
+        sets.update(tts_probe_items(a.work))
+        sets['itw_subset'] = get_items(f'hfbench:InTheWild@{a.itw_n}')
     ck = hf_hub_download('SpeechAntiSpoofingBenchmarks/Nes2Net', 'nes2net_x_DF1.65.pth')
     res = {'variant': a.variant, 'seed': a.seed, 'init': 'released nes2net_x_DF1.65.pth',
            'n': {k: len(v) for k, v in {**vs, **sets}.items()}}
@@ -225,16 +228,32 @@ def main(argv=None):
         best = os.path.join(out, 'best_eer.pth')         # model selection on the VSASV dev split
         m.load_state_dict(torch.load(best, map_location='cpu'))
         m.to(dev)
-    res['eval'] = evaluate(m, sets, dev, workers)
-    _save(res, root, tag)
+    if not a.skip_eval:
+        res['eval'] = evaluate(m, sets, dev, workers)
+        _save(res, root, tag)
+    if a.export_weights and a.variant != 'P0':
+        _export(m.state_dict(), root, tag)
     if a.wise and a.variant != 'P0':
         ft_sd = {k: v.detach().cpu().clone() for k, v in m.state_dict().items()}
         orig_sd = load_official_checkpoint(ck).state_dict()
         for al in [float(x) for x in a.wise.split(',') if x]:
             m.load_state_dict(wise_state(ft_sd, orig_sd, al)); m.to(dev)
-            r2 = {k: v for k, v in res.items() if k != 'history'}
-            r2.update(variant=f'{a.variant}+wise', wise_alpha=al, eval=evaluate(m, sets, dev, workers))
-            _save(r2, root, f'{tag}_wise{al:g}')
+            if a.export_weights:
+                _export(m.state_dict(), root, f'{tag}_wise{al:g}')
+            if not a.skip_eval:
+                r2 = {k: v for k, v in res.items() if k != 'history'}
+                r2.update(variant=f'{a.variant}+wise', wise_alpha=al, eval=evaluate(m, sets, dev, workers))
+                _save(r2, root, f'{tag}_wise{al:g}')
+
+
+def _export(sd, root, tag):
+    """fp16 state_dict of SSLNes2Net (load with SSLNes2Net(pretrained_ssl=False).load_state_dict) -> HF demo_weights/."""
+    from huggingface_hub import HfApi
+    p = os.path.join(root, f'{tag}.fp16.pth')
+    torch.save({k: (v.half() if v.is_floating_point() else v).cpu() for k, v in sd.items()}, p)
+    HfApi().upload_file(path_or_fileobj=p, path_in_repo=f'demo_weights/{tag}.fp16.pth', repo_id=REPO,
+                        commit_message=f'demo weights {tag}')
+    log.info('exported %s', p)
 
 
 def _save(res, root, tag):
