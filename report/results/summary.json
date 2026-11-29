@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-11-29T09:03+00:00",
+ "generated_at": "2026-11-29T09:28+00:00",
  "jobs": {
   "eval": {
    "steps": [
@@ -10,7 +10,7 @@
     "ablation grid",
     "layer study"
    ],
-   "steps_finished": 3,
+   "steps_finished": 4,
    "all_done": false,
    "failed_steps": 0
   },
@@ -287,7 +287,18 @@
    }
   },
   "LA21": {
-   "status": "pending"
+   "status": "done",
+   "eer_all_trials": 5.452,
+   "eer_eval_phase": null,
+   "breakdown_eer": {}
+  },
+  "released_ckpt_full": {
+   "ITW full utt": {
+    "status": "pending"
+   },
+   "DF21 all shards": {
+    "status": "pending"
+   }
   }
  },
  "vi_probe": {
@@ -361,14 +372,183 @@
   }
  },
  "ablation": {
-  "status": "pending"
+  "status": "partial",
+  "columns": [
+   "dev_eer",
+   "asv19_test_n4000_eer",
+   "hfbench_InTheWild_n4000_eer"
+  ],
+  "column_meaning": {
+   "dev_eer": "LA19 dev subset (2000)",
+   "asv19_test_n4000_eer": "LA19 eval subset (4000)",
+   "hfbench_InTheWild_n4000_eer": "ITW subset (4000), 4 s"
+  },
+  "rows": [
+   {
+    "group": "A0_baselines",
+    "cfg": "{\"backend\": \"mean_linear\"}",
+    "n_seeds": 3,
+    "dev_eer": {
+     "mean": 4.868,
+     "std": 0.575
+    },
+    "asv19_test_n4000_eer": {
+     "mean": 8.206,
+     "std": 0.612
+    },
+    "hfbench_InTheWild_n4000_eer": {
+     "mean": 25.173,
+     "std": 0.712
+    }
+   },
+   {
+    "group": "A0_baselines",
+    "cfg": "{\"D\": 128, \"backend\": \"dr_res2net\", \"scale\": 4}",
+    "n_seeds": 3,
+    "dev_eer": {
+     "mean": 0.453,
+     "std": 0.0
+    },
+    "asv19_test_n4000_eer": {
+     "mean": 1.373,
+     "std": 0.331
+    },
+    "hfbench_InTheWild_n4000_eer": {
+     "mean": 33.667,
+     "std": 4.323
+    }
+   }
+  ]
  },
  "layers": {
   "status": "pending"
  },
  "vi_bench": {
   "status": "partial",
-  "run": "v1 (vast)",
+  "run": "v2 (Colab)",
+  "systems_available": {
+   "mms": 347,
+   "gtts": 347,
+   "edge_f": 347,
+   "edge_m": 347
+  },
+  "n_bona_test": 347,
+  "nes2net_official": {
+   "raw": {
+    "n_bona": 347,
+    "edge_f": {
+     "eer": 2.5936599423631126,
+     "n": 347,
+     "spoof_mean": -3.1763539602845823
+    },
+    "edge_m": {
+     "eer": 6.340057636887608,
+     "n": 347,
+     "spoof_mean": -1.440457148922967
+    },
+    "gtts": {
+     "eer": 2.5936599423631126,
+     "n": 347,
+     "spoof_mean": -3.1459573971091497
+    },
+    "mms": {
+     "eer": 7.204610951008646,
+     "n": 347,
+     "spoof_mean": -1.5194506026825918
+    },
+    "pooled_all": {
+     "eer": 4.899135446685879,
+     "n": 1388
+    },
+    "pooled_held_out": {
+     "eer": 4.899135446685879,
+     "n": 694
+    },
+    "pooled_seen": {
+     "eer": 5.475504322766571,
+     "n": 694
+    },
+    "bona_mean": 5.594009531334429
+   },
+   "norm": {
+    "n_bona": 347,
+    "edge_f": {
+     "eer": 1.440922190201729,
+     "n": 347,
+     "spoof_mean": -3.427216543587896
+    },
+    "edge_m": {
+     "eer": 2.881844380403458,
+     "n": 347,
+     "spoof_mean": -2.1942197596305384
+    },
+    "gtts": {
+     "eer": 1.440922190201729,
+     "n": 347,
+     "spoof_mean": -3.522400430025216
+    },
+    "mms": {
+     "eer": 4.322766570605188,
+     "n": 347,
+     "spoof_mean": -1.8316209776600774
+    },
+    "pooled_all": {
+     "eer": 2.881844380403458,
+     "n": 1388
+    },
+    "pooled_held_out": {
+     "eer": 2.881844380403458,
+     "n": 694
+    },
+    "pooled_seen": {
+     "eer": 3.45821325648415,
+     "n": 694
+    },
+    "bona_mean": 6.223373545006304
+   }
+  },
+  "runB3": {
+   "raw": {
+    "n_bona": 347,
+    "edge_f": {
+     "eer": 0.0,
+     "n": 347,
+     "spoof_mean": -2.7066259906340058
+    },
+    "edge_m": {
+     "eer": 0.5763688760806917,
+     "n": 347,
+     "spoof_mean": -2.3681232551332854
+    },
+    "gtts": {
+     "eer": 0.0,
+     "n": 347,
+     "spoof_mean": -2.84984577629683
+    },
+    "mms": {
+     "eer": 1.729106628242075,
+     "n": 347,
+     "spoof_mean": -2.644435563760807
+    },
+    "pooled_all": {
+     "eer": 0.5763688760806917,
+     "n": 1388
+    },
+    "pooled_held_out": {
+     "eer": 0.2881844380403458,
+     "n": 694
+    },
+    "pooled_seen": {
+     "eer": 0.8645533141210375,
+     "n": 694
+    },
+    "bona_mean": 3.549642073661518
+   }
+  }
+ },
+ "vi_bench_v1": {
+  "status": "partial",
+  "run": "v1 (vast, superseded)",
   "systems_available": {
    "mms": 347,
    "gtts": 347,
@@ -612,7 +792,11 @@
   }
  },
  "itw_diag": {
-  "status": "pending",
+  "status": "partial",
+  "n_itw": 31779,
+  "d1_itw4s_by_checkpoint": {
+   "runB2_ep22": 18.254
+  },
   "note": "adabn_ITW_unlabeled_DIAGNOSTIC uses unlabeled ITW audio for BatchNorm statistics (transductive): diagnostic only, never a reportable ITW result"
  }
 }

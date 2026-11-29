@@ -164,12 +164,12 @@ def load_vivos_test(limit=None) -> list[dict]:
     try:
         from datasets import load_dataset
         # the repo ships a loading script (no longer supported); the Hub's parquet conversion has the same data
+        from datasets import Audio
         ds = load_dataset('AILAB-VNUHCM/vivos', split='test', revision='refs/convert/parquet')
+        ds = ds.cast_column('audio', Audio(decode=False))      # decode ourselves: datasets' decoder needs torchcodec
         rows = []
         for i, r in enumerate(ds):
-            a = r['audio']; x = np.asarray(a['array'], np.float32)
-            if a['sampling_rate'] != 16000:
-                import librosa; x = librosa.resample(x, orig_sr=a['sampling_rate'], target_sr=16000)
+            x = _to16k(r['audio']['bytes'] if r['audio'].get('bytes') else r['audio']['path'])
             rows.append({'id': f'vivos{i}', 'audio': x})
             if limit and len(rows) >= limit:
                 break

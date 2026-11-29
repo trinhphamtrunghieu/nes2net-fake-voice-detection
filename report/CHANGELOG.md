@@ -2,6 +2,18 @@
 
 Newest first. One entry per manifest version.
 
+## v6 · 2026-11-29T09:28+00:00 (auto)
+
+- `english_full` (runB3_eval/partA_full_results_runB3.json): new, status done
+- `english_full_partial` (runB3_eval/partA_full_results.json): updated, status done
+- `ablation` (runB3_eval/partC_ablation.csv): new, status partial
+- `itw_diag` (runB3_itwdiag/results.json): new
+- `vi_bench_v2` (runB3_vi2/results.json): new, status partial
+- Regenerate: Abstract, Fine-tune paragraph, ITW analysis (checkpoints, BatchNorm variants, long utterances), Section V (ablation grid), Table I (ITW full, DF all, LA21), Table I (in progress), Table III (multi-system Vietnamese), VSASV paragraph
+- Note: ASVspoof 2021 LA (all 24 shards): EER 5.45% on all trials; the eval-phase split is not marked in this copy of the data, so no eval-phase number (say so in the table).
+- Note: first ITW diagnostic (D1): runB2 epoch-22 weights give ITW 4 s EER 18.25%, vs 14.95% for the epoch-50 average -> ITW improved with training between epochs 22 and 50; training continues to epoch 95 (runB3, started 09:15 UTC, vast).
+- Note: ablation grid has started (first rows only; status partial). Vietnamese v2 is running without viXTTS and without VIVOS (both need torchcodec on this box); VSASV will follow.
+
 ## v5 · 2026-11-29T09:03+00:00 (auto)
 
 - `english_full_partial` (runB3_eval/partA_full_results.json): updated, status partial

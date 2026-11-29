@@ -1,6 +1,6 @@
 {
- "version": 5,
- "updated_at": "2026-11-29T09:03+00:00",
+ "version": 6,
+ "updated_at": "2026-11-29T09:28+00:00",
  "jobs": {
   "eval": {
    "steps": [
@@ -11,7 +11,7 @@
     "ablation grid",
     "layer study"
    ],
-   "steps_finished": 3,
+   "steps_finished": 4,
    "all_done": false,
    "failed_steps": 0
   },
@@ -62,12 +62,12 @@
   "english_full": {
    "hf_path": "runB3_eval/partA_full_results_runB3.json",
    "local": "report/results/raw/runB3_eval/partA_full_results_runB3.json",
-   "sha256_16": null,
+   "sha256_16": "fbf01a67b7f4b186",
    "feeds": [
     "Table I (ITW full, DF all, LA21)",
     "Abstract"
    ],
-   "status": "partial"
+   "status": "done"
   },
   "english_full_partial": {
    "hf_path": "runB3_eval/partA_full_results.json",
@@ -76,7 +76,7 @@
    "feeds": [
     "Table I (in progress)"
    ],
-   "status": "partial"
+   "status": "done"
   },
   "vi_probe_runB3": {
    "hf_path": "runB3_eval/partVI_results_runB3.json",
@@ -99,11 +99,11 @@
   "ablation": {
    "hf_path": "runB3_eval/partC_ablation.csv",
    "local": "report/results/raw/runB3_eval/partC_ablation.csv",
-   "sha256_16": null,
+   "sha256_16": "1b343cfd8317dbfc",
    "feeds": [
     "Section V (ablation grid)"
    ],
-   "status": "pending"
+   "status": "partial"
   },
   "layers": {
    "hf_path": "runB3_eval/partC_layers.csv",
@@ -128,7 +128,7 @@
   "itw_diag": {
    "hf_path": "runB3_itwdiag/results.json",
    "local": "report/results/raw/runB3_itwdiag/results.json",
-   "sha256_16": null,
+   "sha256_16": "8133d490d74485fd",
    "feeds": [
     "ITW analysis (checkpoints, BatchNorm variants, long utterances)"
    ],
@@ -137,18 +137,18 @@
   "vi_bench_v2": {
    "hf_path": "runB3_vi2/results.json",
    "local": "report/results/raw/runB3_vi2/results.json",
-   "sha256_16": null,
+   "sha256_16": "51440f56856c3e35",
    "feeds": [
     "Table III (multi-system Vietnamese)",
     "VSASV paragraph",
     "Fine-tune paragraph"
    ],
-   "status": "pending"
+   "status": "partial"
   },
   "log_vi2": {
    "hf_path": "runB3_vi2/vi2.log",
    "local": "report/results/raw/runB3_vi2/vi2.log",
-   "sha256_16": "fe13f6927c893b1b",
+   "sha256_16": "2e78a7915d89b5e6",
    "feeds": [
     "job status"
    ],
@@ -157,7 +157,25 @@
   "log_itw": {
    "hf_path": "runB3_itwdiag/itw.log",
    "local": "report/results/raw/runB3_itwdiag/itw.log",
-   "sha256_16": "e3b0c44298fc1c14",
+   "sha256_16": "0d2976b5c54cee61",
+   "feeds": [
+    "job status"
+   ],
+   "status": null
+  },
+  "official_full": {
+   "hf_path": "official_eval/partA_full_results_official.json",
+   "local": "report/results/raw/official_eval/partA_full_results_official.json",
+   "sha256_16": null,
+   "feeds": [
+    "Table I (released checkpoint column: ITW full, DF all)"
+   ],
+   "status": null
+  },
+  "log_official": {
+   "hf_path": "official_eval_logs/official.log",
+   "local": "report/results/raw/official_eval_logs/official.log",
+   "sha256_16": null,
    "feeds": [
     "job status"
    ],
@@ -166,7 +184,7 @@
   "log_eval": {
    "hf_path": "runB3_eval_logs/eval_stdout.log",
    "local": "report/results/raw/runB3_eval_logs/eval_stdout.log",
-   "sha256_16": "a0165d9d69bf8fa5",
+   "sha256_16": "c4a3c0c0606a0487",
    "feeds": [
     "job status"
    ],
@@ -175,7 +193,7 @@
   "log_vi": {
    "hf_path": "runB3_vi_logs/vi_stdout.log",
    "local": "report/results/raw/runB3_vi_logs/vi_stdout.log",
-   "sha256_16": "0adaee835afcca97",
+   "sha256_16": "bbc1826e28567fb4",
    "feeds": [
     "job status"
    ],
