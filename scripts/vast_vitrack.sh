@@ -1,6 +1,6 @@
 #!/bin/bash
 # vast.ai onstart: Vietnamese track, reduced (report/VI_PLAN.md): VSASV subset build, P0, V0/V1/V2 seed 0.
-# Env: HF_TOKEN, REPO_REF, SEEDS (default 0). Results: <hub_repo>/runB3_vitrack/*.json, logs runB3_vitrack_logs/.
+# Env: HF_TOKEN, REPO_REF, SEEDS (default 0), WAIT_FOR_SUBSET, SKIP_P0. Results: <hub_repo>/runB3_vitrack/*.json, logs runB3_vitrack_logs/.
 # Image pytorch/pytorch:2.5.1-cuda12.4-cudnn9-runtime; pick hosts with inet cost ~0.001 $/GB (setup pulls ~15 GB).
 exec >> /root/onstart.log 2>&1
 set -x
@@ -39,8 +39,13 @@ nvidia-smi; nproc; df -h /root
 mkdir -p /root/work && cd /root/work
 W=/root/work/work; L=/root/vitrack.log; mkdir -p $W
 R() { echo "===== $(date -u +%H:%M) $*" >> $L; PYTHONPATH=/root/repo python -u -m nes2net.vi_track --work $W "$@" >> $L 2>&1; echo "===== exit $?" >> $L; }
-python -c "from huggingface_hub import HfApi; import sys; sys.exit(0 if 'vsasv_subset/vsasv_subset.tar' in HfApi().list_repo_files('trinhphamtrunghieu/nes2net-runs') else 1)" || R build
-R run --variant P0
+HAS='from huggingface_hub import HfApi; import sys; sys.exit(0 if "vsasv_subset/vsasv_subset.tar" in HfApi().list_repo_files("trinhphamtrunghieu/nes2net-runs") else 1)'
+if [ -n "$WAIT_FOR_SUBSET" ]; then
+  until python -c "$HAS"; do echo "waiting for the VSASV subset" >> $L; sleep 120; done   # another box builds it
+else
+  python -c "$HAS" || R build
+fi
+[ -n "$SKIP_P0" ] || R run --variant P0
 for s in ${SEEDS:-0}; do for v in V0 V1 V2; do R run --variant $v --seed $s; done; done
 echo "== VITRACK DONE" >> $L
 sleep 600
