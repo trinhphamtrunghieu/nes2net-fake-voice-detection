@@ -77,7 +77,7 @@ def main(argv=None):
     from .model import load_official_checkpoint
     p = argparse.ArgumentParser()
     p.add_argument('--work', required=True)
-    p.add_argument('cmd', choices=['cont', 'crops'])
+    p.add_argument('cmd', choices=['cont', 'crops', 'shortcut'])
     p.add_argument('--epochs', type=int, default=2)
     p.add_argument('--itw_n', type=int, default=4000)
     p.add_argument('--n', type=int, default=3000)
@@ -89,7 +89,43 @@ def main(argv=None):
     save = lambda: (json.dump(R, open(rp, 'w'), indent=1), _upload(rp, f'{a.cmd}.json'))
     ck = hf_hub_download('SpeechAntiSpoofingBenchmarks/Nes2Net', 'nes2net_x_DF1.65.pth')
 
-    if a.cmd == 'cont':
+    if a.cmd == 'shortcut':
+        # Does a TTS-mixed fine-tune (vi_track2 V3) separate TTS from bona fide, or FLEURS recordings from the rest?
+        # Score bona fide from OTHER sources (VIVOS test, VSASV test, ITW) against the same Vietnamese TTS spoofs.
+        from .model import SSLNes2Net
+        from .vi_bench import load_vivos_test, make_items
+        from .vi_track import load_vsasv
+        from .vi_track2 import load_tts, log_odds, eer_of
+        tts = load_tts(a.work)
+        vi_spoof = [it for it in tts['vi_test'] if it.label == 0]
+        fl_bona = [it for it in tts['vi_test'] if it.label == 1]
+        viv = make_items(load_vivos_test(limit=1000), {}, bona_tag='vivos')
+        vs = load_vsasv(a.work)['test']
+        itw = get_items('hfbench:InTheWild@2000')
+        tok = os.environ.get('HF_TOKEN')
+        def ft(f):
+            m = SSLNes2Net(pretrained_ssl=False)
+            sd = torch.load(hf_hub_download(REPO, f, token=tok), map_location='cpu')
+            m.load_state_dict({k: (v.float() if v.is_floating_point() else v) for k, v in sd.items()}); return m
+        models = {'released': lambda: load_official_checkpoint(ck), 'V0_s2': lambda: ft('demo_weights/V0_s2.fp16.pth'),
+                  'V3_s0_a1': lambda: ft('demo_weights/V3_s0_a1.fp16.pth')}
+        for mname, mk in models.items():
+            m = mk().to(dev)
+            sc = {}
+            for its in (vi_spoof, fl_bona, viv, vs, itw):
+                sc.update(log_odds(m, its, dev, workers))
+            mean = lambda its: round(float(np.mean([sc[i.key] for i in its])), 3)
+            R[mname] = {'eer_fleurs_bona_vs_vi_tts': eer_of(sc, fl_bona + vi_spoof),
+                        'eer_vivos_bona_vs_vi_tts': eer_of(sc, viv + vi_spoof),
+                        'eer_vsasv_bona_vs_vi_tts': eer_of(sc, [i for i in vs if i.label == 1] + vi_spoof),
+                        'eer_itw': eer_of(sc, itw),
+                        'mean_log_odds': {'vi_tts_spoof': mean(vi_spoof), 'fleurs_bona': mean(fl_bona), 'vivos_bona': mean(viv),
+                                          'vsasv_bona': mean([i for i in vs if i.label == 1]),
+                                          'itw_bona': mean([i for i in itw if i.label == 1]),
+                                          'itw_spoof': mean([i for i in itw if i.label == 0])}}
+            log.info('%s: %s', mname, R[mname]); save()
+            del m; torch.cuda.empty_cache()
+    elif a.cmd == 'cont':
         itw = get_items(f'hfbench:InTheWild@{a.itw_n}')
         tr, dv = get_items('asv19:train'), get_items('asv19:validation@6000')
         itw4s = lambda m: _eer(engine.score(m, itw, bs=48, device=dev, workers=workers, desc='ITW 4s'), itw)
