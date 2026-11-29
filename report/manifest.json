@@ -1,6 +1,6 @@
 {
- "version": 25,
- "updated_at": "2026-11-29T13:24+00:00",
+ "version": 26,
+ "updated_at": "2026-11-29T13:37+00:00",
  "jobs": {
   "eval": {
    "steps": [
@@ -11,8 +11,8 @@
     "ablation grid",
     "layer study"
    ],
-   "steps_finished": 5,
-   "all_done": false,
+   "steps_finished": 6,
+   "all_done": true,
    "failed_steps": 0
   },
   "vi": {
@@ -42,7 +42,7 @@
   "history_runB3": {
    "hf_path": "runB3/history.json",
    "local": "report/results/raw/runB3/history.json",
-   "sha256_16": "0cea7d45bfd440e8",
+   "sha256_16": "c188523af9cde548",
    "feeds": [
     "Fig. dev EER",
     "Training section"
@@ -108,11 +108,11 @@
   "layers": {
    "hf_path": "runB3_eval/partC_layers.csv",
    "local": "report/results/raw/runB3_eval/partC_layers.csv",
-   "sha256_16": null,
+   "sha256_16": "e5dca4a3c552611f",
    "feeds": [
     "Section V (SSL layer study)"
    ],
-   "status": "pending"
+   "status": "done"
   },
   "vi_bench": {
    "hf_path": "runB3_vi/results.json",
@@ -193,7 +193,7 @@
   "log_eval": {
    "hf_path": "runB3_eval_logs/eval_stdout.log",
    "local": "report/results/raw/runB3_eval_logs/eval_stdout.log",
-   "sha256_16": "14710e599382aa32",
+   "sha256_16": "d14146cb71b97106",
    "feeds": [
     "job status"
    ],

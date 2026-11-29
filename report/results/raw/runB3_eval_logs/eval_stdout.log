@@ -2243,3 +2243,6 @@ DF eval-phase 10 shards: 100%|█████████▉| 2085/2086 [05:12<0
 13:13:53 INFO  nes2net.run | layer L24 seed 2: ITW EER 19.89%
 13:17:30 INFO  nes2net.run | layer mix[8, 12, 18, 24] seed 0: ITW EER 24.75%
 13:21:07 INFO  nes2net.run | layer mix[8, 12, 18, 24] seed 1: ITW EER 25.55%
+13:24:44 INFO  nes2net.run | layer mix[8, 12, 18, 24] seed 2: ITW EER 25.80%
+===== exit 0
+== EVAL ALL DONE

@@ -2,6 +2,13 @@
 
 Newest first. One entry per manifest version.
 
+## v26 · 2026-11-29T13:37+00:00 (auto)
+
+- `history_runB3` (runB3/history.json): updated
+- `layers` (runB3_eval/partC_layers.csv): new, status done
+- Regenerate: Fig. dev EER, Section V (SSL layer study), Training section
+- Note: ablation grid and layer study DONE (eval box destroyed). Layers (frozen XLS-R, short back-end training, 3 seeds): ITW EER L8 26.2, L12 27.2, L18 27.0, L24 22.3, mix 25.4 - last layer generalises best. WiSE-FT seed 0/1 confirmation running (alphas 0.6/0.75/0.9). runB3 epoch 71.
+
 ## v25 · 2026-11-29T13:24+00:00 (auto)
 
 - `history_runB3` (runB3/history.json): updated

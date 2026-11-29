@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-11-29T13:24+00:00",
+ "generated_at": "2026-11-29T13:37+00:00",
  "jobs": {
   "eval": {
    "steps": [
@@ -10,8 +10,8 @@
     "ablation grid",
     "layer study"
    ],
-   "steps_finished": 5,
-   "all_done": false,
+   "steps_finished": 6,
+   "all_done": true,
    "failed_steps": 0
   },
   "vi": {
@@ -29,7 +29,7 @@
  },
  "training": {
   "status": "partial",
-  "epochs": 70,
+  "epochs": 71,
   "invalid_epochs": [
    24,
    25
@@ -39,7 +39,7 @@
    0.005144071246393514,
    47
   ],
-  "dev_eer_last": 0.108,
+  "dev_eer_last": 0.117,
   "dev_eer_by_epoch": {
    "1": 20.525,
    "2": 7.615,
@@ -110,7 +110,8 @@
    "67": 0.161,
    "68": 0.117,
    "69": 0.148,
-   "70": 0.108
+   "70": 0.108,
+   "71": 0.117
   }
  },
  "english": {
@@ -853,7 +854,69 @@
   ]
  },
  "layers": {
-  "status": "pending"
+  "status": "done",
+  "rows": [
+   {
+    "layers": "L8",
+    "n_seeds": 3,
+    "dev_eer": {
+     "mean": 0.0,
+     "std": 0.0
+    },
+    "itw_eer": {
+     "mean": 26.168,
+     "std": 3.322
+    }
+   },
+   {
+    "layers": "L12",
+    "n_seeds": 3,
+    "dev_eer": {
+     "mean": 0.037,
+     "std": 0.026
+    },
+    "itw_eer": {
+     "mean": 27.153,
+     "std": 1.298
+    }
+   },
+   {
+    "layers": "L18",
+    "n_seeds": 3,
+    "dev_eer": {
+     "mean": 0.346,
+     "std": 0.413
+    },
+    "itw_eer": {
+     "mean": 26.983,
+     "std": 1.066
+    }
+   },
+   {
+    "layers": "L24",
+    "n_seeds": 3,
+    "dev_eer": {
+     "mean": 1.292,
+     "std": 0.437
+    },
+    "itw_eer": {
+     "mean": 22.25,
+     "std": 2.556
+    }
+   },
+   {
+    "layers": "mix[8, 12, 18, 24]",
+    "n_seeds": 3,
+    "dev_eer": {
+     "mean": 0.0,
+     "std": 0.0
+    },
+    "itw_eer": {
+     "mean": 25.365,
+     "std": 0.45
+    }
+   }
+  ]
  },
  "vi_bench": {
   "status": "done",
