@@ -2,6 +2,17 @@
 
 Newest first. One entry per manifest version.
 
+## v10 · 2026-11-29T10:14+00:00 (auto)
+
+- `history_runB3` (runB3/history.json): updated
+- `ablation` (runB3_eval/partC_ablation.csv): updated, status partial
+- `itw_diag` (runB3_itwdiag/results.json): updated
+- `official_full` (official_eval/partA_full_results_official.json): new
+- Regenerate: Fig. dev EER, ITW analysis (checkpoints, BatchNorm variants, long utterances), Section V (ablation grid), Table I (released checkpoint column: ITW full, DF all), Training section
+- Note: KEY CHECK - released checkpoint scored with OUR code on ITW full utterance: EER 6.31% (paper: 5.52% best / 6.60% mean over runs). Our evaluation reproduces the paper's ITW level, so the gap of runB3 (17.67% full utt) is in our TRAINED MODEL, not in the evaluation. DF21 all shards for the released checkpoint is running.
+- Note: D2 complete. Average 47/42/38: as saved 15.00, recal clean 15.76, recal RawBoost 14.77, AdaBN on ITW (diagnostic) 12.83. For the averaged weights the BN statistics move ITW by up to ~2 points (AdaBN), for single-epoch weights by ~0.6; either way far from the released checkpoint (8.48% at 4 s) -> BN is a secondary factor.
+- Note: epoch 54: dev loss 0.0102 / aug 0.0224, dev EER 0.12% / 0.20%.
+
 ## v9 · 2026-11-29T10:02+00:00 (auto)
 
 - `history_runB3` (runB3/history.json): updated

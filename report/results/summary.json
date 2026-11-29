@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-11-29T10:02+00:00",
+ "generated_at": "2026-11-29T10:14+00:00",
  "jobs": {
   "eval": {
    "steps": [
@@ -29,7 +29,7 @@
  },
  "training": {
   "status": "partial",
-  "epochs": 52,
+  "epochs": 54,
   "invalid_epochs": [
    24,
    25
@@ -92,7 +92,9 @@
    "49": 0.157,
    "50": 0.117,
    "51": 0.117,
-   "52": 0.117
+   "52": 0.117,
+   "53": 0.119,
+   "54": 0.117
   }
  },
  "english": {
@@ -296,7 +298,9 @@
   },
   "released_ckpt_full": {
    "ITW full utt": {
-    "status": "pending"
+    "status": "done",
+    "eer_all_trials": 6.313,
+    "eer_eval_phase": null
    },
    "DF21 all shards": {
     "status": "pending"
@@ -491,18 +495,52 @@
    {
     "group": "A1_nest_ratio",
     "cfg": "{\"Nes_ratio\": [8, 4], \"backend\": \"nes2net_x\"}",
-    "n_seeds": 2,
+    "n_seeds": 3,
     "dev_eer": {
-     "mean": 0.721,
-     "std": 0.269
+     "mean": 0.764,
+     "std": 0.227
     },
     "asv19_test_n4000_eer": {
-     "mean": 2.081,
-     "std": 0.247
+     "mean": 1.994,
+     "std": 0.236
     },
     "hfbench_InTheWild_n4000_eer": {
-     "mean": 23.837,
-     "std": 0.663
+     "mean": 23.616,
+     "std": 0.625
+    }
+   },
+   {
+    "group": "A1_nest_ratio",
+    "cfg": "{\"Nes_ratio\": [8, 8], \"backend\": \"nes2net_x\"}",
+    "n_seeds": 3,
+    "dev_eer": {
+     "mean": 1.349,
+     "std": 0.752
+    },
+    "asv19_test_n4000_eer": {
+     "mean": 1.895,
+     "std": 0.323
+    },
+    "hfbench_InTheWild_n4000_eer": {
+     "mean": 25.753,
+     "std": 3.722
+    }
+   },
+   {
+    "group": "A1_nest_ratio",
+    "cfg": "{\"Nes_ratio\": [8, 16], \"backend\": \"nes2net_x\"}",
+    "n_seeds": 1,
+    "dev_eer": {
+     "mean": 0.906,
+     "std": 0.0
+    },
+    "asv19_test_n4000_eer": {
+     "mean": 2.85,
+     "std": 0.0
+    },
+    "hfbench_InTheWild_n4000_eer": {
+     "mean": 22.901,
+     "std": 0.0
     }
    }
   ]
@@ -1006,7 +1044,135 @@
    "runB3_last_state_ep50 | recal_rawboost_LA19": 13.125,
    "runB3_last_state_ep50 | adabn_ITW_unlabeled_DIAGNOSTIC": 12.458,
    "runB3_avg | as_saved": 15.004,
-   "runB3_avg | recal_clean_LA19": 15.759
+   "runB3_avg | recal_clean_LA19": 15.759,
+   "runB3_avg | recal_rawboost_LA19": 14.768,
+   "runB3_avg | adabn_ITW_unlabeled_DIAGNOSTIC": 12.832
+  },
+  "d3_long_utterances": {
+   "n": 3000,
+   "duration_s": {
+    "mean": 4.48,
+    "bona_mean": 3.74,
+    "spoof_mean": 5.23
+   },
+   "runB3_avg": {
+    "first4s": {
+     "all": 14.733,
+     "<4s": {
+      "eer": 17.511,
+      "n": 1742
+     },
+     "4-8s": {
+      "eer": 7.792,
+      "n": 886
+     },
+     "8-16s": {
+      "eer": 14.045,
+      "n": 320
+     },
+     ">=16s": {
+      "eer": 17.029,
+      "n": 52
+     }
+    },
+    "full_utt": {
+     "all": 17.467,
+     "<4s": {
+      "eer": 19.629,
+      "n": 1742
+     },
+     "4-8s": {
+      "eer": 13.767,
+      "n": 886
+     },
+     "8-16s": {
+      "eer": 31.909,
+      "n": 320
+     },
+     ">=16s": {
+      "eer": 31.884,
+      "n": 52
+     }
+    },
+    "multicrop_mean": {
+     "all": 20.0,
+     "<4s": {
+      "eer": 17.629,
+      "n": 1742
+     },
+     "4-8s": {
+      "eer": 19.412,
+      "n": 886
+     },
+     "8-16s": {
+      "eer": 20.955,
+      "n": 320
+     },
+     ">=16s": {
+      "eer": 14.855,
+      "n": 52
+     }
+    }
+   },
+   "runB3_last_state_ep50": {
+    "first4s": {
+     "all": 12.133,
+     "<4s": {
+      "eer": 14.18,
+      "n": 1742
+     },
+     "4-8s": {
+      "eer": 8.353,
+      "n": 886
+     },
+     "8-16s": {
+      "eer": 10.955,
+      "n": 320
+     },
+     ">=16s": {
+      "eer": 13.768,
+      "n": 52
+     }
+    },
+    "full_utt": {
+     "all": 15.2,
+     "<4s": {
+      "eer": 16.25,
+      "n": 1742
+     },
+     "4-8s": {
+      "eer": 8.585,
+      "n": 886
+     },
+     "8-16s": {
+      "eer": 23.091,
+      "n": 320
+     },
+     ">=16s": {
+      "eer": 32.971,
+      "n": 52
+     }
+    },
+    "multicrop_mean": {
+     "all": 17.2,
+     "<4s": {
+      "eer": 14.18,
+      "n": 1742
+     },
+     "4-8s": {
+      "eer": 16.376,
+      "n": 886
+     },
+     "8-16s": {
+      "eer": 17.136,
+      "n": 320
+     },
+     ">=16s": {
+      "eer": 12.681,
+      "n": 52
+     }
+    }
+   }
   },
   "note": "adabn_ITW_unlabeled_DIAGNOSTIC uses unlabeled ITW audio for BatchNorm statistics (transductive): diagnostic only, never a reportable ITW result"
  }
