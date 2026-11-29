@@ -946,3 +946,32 @@ vi_bench:  98%|█████████▊| 54/55 [00:14<00:00,  3.83it/s]
 2026-11-29 10:12:24,723 WARNING nes2net.vi_bench | gtts failed: 429 (Too Many Requests) from TTS API. Probable cause: Unknown
 2026-11-29 10:12:24,732 WARNING nes2net.vi_bench | gtts failed: 429 (Too Many Requests) from TTS API. Probable cause: Unknown
 2026-11-29 10:12:25,312 WARNING nes2net.vi_bench | gtts failed: 429 (Too Many Requests) from TTS API. Probable cause: Unknown
+2026-11-29 10:12:28,982 WARNING nes2net.vi_bench | gtts failed: 429 (Too Many Requests) from TTS API. Probable cause: Unknown
+2026-11-29 10:12:49,920 WARNING nes2net.vi_bench | gtts failed: 429 (Too Many Requests) from TTS API. Probable cause: Unknown
+2026-11-29 10:12:50,385 WARNING nes2net.vi_bench | gtts failed: 429 (Too Many Requests) from TTS API. Probable cause: Unknown
+2026-11-29 10:12:51,972 WARNING nes2net.vi_bench | gtts failed: 429 (Too Many Requests) from TTS API. Probable cause: Unknown
+2026-11-29 10:12:54,400 WARNING nes2net.vi_bench | gtts failed: 429 (Too Many Requests) from TTS API. Probable cause: Unknown
+2026-11-29 10:12:54,424 WARNING nes2net.vi_bench | gtts failed: 429 (Too Many Requests) from TTS API. Probable cause: Unknown
+2026-11-29 10:12:55,051 WARNING nes2net.vi_bench | gtts failed: 429 (Too Many Requests) from TTS API. Probable cause: Unknown
+2026-11-29 10:12:58,678 WARNING nes2net.vi_bench | gtts failed: 429 (Too Many Requests) from TTS API. Probable cause: Unknown
+2026-11-29 10:12:59,186 WARNING nes2net.vi_bench | gtts failed: 429 (Too Many Requests) from TTS API. Probable cause: Unknown
+2026-11-29 10:13:19,670 WARNING nes2net.vi_bench | gtts failed: 429 (Too Many Requests) from TTS API. Probable cause: Unknown
+2026-11-29 10:13:19,855 WARNING nes2net.vi_bench | gtts failed: 429 (Too Many Requests) from TTS API. Probable cause: Unknown
+2026-11-29 10:13:21,745 WARNING nes2net.vi_bench | gtts failed: 429 (Too Many Requests) from TTS API. Probable cause: Unknown
+2026-11-29 10:13:23,710 WARNING nes2net.vi_bench | gtts failed: 429 (Too Many Requests) from TTS API. Probable cause: Unknown
+2026-11-29 10:13:24,312 WARNING nes2net.vi_bench | gtts failed: 429 (Too Many Requests) from TTS API. Probable cause: Unknown
+2026-11-29 10:13:25,002 WARNING nes2net.vi_bench | gtts failed: 429 (Too Many Requests) from TTS API. Probable cause: Unknown
+2026-11-29 10:13:28,144 WARNING nes2net.vi_bench | gtts failed: 429 (Too Many Requests) from TTS API. Probable cause: Unknown
+2026-11-29 10:13:28,942 WARNING nes2net.vi_bench | gtts failed: 429 (Too Many Requests) from TTS API. Probable cause: Unknown
+2026-11-29 10:13:49,395 WARNING nes2net.vi_bench | gtts failed: 429 (Too Many Requests) from TTS API. Probable cause: Unknown
+2026-11-29 10:13:49,446 WARNING nes2net.vi_bench | gtts failed: 429 (Too Many Requests) from TTS API. Probable cause: Unknown
+2026-11-29 10:13:51,822 WARNING nes2net.vi_bench | gtts failed: 429 (Too Many Requests) from TTS API. Probable cause: Unknown
+2026-11-29 10:13:53,259 WARNING nes2net.vi_bench | gtts failed: 429 (Too Many Requests) from TTS API. Probable cause: Unknown
+2026-11-29 10:13:54,179 WARNING nes2net.vi_bench | gtts failed: 429 (Too Many Requests) from TTS API. Probable cause: Unknown
+2026-11-29 10:13:54,901 WARNING nes2net.vi_bench | gtts failed: 429 (Too Many Requests) from TTS API. Probable cause: Unknown
+2026-11-29 10:13:57,914 WARNING nes2net.vi_bench | gtts failed: 429 (Too Many Requests) from TTS API. Probable cause: Unknown
+2026-11-29 10:13:58,540 WARNING nes2net.vi_bench | gtts failed: 429 (Too Many Requests) from TTS API. Probable cause: Unknown
+2026-11-29 10:14:19,101 WARNING nes2net.vi_bench | gtts failed: 429 (Too Many Requests) from TTS API. Probable cause: Unknown
+2026-11-29 10:14:19,235 WARNING nes2net.vi_bench | gtts failed: 429 (Too Many Requests) from TTS API. Probable cause: Unknown
+2026-11-29 10:14:19,238 INFO nes2net.vi_bench | gtts: 0/149 new sentences in 10.0 min
+10:16:51 INFO  nes2net.train | == epoch 1/3 | train loss 0.2501 | val loss 0.0378 / aug nan | val EER 0.00% / aug nan% | best 0.0378 / inf | saved | train 1.5 + val 0.4 min

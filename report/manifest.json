@@ -1,6 +1,6 @@
 {
- "version": 10,
- "updated_at": "2026-11-29T10:14+00:00",
+ "version": 11,
+ "updated_at": "2026-11-29T10:21+00:00",
  "jobs": {
   "eval": {
    "steps": [
@@ -99,7 +99,7 @@
   "ablation": {
    "hf_path": "runB3_eval/partC_ablation.csv",
    "local": "report/results/raw/runB3_eval/partC_ablation.csv",
-   "sha256_16": "dea425c08928e064",
+   "sha256_16": "4c9293e19cf2686e",
    "feeds": [
     "Section V (ablation grid)"
    ],
@@ -137,7 +137,7 @@
   "vi_bench_v2": {
    "hf_path": "runB3_vi2/results.json",
    "local": "report/results/raw/runB3_vi2/results.json",
-   "sha256_16": "220ab51d0ea5ff98",
+   "sha256_16": "2ab19b80d5b71438",
    "feeds": [
     "Table III (multi-system Vietnamese)",
     "VSASV paragraph",
@@ -148,7 +148,7 @@
   "log_vi2": {
    "hf_path": "runB3_vi2/vi2.log",
    "local": "report/results/raw/runB3_vi2/vi2.log",
-   "sha256_16": "517bcb0ab0148ca1",
+   "sha256_16": "486f857a83de6240",
    "feeds": [
     "job status"
    ],
@@ -175,7 +175,7 @@
   "log_official": {
    "hf_path": "official_eval_logs/official.log",
    "local": "report/results/raw/official_eval_logs/official.log",
-   "sha256_16": "f8077a0fae103c6e",
+   "sha256_16": "9d15dbd0f899f889",
    "feeds": [
     "job status"
    ],

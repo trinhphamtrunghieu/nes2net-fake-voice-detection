@@ -2,6 +2,14 @@
 
 Newest first. One entry per manifest version.
 
+## v11 · 2026-11-29T10:21+00:00 (auto)
+
+- `ablation` (runB3_eval/partC_ablation.csv): updated, status partial
+- `vi_bench_v2` (runB3_vi2/results.json): updated, status partial
+- Regenerate: Fine-tune paragraph, Section V (ablation grid), Table III (multi-system Vietnamese), VSASV paragraph
+- Note: D3 complete (balanced ITW subset, 3000 utts; bona mean 3.7 s vs spoof 5.2 s, 58% of utts < 4 s). EER first 4 s / full utterance / mean over 4 s windows: avg 14.73 / 17.47 / 20.00; epoch-50 weights 12.13 / 15.20 / 17.20. By duration (epoch 50, first 4 s vs full): <4 s 14.18 vs 16.25; 4-8 s 8.35 vs 8.59; 8-16 s 10.96 vs 23.09; >=16 s 13.77 vs 32.97. -> Whole-utterance scoring breaks on long files (>8 s) for our model (trained on 4 s crops); multi-window averaging does not fix it; short (<4 s, tiled to 4 s) utterances are the largest error group. The released checkpoint does better on full utterances (6.31%) than at 4 s (8.48%), so our model generalises worse to lengths/conditions unseen in training.
+- Note: ITW diagnostics job finished (D1-D3).
+
 ## v10 · 2026-11-29T10:14+00:00 (auto)
 
 - `history_runB3` (runB3/history.json): updated
