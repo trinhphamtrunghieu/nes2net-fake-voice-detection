@@ -43,6 +43,8 @@ ARTIFACTS = {
     'vi_bench_v2': ('runB3_vi2/results.json', ['Table III (multi-system Vietnamese)', 'VSASV paragraph', 'Fine-tune paragraph']),
     'log_vi2': ('runB3_vi2/vi2.log', ['job status']),
     'log_itw': ('runB3_itwdiag/itw.log', ['job status']),
+    'official_full': ('official_eval/partA_full_results_official.json', ['Table I (released checkpoint column: ITW full, DF all)']),
+    'log_official': ('official_eval_logs/official.log', ['job status']),
     'log_eval': ('runB3_eval_logs/eval_stdout.log', ['job status']),
     'log_vi': ('runB3_vi_logs/vi_stdout.log', ['job status']),
     'notes': ('NOTES.md', ['Reproducibility', 'Limitations']),
@@ -137,6 +139,10 @@ def summarize():
                          'breakdown_eer': {a: r2(v) for a, v in (r.get('phase_eval_breakdown_eer') or {}).items()}}
         else:
             eng[name] = {'status': 'pending'}
+    of = load('official_full') or {}
+    eng['released_ckpt_full'] = {name: ({'status': 'done', 'eer_all_trials': r2(of[k].get('all_trials', {}).get('eer')),
+                                         'eer_eval_phase': r2(of[k].get('phase_eval', {}).get('eer'))} if k in of else {'status': 'pending'})
+                                 for k, name in (('In-the-Wild (full utt)', 'ITW full utt'), ('ASVspoof2021 DF', 'DF21 all shards'))}
     S['english'] = eng
 
     # Vietnamese probe (FLEURS vs MMS-TTS)
