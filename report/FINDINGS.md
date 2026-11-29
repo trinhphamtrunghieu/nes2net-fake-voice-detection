@@ -132,7 +132,7 @@ Demo, Kết quả thí nghiệm, Giới hạn, Giới thiệu. Smoke test (`runB
 All three models accept English Google TTS as bona fide: adapting to VSASV (no TTS in its public copy) does not fix
 unseen modern TTS. Next step: TTS-mixed fine-tune with a held-out TTS system (anecdotal: 2 clips).
 
-## 7. Round 2: TTS-mixed fine-tune and variants (DRAFT, 29/11 17:45 UTC; V4/V5/V6 still running)
+## 7. Round 2: TTS-mixed fine-tune and variants (29/11 18:15 UTC; V4 seed 0 pending, all others final)
 
 Design: `nes2net/vi_track2.py` docstring. All runs: released checkpoint -> 3 epochs on VSASV (+ variant data), WiSE-FT
 alphas 0.5-1.0 scored; **alpha and decision threshold chosen on dev only** (mean of VSASV-dev and TTS-dev pooled
@@ -148,9 +148,9 @@ Mean ± std over seeds, **dev-chosen alpha** (EER %):
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | V0 VSASV only | 3 | 7.38 ± 1.39 | 20.2 ± 11.9 | 5.76 | 7.49 | 35.8 ± 11.8 | **6.98** | 0.5 / 0.6 / 0.9 |
 | **V3 + TTS spoofs** | 3 | 6.76 ± 0.53 | 6.71 | **0.02** | **0.00** | **6.58 ± 1.96** | 12.17 ± 1.67 | 1.0 / 1.0 / 0.75 |
-| V4 V3 + codec aug | 1 (PENDING 3) | 6.83 | 2.50 | 0.00 | 0.00 | 9.67 | 12.85 | 0.9 |
-| V5 V3 + XLS-R 0-11 frozen | 2 (PENDING 3) | 8.15 | 19.1 | 0.61 | 0.18 | 17.0 | 9.23 | 0.75 / 0.75 |
-| V6 V3 + ASVspoof19 rehearsal | 2 (PENDING 3) | 6.05 | 4.55 | 0.00 | 0.04 | 5.00 | 10.47 | 0.9 / 0.9 |
+| V4 V3 + codec aug | 2 (seed 0 PENDING) | 6.83 | 5.06 | 0.00 | 0.00 | 6.71 | 12.37 | 0.9 / 0.9 |
+| V5 V3 + XLS-R 0-11 frozen | 3 | 9.22 ± 1.51 | 23.8 ± 6.9 | 0.86 | 0.41 | 20.9 ± 6.4 | 8.54 ± 0.98 | 0.75 / 0.75 / 0.6 |
+| **V6 V3 + ASVspoof19 rehearsal** | 3 | **6.25 ± 0.78** | **4.72 ± 0.44** | 0.00 | 0.02 | **6.22 ± 1.75** | 10.32 ± 0.67 | 0.9 / 0.9 / 0.9 |
 
 At alpha 1.0 (no interpolation): V0 VSASV 6.72, TTS-vi unseen 14.1, TTS-en 25.1, ITW 8.97; V3 7.11 / 0.02 / 8.89 /
 13.25. At alpha 0.75: V0 5.88 / 9.51 / 41.3 / 7.10; V3 7.78 / 0.02 / 5.69 / 9.60 (`vi_track2_table.json`).
@@ -168,7 +168,22 @@ Reading:
 1. Adding ~2000 Vietnamese TTS files (two systems) to the fine-tune removes the TTS forgetting and generalises to
    **unseen** TTS systems, Vietnamese (gtts, edge_m: 0.0) and English (gTTS/Edge en: 35.8 -> 6.6), with VSASV unchanged.
 2. Cost: ITW (English in-the-wild) gets worse (7.0 -> 12.2). The shortcut check rules out a recording-channel
-   artefact; V6 (rehearsal with ASVspoof19) recovers part of it (10.5) and is the best trade-off so far (PENDING s2).
+   artefact. **V6 (rehearsal with 3000 ASVspoof19 files) is the best variant**: best VSASV (6.25) and replay (4.7),
+   TTS unseen ~0, English TTS 6.2, and recovers part of the ITW cost (10.3); its dev-chosen alpha is 0.9 on all 3 seeds.
+   Codec augmentation (V4) adds nothing on these test sets (none of them is codec-degraded).
 3. Dev-chosen alpha: V0 picks small alphas (forgetting matters on TTS-dev); V3 picks 0.75-1.0 (little to forget).
 4. Freezing the lower half of XLS-R (V5) hurts VSASV/replay/English TTS: the lower layers must adapt.
 5. Adversarial attacks are the type that does not transfer from the others (P2).
+
+Demo (Space redeployed 18:08 UTC): model "Tiếng Việt: fine-tune VSASV + TTS (V6, khuyên dùng)" = V6 seed 0, alpha 0.9,
+default threshold 3.85 (dev EER threshold, `demo_weights/V6_s0_export.json`). Smoke test
+(`runB3_quick_logs/demo_smoke3.txt`, log-odds; bona fide if above the model's threshold):
+
+| Clip | Paper (thr 0) | V6 (thr 3.85) |
+| --- | --- | --- |
+| LibriSpeech real | +9.68 bona | +7.22 bona |
+| gTTS Vietnamese | -4.50 spoof | -12.34 spoof |
+| gTTS English (US) | +5.86 **bona (miss)** | +1.27 spoof |
+| gTTS English (UK) | +8.80 **bona (miss)** | +2.63 spoof |
+
+V6 fixes the demo failure on these clips, with a small margin to the threshold (2 clips: anecdotal).

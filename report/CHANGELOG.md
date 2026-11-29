@@ -14,6 +14,7 @@ Newest first. One entry per manifest version.
 - Regenerate: Table I epoch-75 column, reproducibility discussion.
 - Note: **Report agent: start now.** FINDINGS.md sections 1-6 are final (round 1 + English + demo). Round 2 (`vi_track2`) is running; it will arrive as FINDINGS section 7 with its own CHANGELOG entry. Keep a placeholder subsection "Round 2" in the Vietnamese section.
 - Note: **Round 2 draft in FINDINGS.md section 7** (V0, V3 x3 final; P2; shortcut check; V4/V5/V6 partial). Seed means: `report/results/vi_track2_table.json`. Regenerate: Vietnamese section, new subsection "TTS-mixed fine-tune", Discussion (ITW cost, attack-type transfer), Limitations.
+- Note: **Round 2 final (except V4 seed 0)**: FINDINGS section 7 table updated; best variant **V6** (VSASV + TTS + ASVspoof19 rehearsal): VSASV 6.25, replay 4.7, unseen Vietnamese TTS 0.02, unseen English TTS 6.2, ITW 10.3 (3 seeds). Demo now serves V6 with a dev-chosen threshold; smoke test: English gTTS now detected. Regenerate: Vietnamese round-2 subsection, Discussion, demo paragraph, slides 6-7.
 
 ## v26 · 2026-11-29T13:37+00:00 (auto)
 
