@@ -1,6 +1,6 @@
 # Handoff: Nes2Net reproduction + Vietnamese track (for the next agent)
 
-Last update: **2026-11-29 16:25 UTC** (keep this line current). Reader: an agent taking over the experiment
+Last update: **2026-11-29 16:28 UTC** (keep this line current). Reader: an agent taking over the experiment
 work. Read this file first, then `report/FINDINGS.md` (all results so far), then `report/AGENT_GUIDE.md`.
 
 ## 1. The user and the rules
@@ -163,3 +163,4 @@ If something breaks: fix `vi_track2.py`, run `python3 -m pytest -q tests/test_vi
 
 - 2026-11-29 16:20 UTC: created (round 2 running on 6 vast boxes + 2 Kaggle kernels).
 - 2026-11-29 16:25 UTC: section 1b, credentials and how to request them from Hieu.
+- 2026-11-29 16:28 UTC: TTS build finished on box A (vi_train mms 1000 + edge_f 1000; vi_dev 149 sentences; vi_test 347 x mms/edge_f/gtts/edge_m; en_test 300 x gtts_en/edge_en); tar uploading. Credit $4.39.
