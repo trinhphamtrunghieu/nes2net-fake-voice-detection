@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-11-29T11:59+00:00",
+ "generated_at": "2026-11-29T12:15+00:00",
  "jobs": {
   "eval": {
    "steps": [
@@ -29,7 +29,7 @@
  },
  "training": {
   "status": "partial",
-  "epochs": 62,
+  "epochs": 63,
   "invalid_epochs": [
    24,
    25
@@ -39,7 +39,7 @@
    0.005144071246393514,
    47
   ],
-  "dev_eer_last": 0.126,
+  "dev_eer_last": 0.117,
   "dev_eer_by_epoch": {
    "1": 20.525,
    "2": 7.615,
@@ -102,7 +102,8 @@
    "59": 0.126,
    "60": 0.157,
    "61": 0.157,
-   "62": 0.126
+   "62": 0.126,
+   "63": 0.117
   }
  },
  "english": {
@@ -719,6 +720,40 @@
     "hfbench_InTheWild_n4000_eer": {
      "mean": 19.308,
      "std": 1.152
+    }
+   },
+   {
+    "group": "A4_dilation_kernel",
+    "cfg": "{\"backend\": \"nes2net_x\", \"dilation\": 1}",
+    "n_seeds": 3,
+    "dev_eer": {
+     "mean": 0.82,
+     "std": 0.205
+    },
+    "asv19_test_n4000_eer": {
+     "mean": 1.923,
+     "std": 0.146
+    },
+    "hfbench_InTheWild_n4000_eer": {
+     "mean": 24.282,
+     "std": 1.132
+    }
+   },
+   {
+    "group": "A4_dilation_kernel",
+    "cfg": "{\"backend\": \"nes2net_x\", \"dilation\": 2}",
+    "n_seeds": 3,
+    "dev_eer": {
+     "mean": 1.368,
+     "std": 0.751
+    },
+    "asv19_test_n4000_eer": {
+     "mean": 2.507,
+     "std": 0.746
+    },
+    "hfbench_InTheWild_n4000_eer": {
+     "mean": 22.634,
+     "std": 1.58
     }
    }
   ]
@@ -1596,6 +1631,7 @@
      "itw_subset": 2000
     },
     "train_min": null,
+    "epochs": 3,
     "eval": {
      "vsasv_test": {
       "n_bona": 3000,
@@ -1652,6 +1688,7 @@
      "itw_subset": 2000
     },
     "train_min": 14.8,
+    "epochs": 3,
     "eval": {
      "vsasv_test": {
       "n_bona": 3000,
@@ -1708,6 +1745,7 @@
      "itw_subset": 2000
     },
     "train_min": 13.6,
+    "epochs": 3,
     "eval": {
      "vsasv_test": {
       "n_bona": 3000,
@@ -1764,6 +1802,7 @@
      "itw_subset": 2000
     },
     "train_min": 15.6,
+    "epochs": 3,
     "eval": {
      "vsasv_test": {
       "n_bona": 3000,
@@ -1820,6 +1859,7 @@
      "itw_subset": 2000
     },
     "train_min": 14.3,
+    "epochs": 3,
     "eval": {
      "vsasv_test": {
       "n_bona": 3000,
@@ -1858,8 +1898,122 @@
       "bona_mean": 1.3977097889733694
      }
     }
+   },
+   "V2_s0": {
+    "variant": "V2",
+    "seed": 0,
+    "cfg": {
+     "bn_recal_batches": 200,
+     "multi_bona": true
+    },
+    "n": {
+     "train": 12600,
+     "dev": 1640,
+     "test": 6120,
+     "vsasv_test": 6120,
+     "tts_fleurs_bona": 1735,
+     "tts_vivos_bona": 2148,
+     "itw_subset": 2000
+    },
+    "train_min": 20.7,
+    "epochs": 3,
+    "eval": {
+     "vsasv_test": {
+      "n_bona": 3000,
+      "adversarial_attack": 10.067,
+      "replay": 4.167,
+      "voice_conversion": 6.817,
+      "pooled_all": 8.17,
+      "bona_mean": 1.8176000162760417
+     },
+     "tts_fleurs_bona": {
+      "n_bona": 347,
+      "edge_f": 6.052,
+      "edge_m": 17.867,
+      "gtts": 4.899,
+      "mms": 10.663,
+      "pooled_all": 12.392,
+      "pooled_held_out": 15.274,
+      "pooled_seen": 8.357,
+      "bona_mean": 1.702304631213977
+     },
+     "tts_vivos_bona": {
+      "n_bona": 760,
+      "edge_f": 5.435,
+      "edge_m": 21.255,
+      "gtts": 3.715,
+      "mms": 9.558,
+      "pooled_all": 12.003,
+      "pooled_held_out": 15.406,
+      "pooled_seen": 6.741,
+      "bona_mean": 1.628587582236842
+     },
+     "itw_subset": {
+      "n_bona": 1260,
+      "-": 12.407,
+      "pooled_all": 12.407,
+      "bona_mean": 1.526158699156746
+     }
+    }
+   },
+   "V2_s1": {
+    "variant": "V2",
+    "seed": 1,
+    "cfg": {
+     "bn_recal_batches": 200,
+     "multi_bona": true
+    },
+    "n": {
+     "train": 12600,
+     "dev": 1640,
+     "test": 6120,
+     "vsasv_test": 6120,
+     "tts_fleurs_bona": 1735,
+     "tts_vivos_bona": 2148,
+     "itw_subset": 2000
+    },
+    "train_min": 19.0,
+    "epochs": 3,
+    "eval": {
+     "vsasv_test": {
+      "n_bona": 3000,
+      "adversarial_attack": 10.4,
+      "replay": 2.667,
+      "voice_conversion": 7.2,
+      "pooled_all": 8.333,
+      "bona_mean": 1.7318483479817708
+     },
+     "tts_fleurs_bona": {
+      "n_bona": 347,
+      "edge_f": 7.493,
+      "edge_m": 16.138,
+      "gtts": 2.882,
+      "mms": 11.527,
+      "pooled_all": 11.852,
+      "pooled_held_out": 13.833,
+      "pooled_seen": 8.069,
+      "bona_mean": 1.677306601224784
+     },
+     "tts_vivos_bona": {
+      "n_bona": 760,
+      "edge_f": 5.711,
+      "edge_m": 19.601,
+      "gtts": 3.098,
+      "mms": 11.277,
+      "pooled_all": 12.003,
+      "pooled_held_out": 14.579,
+      "pooled_seen": 7.083,
+      "bona_mean": 1.609178402549342
+     },
+     "itw_subset": {
+      "n_bona": 1260,
+      "-": 12.994,
+      "pooled_all": 12.994,
+      "bona_mean": 1.5329229445684525
+     }
+    }
    }
   },
-  "note": "init = released checkpoint; vsasv_test is speaker-disjoint from train/dev; tts_* = cross-source probe (P3); itw_subset = English forgetting check"
+  "note": "init = released checkpoint; vsasv_test is speaker-disjoint from train/dev; tts_* = cross-source probe (P3); itw_subset = English forgetting check; <V>_e10_s<seed> = same variant fine-tuned 10 epochs instead of 3"
  }
 }

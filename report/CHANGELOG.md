@@ -2,6 +2,13 @@
 
 Newest first. One entry per manifest version.
 
+## v20 · 2026-11-29T12:15+00:00 (auto)
+
+- `history_runB3` (runB3/history.json): updated
+- `ablation` (runB3_eval/partC_ablation.csv): updated, status partial
+- Regenerate: Fig. dev EER, Section V (ablation grid), Training section
+- Note: VI track V2 (+FLEURS/VIVOS bona) s0/s1: VSASV 8.17/8.33, TTS-FLEURS 12.4/11.9, TTS-VIVOS 12.0/12.0, ITW 12.4/13.0 — extra bonafide does NOT fix the TTS forgetting and hurts VSASV/ITW; V0 is the best reduced variant. A 10-epoch V0 fine-tune (V0_e10_s0/s1) is running to test whether longer fine-tuning helps. runB3 epoch 64; ablation at A4_dilation_kernel; released DF21 shard 64/80.
+
 ## v19 · 2026-11-29T11:59+00:00 (auto)
 
 - `history_runB3` (runB3/history.json): updated
