@@ -1,6 +1,6 @@
 {
- "version": 8,
- "updated_at": "2026-11-29T09:50+00:00",
+ "version": 9,
+ "updated_at": "2026-11-29T10:02+00:00",
  "jobs": {
   "eval": {
    "steps": [
@@ -42,7 +42,7 @@
   "history_runB3": {
    "hf_path": "runB3/history.json",
    "local": "report/results/raw/runB3/history.json",
-   "sha256_16": "3610ad493c05ee25",
+   "sha256_16": "3a4ed2c6311bc39d",
    "feeds": [
     "Fig. dev EER",
     "Training section"
@@ -99,7 +99,7 @@
   "ablation": {
    "hf_path": "runB3_eval/partC_ablation.csv",
    "local": "report/results/raw/runB3_eval/partC_ablation.csv",
-   "sha256_16": "6f071c9a61bda4a8",
+   "sha256_16": "99074bc12ed65819",
    "feeds": [
     "Section V (ablation grid)"
    ],
@@ -128,7 +128,7 @@
   "itw_diag": {
    "hf_path": "runB3_itwdiag/results.json",
    "local": "report/results/raw/runB3_itwdiag/results.json",
-   "sha256_16": "4f10f8835a4dcd10",
+   "sha256_16": "7565a009312ffed7",
    "feeds": [
     "ITW analysis (checkpoints, BatchNorm variants, long utterances)"
    ],
@@ -148,7 +148,7 @@
   "log_vi2": {
    "hf_path": "runB3_vi2/vi2.log",
    "local": "report/results/raw/runB3_vi2/vi2.log",
-   "sha256_16": "f116d3e9efc80010",
+   "sha256_16": "eccb9609632b9f43",
    "feeds": [
     "job status"
    ],
@@ -157,7 +157,7 @@
   "log_itw": {
    "hf_path": "runB3_itwdiag/itw.log",
    "local": "report/results/raw/runB3_itwdiag/itw.log",
-   "sha256_16": "a2aa5972352336f5",
+   "sha256_16": "974226cebe7bb43b",
    "feeds": [
     "job status"
    ],
@@ -175,7 +175,7 @@
   "log_official": {
    "hf_path": "official_eval_logs/official.log",
    "local": "report/results/raw/official_eval_logs/official.log",
-   "sha256_16": "388fca126cd1e982",
+   "sha256_16": "b919e326fc679ceb",
    "feeds": [
     "job status"
    ],

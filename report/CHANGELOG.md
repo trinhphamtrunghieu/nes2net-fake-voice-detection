@@ -2,6 +2,15 @@
 
 Newest first. One entry per manifest version.
 
+## v9 · 2026-11-29T10:02+00:00 (auto)
+
+- `history_runB3` (runB3/history.json): updated
+- `ablation` (runB3_eval/partC_ablation.csv): updated, status partial
+- `itw_diag` (runB3_itwdiag/results.json): updated
+- Regenerate: Fig. dev EER, ITW analysis (checkpoints, BatchNorm variants, long utterances), Section V (ablation grid), Training section
+- Note: D2 (ITW 4 s EER, BatchNorm statistics on fixed weights). Epoch-50 weights: as saved 13.02, recal on clean LA19 13.64, recal on RawBoost LA19 (training procedure) 13.13, AdaBN on unlabeled ITW (diagnostic only) 12.46. Average 47/42/38: as saved 15.00, recal clean 15.76 (rest pending). Conclusion so far: all variants within ~1 point, AdaBN only -0.6 -> BatchNorm statistics are NOT the main cause of the ITW gap; checkpoint choice (D1, +-2 points) and the weights themselves matter more.
+- Note: epoch 53: dev loss 0.0384 / aug 0.0727, dev EER 0.12% / 0.12%.
+
 ## v8 · 2026-11-29T09:50+00:00 (auto)
 
 - `history_runB3` (runB3/history.json): updated

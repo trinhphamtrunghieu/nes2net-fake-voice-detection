@@ -10,6 +10,11 @@
   "runB3_avg": 15.004
  },
  "d2_bn_variants_itw4s": {
-  "runB3_last_state_ep50 | as_saved": 13.024
+  "runB3_last_state_ep50 | as_saved": 13.024,
+  "runB3_last_state_ep50 | recal_clean_LA19": 13.641,
+  "runB3_last_state_ep50 | recal_rawboost_LA19": 13.125,
+  "runB3_last_state_ep50 | adabn_ITW_unlabeled_DIAGNOSTIC": 12.458,
+  "runB3_avg | as_saved": 15.004,
+  "runB3_avg | recal_clean_LA19": 15.759
  }
 }
