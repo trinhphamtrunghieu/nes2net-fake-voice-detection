@@ -2,6 +2,15 @@
 
 Newest first. One entry per manifest version.
 
+## v7 · 2026-11-29T09:39+00:00 (auto)
+
+- `ablation` (runB3_eval/partC_ablation.csv): updated, status partial
+- `itw_diag` (runB3_itwdiag/results.json): updated
+- `vi_bench_v2` (runB3_vi2/results.json): updated, status partial
+- Regenerate: Fine-tune paragraph, ITW analysis (checkpoints, BatchNorm variants, long utterances), Section V (ablation grid), Table III (multi-system Vietnamese), VSASV paragraph
+- Note: D1 (ITW 4 s EER by checkpoint): runB2 ep22 18.25, runB3 ep38 16.97, ep41 14.07, ep42 15.04, ep47 13.36 (avg of 47/42/38 = 14.95). Trend down with training but +-2 points between neighbouring checkpoints: ITW is very sensitive to which checkpoint is picked, while LA19 dev EER is flat (0.12-0.20%).
+- Note: continued training epoch 51 (runB3, after restart from ep50): dev loss 0.0555 / aug 0.1117, dev EER 0.12% / 0.12%.
+
 ## v6 · 2026-11-29T09:28+00:00 (auto)
 
 - `english_full` (runB3_eval/partA_full_results_runB3.json): new, status done

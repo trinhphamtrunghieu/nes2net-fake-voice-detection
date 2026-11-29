@@ -1,6 +1,10 @@
 {
  "n_itw": 31779,
  "d1_itw4s_by_checkpoint": {
-  "runB2_ep22": 18.254
+  "runB2_ep22": 18.254,
+  "runB3_ep38": 16.97,
+  "runB3_ep41": 14.073,
+  "runB3_ep42": 15.038,
+  "runB3_ep47": 13.364
  }
 }

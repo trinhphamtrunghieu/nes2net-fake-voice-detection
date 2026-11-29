@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-11-29T09:28+00:00",
+ "generated_at": "2026-11-29T09:39+00:00",
  "jobs": {
   "eval": {
    "steps": [
@@ -417,6 +417,40 @@
      "mean": 33.667,
      "std": 4.323
     }
+   },
+   {
+    "group": "A0_baselines",
+    "cfg": "{\"backend\": \"nes2net\"}",
+    "n_seeds": 3,
+    "dev_eer": {
+     "mean": 1.047,
+     "std": 0.44
+    },
+    "asv19_test_n4000_eer": {
+     "mean": 2.262,
+     "std": 0.857
+    },
+    "hfbench_InTheWild_n4000_eer": {
+     "mean": 25.591,
+     "std": 0.464
+    }
+   },
+   {
+    "group": "A0_baselines",
+    "cfg": "{\"backend\": \"nes2net_x\"}",
+    "n_seeds": 1,
+    "dev_eer": {
+     "mean": 0.906,
+     "std": 0.0
+    },
+    "asv19_test_n4000_eer": {
+     "mean": 2.596,
+     "std": 0.0
+    },
+    "hfbench_InTheWild_n4000_eer": {
+     "mean": 23.974,
+     "std": 0.0
+    }
    }
   ]
  },
@@ -543,6 +577,116 @@
      "n": 694
     },
     "bona_mean": 3.549642073661518
+   },
+   "norm": {
+    "n_bona": 347,
+    "edge_f": {
+     "eer": 0.2881844380403458,
+     "n": 347,
+     "spoof_mean": -2.713020082853026
+    },
+    "edge_m": {
+     "eer": 1.1527377521613833,
+     "n": 347,
+     "spoof_mean": -2.5482730040976227
+    },
+    "gtts": {
+     "eer": 0.2881844380403458,
+     "n": 347,
+     "spoof_mean": -2.92601765129683
+    },
+    "mms": {
+     "eer": 2.0172910662824206,
+     "n": 347,
+     "spoof_mean": -2.640572231853386
+    },
+    "pooled_all": {
+     "eer": 1.1527377521613833,
+     "n": 1388
+    },
+    "pooled_held_out": {
+     "eer": 0.648414985590778,
+     "n": 694
+    },
+    "pooled_seen": {
+     "eer": 1.3688760806916427,
+     "n": 694
+    },
+    "bona_mean": 3.187426740223118
+   }
+  },
+  "aasist": {
+   "raw": {
+    "n_bona": 347,
+    "edge_f": {
+     "eer": 1.729106628242075,
+     "n": 347,
+     "spoof_mean": -4.164317779479178
+    },
+    "edge_m": {
+     "eer": 29.971181556195965,
+     "n": 347,
+     "spoof_mean": 0.5401528997384334
+    },
+    "gtts": {
+     "eer": 5.763688760806916,
+     "n": 347,
+     "spoof_mean": -2.9509772688408065
+    },
+    "mms": {
+     "eer": 38.61671469740634,
+     "n": 347,
+     "spoof_mean": 0.7463056684420672
+    },
+    "pooled_all": {
+     "eer": 21.97406340057637,
+     "n": 1388
+    },
+    "pooled_held_out": {
+     "eer": 20.461095100864554,
+     "n": 694
+    },
+    "pooled_seen": {
+     "eer": 24.279538904899134,
+     "n": 694
+    },
+    "bona_mean": 1.2397048634930543
+   },
+   "norm": {
+    "n_bona": 347,
+    "edge_f": {
+     "eer": 8.069164265129682,
+     "n": 347,
+     "spoof_mean": -3.5685382620659616
+    },
+    "edge_m": {
+     "eer": 31.70028818443804,
+     "n": 347,
+     "spoof_mean": -0.05592790597067443
+    },
+    "gtts": {
+     "eer": 8.357348703170029,
+     "n": 347,
+     "spoof_mean": -3.5351362081529083
+    },
+    "mms": {
+     "eer": 53.02593659942363,
+     "n": 347,
+     "spoof_mean": 1.4092102647257125
+    },
+    "pooled_all": {
+     "eer": 29.43083573487032,
+     "n": 1388
+    },
+    "pooled_held_out": {
+     "eer": 24.279538904899134,
+     "n": 694
+    },
+    "pooled_seen": {
+     "eer": 36.527377521613836,
+     "n": 694
+    },
+    "bona_mean": 0.9957494181755296
    }
   }
  },
@@ -795,7 +939,11 @@
   "status": "partial",
   "n_itw": 31779,
   "d1_itw4s_by_checkpoint": {
-   "runB2_ep22": 18.254
+   "runB2_ep22": 18.254,
+   "runB3_ep38": 16.97,
+   "runB3_ep41": 14.073,
+   "runB3_ep42": 15.038,
+   "runB3_ep47": 13.364
   },
   "note": "adabn_ITW_unlabeled_DIAGNOSTIC uses unlabeled ITW audio for BatchNorm statistics (transductive): diagnostic only, never a reportable ITW result"
  }

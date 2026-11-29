@@ -2,3 +2,7 @@
 {'averaged_epochs': [47, 42, 38], 'missing_best_epochs': [], 'avg_bn_recal_batches': 200}
 ===== avg exit 0
 2026-11-29 09:25:36,505 INFO nes2net.itw_diag | D1 runB2_ep22: ITW 4s EER 18.25%
+2026-11-29 09:29:11,315 INFO nes2net.itw_diag | D1 runB3_ep38: ITW 4s EER 16.97%
+2026-11-29 09:32:25,100 INFO nes2net.itw_diag | D1 runB3_ep41: ITW 4s EER 14.07%
+2026-11-29 09:35:11,049 INFO nes2net.itw_diag | D1 runB3_ep42: ITW 4s EER 15.04%
+2026-11-29 09:38:01,384 INFO nes2net.itw_diag | D1 runB3_ep47: ITW 4s EER 13.36%

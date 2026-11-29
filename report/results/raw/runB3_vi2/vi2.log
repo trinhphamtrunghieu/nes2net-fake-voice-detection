@@ -230,3 +230,190 @@ vi_bench:  89%|████████▉ | 49/55 [00:15<00:01,  3.30it/s]
 vi_bench:  91%|█████████ | 50/55 [00:16<00:01,  3.29it/s]
 vi_bench:  93%|█████████▎| 51/55 [00:16<00:01,  3.29it/s]
 vi_bench:  95%|█████████▍| 52/55 [00:16<00:00,  3.29it/s]
+vi_bench:  96%|█████████▋| 53/55 [00:16<00:00,  3.29it/s]
+vi_bench:  98%|█████████▊| 54/55 [00:17<00:00,  3.29it/s]
+09:26:41 INFO  nes2net.score | vi_bench: 1735 utts in 0.3 min (99.6 utt/s)
+2026-11-29 09:26:41,334 INFO nes2net.vi_bench | runB3 norm: {'edge_f': 0.29, 'edge_m': 1.15, 'gtts': 0.29, 'mms': 2.02, 'pooled_all': 1.15, 'pooled_held_out': 0.65, 'pooled_seen': 1.37}
+vi_bench:   0%|          | 0/55 [00:00<?, ?it/s]
+vi_bench:   2%|▏         | 1/55 [00:01<01:04,  1.20s/it]
+vi_bench:   4%|▎         | 2/55 [00:01<00:34,  1.54it/s]
+vi_bench:   5%|▌         | 3/55 [00:01<00:24,  2.13it/s]
+vi_bench:   7%|▋         | 4/55 [00:01<00:19,  2.58it/s]
+vi_bench:   9%|▉         | 5/55 [00:02<00:17,  2.92it/s]
+vi_bench:  11%|█         | 6/55 [00:02<00:15,  3.17it/s]
+vi_bench:  13%|█▎        | 7/55 [00:02<00:14,  3.36it/s]
+vi_bench:  15%|█▍        | 8/55 [00:03<00:13,  3.50it/s]
+vi_bench:  16%|█▋        | 9/55 [00:03<00:12,  3.61it/s]
+vi_bench:  18%|█▊        | 10/55 [00:03<00:12,  3.67it/s]
+vi_bench:  20%|██        | 11/55 [00:03<00:11,  3.72it/s]
+vi_bench:  22%|██▏       | 12/55 [00:04<00:11,  3.75it/s]
+vi_bench:  24%|██▎       | 13/55 [00:04<00:11,  3.76it/s]
+vi_bench:  25%|██▌       | 14/55 [00:04<00:10,  3.79it/s]
+vi_bench:  27%|██▋       | 15/55 [00:04<00:10,  3.79it/s]
+vi_bench:  29%|██▉       | 16/55 [00:05<00:10,  3.80it/s]
+vi_bench:  31%|███       | 17/55 [00:05<00:09,  3.81it/s]
+vi_bench:  33%|███▎      | 18/55 [00:05<00:09,  3.81it/s]
+vi_bench:  35%|███▍      | 19/55 [00:05<00:09,  3.81it/s]
+vi_bench:  36%|███▋      | 20/55 [00:06<00:09,  3.82it/s]
+vi_bench:  38%|███▊      | 21/55 [00:06<00:08,  3.83it/s]
+vi_bench:  40%|████      | 22/55 [00:06<00:08,  3.83it/s]
+vi_bench:  42%|████▏     | 23/55 [00:06<00:08,  3.83it/s]
+vi_bench:  44%|████▎     | 24/55 [00:07<00:08,  3.83it/s]
+vi_bench:  45%|████▌     | 25/55 [00:07<00:07,  3.83it/s]
+vi_bench:  47%|████▋     | 26/55 [00:07<00:07,  3.84it/s]
+vi_bench:  49%|████▉     | 27/55 [00:07<00:07,  3.83it/s]
+vi_bench:  51%|█████     | 28/55 [00:08<00:07,  3.84it/s]
+vi_bench:  53%|█████▎    | 29/55 [00:08<00:06,  3.83it/s]
+vi_bench:  55%|█████▍    | 30/55 [00:08<00:06,  3.83it/s]
+vi_bench:  56%|█████▋    | 31/55 [00:09<00:06,  3.83it/s]
+vi_bench:  58%|█████▊    | 32/55 [00:09<00:06,  3.82it/s]
+vi_bench:  60%|██████    | 33/55 [00:09<00:05,  3.83it/s]
+vi_bench:  62%|██████▏   | 34/55 [00:09<00:05,  3.83it/s]
+vi_bench:  64%|██████▎   | 35/55 [00:10<00:05,  3.82it/s]
+vi_bench:  65%|██████▌   | 36/55 [00:10<00:04,  3.82it/s]
+vi_bench:  67%|██████▋   | 37/55 [00:10<00:04,  3.83it/s]
+vi_bench:  69%|██████▉   | 38/55 [00:10<00:04,  3.83it/s]
+vi_bench:  71%|███████   | 39/55 [00:11<00:04,  3.83it/s]
+vi_bench:  73%|███████▎  | 40/55 [00:11<00:03,  3.83it/s]
+vi_bench:  75%|███████▍  | 41/55 [00:11<00:03,  3.83it/s]
+vi_bench:  76%|███████▋  | 42/55 [00:11<00:03,  3.83it/s]
+vi_bench:  78%|███████▊  | 43/55 [00:12<00:03,  3.84it/s]
+vi_bench:  80%|████████  | 44/55 [00:12<00:02,  3.83it/s]
+vi_bench:  82%|████████▏ | 45/55 [00:12<00:02,  3.84it/s]
+vi_bench:  84%|████████▎ | 46/55 [00:12<00:02,  3.84it/s]
+vi_bench:  85%|████████▌ | 47/55 [00:13<00:02,  3.82it/s]
+vi_bench:  87%|████████▋ | 48/55 [00:13<00:01,  3.83it/s]
+vi_bench:  89%|████████▉ | 49/55 [00:13<00:01,  3.83it/s]
+vi_bench:  91%|█████████ | 50/55 [00:13<00:01,  3.84it/s]
+vi_bench:  93%|█████████▎| 51/55 [00:14<00:01,  3.84it/s]
+vi_bench:  95%|█████████▍| 52/55 [00:14<00:00,  3.83it/s]
+vi_bench:  96%|█████████▋| 53/55 [00:14<00:00,  3.83it/s]
+vi_bench:  98%|█████████▊| 54/55 [00:15<00:00,  3.83it/s]
+09:26:58 INFO  nes2net.score | vi_bench: 1735 utts in 0.3 min (114.2 utt/s)
+2026-11-29 09:26:58,215 INFO nes2net.vi_bench | aasist raw: {'edge_f': 1.73, 'edge_m': 29.97, 'gtts': 5.76, 'mms': 38.62, 'pooled_all': 21.97, 'pooled_held_out': 20.46, 'pooled_seen': 24.28}
+vi_bench:   0%|          | 0/55 [00:00<?, ?it/s]
+vi_bench:   2%|▏         | 1/55 [00:01<01:00,  1.12s/it]
+vi_bench:   4%|▎         | 2/55 [00:01<00:32,  1.62it/s]
+vi_bench:   5%|▌         | 3/55 [00:01<00:23,  2.21it/s]
+vi_bench:   7%|▋         | 4/55 [00:01<00:19,  2.65it/s]
+vi_bench:   9%|▉         | 5/55 [00:02<00:16,  2.97it/s]
+vi_bench:  11%|█         | 6/55 [00:02<00:15,  3.22it/s]
+vi_bench:  13%|█▎        | 7/55 [00:02<00:14,  3.39it/s]
+vi_bench:  15%|█▍        | 8/55 [00:02<00:13,  3.52it/s]
+vi_bench:  16%|█▋        | 9/55 [00:03<00:12,  3.61it/s]
+vi_bench:  18%|█▊        | 10/55 [00:03<00:12,  3.67it/s]
+vi_bench:  20%|██        | 11/55 [00:03<00:11,  3.72it/s]
+vi_bench:  22%|██▏       | 12/55 [00:03<00:11,  3.75it/s]
+vi_bench:  24%|██▎       | 13/55 [00:04<00:11,  3.77it/s]
+vi_bench:  25%|██▌       | 14/55 [00:04<00:10,  3.79it/s]
+vi_bench:  27%|██▋       | 15/55 [00:04<00:10,  3.81it/s]
+vi_bench:  29%|██▉       | 16/55 [00:05<00:10,  3.82it/s]
+vi_bench:  31%|███       | 17/55 [00:05<00:09,  3.82it/s]
+vi_bench:  33%|███▎      | 18/55 [00:05<00:09,  3.82it/s]
+vi_bench:  35%|███▍      | 19/55 [00:05<00:09,  3.83it/s]
+vi_bench:  36%|███▋      | 20/55 [00:06<00:09,  3.84it/s]
+vi_bench:  38%|███▊      | 21/55 [00:06<00:08,  3.83it/s]
+vi_bench:  40%|████      | 22/55 [00:06<00:08,  3.84it/s]
+vi_bench:  42%|████▏     | 23/55 [00:06<00:08,  3.83it/s]
+vi_bench:  44%|████▎     | 24/55 [00:07<00:08,  3.83it/s]
+vi_bench:  45%|████▌     | 25/55 [00:07<00:07,  3.83it/s]
+vi_bench:  47%|████▋     | 26/55 [00:07<00:07,  3.83it/s]
+vi_bench:  49%|████▉     | 27/55 [00:07<00:07,  3.83it/s]
+vi_bench:  51%|█████     | 28/55 [00:08<00:07,  3.83it/s]
+vi_bench:  53%|█████▎    | 29/55 [00:08<00:06,  3.83it/s]
+vi_bench:  55%|█████▍    | 30/55 [00:08<00:06,  3.83it/s]
+vi_bench:  56%|█████▋    | 31/55 [00:08<00:06,  3.84it/s]
+vi_bench:  58%|█████▊    | 32/55 [00:09<00:05,  3.84it/s]
+vi_bench:  60%|██████    | 33/55 [00:09<00:05,  3.84it/s]
+vi_bench:  62%|██████▏   | 34/55 [00:09<00:05,  3.84it/s]
+vi_bench:  64%|██████▎   | 35/55 [00:09<00:05,  3.83it/s]
+vi_bench:  65%|██████▌   | 36/55 [00:10<00:04,  3.82it/s]
+vi_bench:  67%|██████▋   | 37/55 [00:10<00:04,  3.83it/s]
+vi_bench:  69%|██████▉   | 38/55 [00:10<00:04,  3.83it/s]
+vi_bench:  71%|███████   | 39/55 [00:11<00:04,  3.83it/s]
+vi_bench:  73%|███████▎  | 40/55 [00:11<00:03,  3.83it/s]
+vi_bench:  75%|███████▍  | 41/55 [00:11<00:03,  3.82it/s]
+vi_bench:  76%|███████▋  | 42/55 [00:11<00:03,  3.82it/s]
+vi_bench:  78%|███████▊  | 43/55 [00:12<00:03,  3.81it/s]
+vi_bench:  80%|████████  | 44/55 [00:12<00:02,  3.83it/s]
+vi_bench:  82%|████████▏ | 45/55 [00:12<00:02,  3.83it/s]
+vi_bench:  84%|████████▎ | 46/55 [00:12<00:02,  3.83it/s]
+vi_bench:  85%|████████▌ | 47/55 [00:13<00:02,  3.83it/s]
+vi_bench:  87%|████████▋ | 48/55 [00:13<00:01,  3.82it/s]
+vi_bench:  89%|████████▉ | 49/55 [00:13<00:01,  3.83it/s]
+vi_bench:  91%|█████████ | 50/55 [00:13<00:01,  3.83it/s]
+vi_bench:  93%|█████████▎| 51/55 [00:14<00:01,  3.83it/s]
+vi_bench:  95%|█████████▍| 52/55 [00:14<00:00,  3.83it/s]
+vi_bench:  96%|█████████▋| 53/55 [00:14<00:00,  3.82it/s]
+vi_bench:  98%|█████████▊| 54/55 [00:14<00:00,  3.83it/s]
+09:27:13 INFO  nes2net.score | vi_bench: 1735 utts in 0.3 min (114.8 utt/s)
+2026-11-29 09:27:13,330 INFO nes2net.vi_bench | aasist norm: {'edge_f': 8.07, 'edge_m': 31.7, 'gtts': 8.36, 'mms': 53.03, 'pooled_all': 29.43, 'pooled_held_out': 24.28, 'pooled_seen': 36.53}
+2026-11-29 09:31:29,700 INFO nes2net.vi_bench | mms: 1482/1482 new sentences in 3.3 min
+2026-11-29 09:34:51,031 WARNING nes2net.vi_bench | gtts failed: 429 (Too Many Requests) from TTS API. Probable cause: Unknown
+2026-11-29 09:34:51,167 WARNING nes2net.vi_bench | gtts failed: 429 (Too Many Requests) from TTS API. Probable cause: Unknown
+2026-11-29 09:34:51,947 WARNING nes2net.vi_bench | gtts failed: 429 (Too Many Requests) from TTS API. Probable cause: Unknown
+2026-11-29 09:34:52,754 WARNING nes2net.vi_bench | gtts failed: 429 (Too Many Requests) from TTS API. Probable cause: Unknown
+2026-11-29 09:34:52,756 WARNING nes2net.vi_bench | gtts failed: 429 (Too Many Requests) from TTS API. Probable cause: Unknown
+2026-11-29 09:34:52,902 WARNING nes2net.vi_bench | gtts failed: 429 (Too Many Requests) from TTS API. Probable cause: Unknown
+2026-11-29 09:34:57,066 WARNING nes2net.vi_bench | gtts failed: 429 (Too Many Requests) from TTS API. Probable cause: Unknown
+2026-11-29 09:35:00,054 WARNING nes2net.vi_bench | gtts failed: 429 (Too Many Requests) from TTS API. Probable cause: Unknown
+2026-11-29 09:35:20,392 WARNING nes2net.vi_bench | gtts failed: 429 (Too Many Requests) from TTS API. Probable cause: Unknown
+2026-11-29 09:35:20,581 WARNING nes2net.vi_bench | gtts failed: 429 (Too Many Requests) from TTS API. Probable cause: Unknown
+2026-11-29 09:35:21,492 WARNING nes2net.vi_bench | gtts failed: 429 (Too Many Requests) from TTS API. Probable cause: Unknown
+2026-11-29 09:35:22,429 WARNING nes2net.vi_bench | gtts failed: 429 (Too Many Requests) from TTS API. Probable cause: Unknown
+2026-11-29 09:35:22,458 WARNING nes2net.vi_bench | gtts failed: 429 (Too Many Requests) from TTS API. Probable cause: Unknown
+2026-11-29 09:35:23,665 WARNING nes2net.vi_bench | gtts failed: 429 (Too Many Requests) from TTS API. Probable cause: Unknown
+2026-11-29 09:35:29,089 WARNING nes2net.vi_bench | gtts failed: 429 (Too Many Requests) from TTS API. Probable cause: Unknown
+2026-11-29 09:35:31,272 WARNING nes2net.vi_bench | gtts failed: 429 (Too Many Requests) from TTS API. Probable cause: Unknown
+2026-11-29 09:35:51,505 WARNING nes2net.vi_bench | gtts failed: 429 (Too Many Requests) from TTS API. Probable cause: Unknown
+2026-11-29 09:35:51,611 WARNING nes2net.vi_bench | gtts failed: 429 (Too Many Requests) from TTS API. Probable cause: Unknown
+2026-11-29 09:35:52,442 WARNING nes2net.vi_bench | gtts failed: 429 (Too Many Requests) from TTS API. Probable cause: Unknown
+2026-11-29 09:35:53,048 WARNING nes2net.vi_bench | gtts failed: 429 (Too Many Requests) from TTS API. Probable cause: Unknown
+2026-11-29 09:35:54,218 WARNING nes2net.vi_bench | gtts failed: 429 (Too Many Requests) from TTS API. Probable cause: Unknown
+2026-11-29 09:35:57,988 WARNING nes2net.vi_bench | gtts failed: 429 (Too Many Requests) from TTS API. Probable cause: Unknown
+2026-11-29 09:35:59,368 WARNING nes2net.vi_bench | gtts failed: 429 (Too Many Requests) from TTS API. Probable cause: Unknown
+2026-11-29 09:36:01,726 WARNING nes2net.vi_bench | gtts failed: 429 (Too Many Requests) from TTS API. Probable cause: Unknown
+2026-11-29 09:36:20,954 WARNING nes2net.vi_bench | gtts failed: 429 (Too Many Requests) from TTS API. Probable cause: Unknown
+2026-11-29 09:36:21,059 WARNING nes2net.vi_bench | gtts failed: 429 (Too Many Requests) from TTS API. Probable cause: Unknown
+2026-11-29 09:36:21,874 WARNING nes2net.vi_bench | gtts failed: 429 (Too Many Requests) from TTS API. Probable cause: Unknown
+2026-11-29 09:36:22,521 WARNING nes2net.vi_bench | gtts failed: 429 (Too Many Requests) from TTS API. Probable cause: Unknown
+2026-11-29 09:36:23,959 WARNING nes2net.vi_bench | gtts failed: 429 (Too Many Requests) from TTS API. Probable cause: Unknown
+2026-11-29 09:36:27,634 WARNING nes2net.vi_bench | gtts failed: 429 (Too Many Requests) from TTS API. Probable cause: Unknown
+2026-11-29 09:36:31,017 WARNING nes2net.vi_bench | gtts failed: 429 (Too Many Requests) from TTS API. Probable cause: Unknown
+2026-11-29 09:36:34,036 WARNING nes2net.vi_bench | gtts failed: 429 (Too Many Requests) from TTS API. Probable cause: Unknown
+2026-11-29 09:36:50,217 WARNING nes2net.vi_bench | gtts failed: 429 (Too Many Requests) from TTS API. Probable cause: Unknown
+2026-11-29 09:36:50,696 WARNING nes2net.vi_bench | gtts failed: 429 (Too Many Requests) from TTS API. Probable cause: Unknown
+2026-11-29 09:36:51,441 WARNING nes2net.vi_bench | gtts failed: 429 (Too Many Requests) from TTS API. Probable cause: Unknown
+2026-11-29 09:36:52,290 WARNING nes2net.vi_bench | gtts failed: 429 (Too Many Requests) from TTS API. Probable cause: Unknown
+2026-11-29 09:36:57,101 WARNING nes2net.vi_bench | gtts failed: 429 (Too Many Requests) from TTS API. Probable cause: Unknown
+2026-11-29 09:36:58,517 WARNING nes2net.vi_bench | gtts failed: 429 (Too Many Requests) from TTS API. Probable cause: Unknown
+2026-11-29 09:37:00,515 WARNING nes2net.vi_bench | gtts failed: 429 (Too Many Requests) from TTS API. Probable cause: Unknown
+2026-11-29 09:37:03,485 WARNING nes2net.vi_bench | gtts failed: 429 (Too Many Requests) from TTS API. Probable cause: Unknown
+2026-11-29 09:37:19,813 WARNING nes2net.vi_bench | gtts failed: 429 (Too Many Requests) from TTS API. Probable cause: Unknown
+2026-11-29 09:37:19,874 WARNING nes2net.vi_bench | gtts failed: 429 (Too Many Requests) from TTS API. Probable cause: Unknown
+2026-11-29 09:37:21,169 WARNING nes2net.vi_bench | gtts failed: 429 (Too Many Requests) from TTS API. Probable cause: Unknown
+2026-11-29 09:37:21,900 WARNING nes2net.vi_bench | gtts failed: 429 (Too Many Requests) from TTS API. Probable cause: Unknown
+2026-11-29 09:37:26,893 WARNING nes2net.vi_bench | gtts failed: 429 (Too Many Requests) from TTS API. Probable cause: Unknown
+2026-11-29 09:37:27,963 WARNING nes2net.vi_bench | gtts failed: 429 (Too Many Requests) from TTS API. Probable cause: Unknown
+2026-11-29 09:37:30,054 WARNING nes2net.vi_bench | gtts failed: 429 (Too Many Requests) from TTS API. Probable cause: Unknown
+2026-11-29 09:37:33,197 WARNING nes2net.vi_bench | gtts failed: 429 (Too Many Requests) from TTS API. Probable cause: Unknown
+2026-11-29 09:37:49,250 WARNING nes2net.vi_bench | gtts failed: 429 (Too Many Requests) from TTS API. Probable cause: Unknown
+2026-11-29 09:37:49,252 WARNING nes2net.vi_bench | gtts failed: 429 (Too Many Requests) from TTS API. Probable cause: Unknown
+2026-11-29 09:37:50,759 WARNING nes2net.vi_bench | gtts failed: 429 (Too Many Requests) from TTS API. Probable cause: Unknown
+2026-11-29 09:37:51,847 WARNING nes2net.vi_bench | gtts failed: 429 (Too Many Requests) from TTS API. Probable cause: Unknown
+2026-11-29 09:37:56,638 WARNING nes2net.vi_bench | gtts failed: 429 (Too Many Requests) from TTS API. Probable cause: Unknown
+2026-11-29 09:37:57,271 WARNING nes2net.vi_bench | gtts failed: 429 (Too Many Requests) from TTS API. Probable cause: Unknown
+2026-11-29 09:37:59,493 WARNING nes2net.vi_bench | gtts failed: 429 (Too Many Requests) from TTS API. Probable cause: Unknown
+2026-11-29 09:38:02,678 WARNING nes2net.vi_bench | gtts failed: 429 (Too Many Requests) from TTS API. Probable cause: Unknown
+2026-11-29 09:38:19,637 WARNING nes2net.vi_bench | gtts failed: 429 (Too Many Requests) from TTS API. Probable cause: Unknown
+2026-11-29 09:38:20,369 WARNING nes2net.vi_bench | gtts failed: 429 (Too Many Requests) from TTS API. Probable cause: Unknown
+2026-11-29 09:38:21,115 WARNING nes2net.vi_bench | gtts failed: 429 (Too Many Requests) from TTS API. Probable cause: Unknown
+2026-11-29 09:38:22,463 WARNING nes2net.vi_bench | gtts failed: 429 (Too Many Requests) from TTS API. Probable cause: Unknown
+2026-11-29 09:38:28,513 WARNING nes2net.vi_bench | gtts failed: 429 (Too Many Requests) from TTS API. Probable cause: Unknown
+2026-11-29 09:38:28,767 WARNING nes2net.vi_bench | gtts failed: 429 (Too Many Requests) from TTS API. Probable cause: Unknown
+2026-11-29 09:38:29,629 WARNING nes2net.vi_bench | gtts failed: 429 (Too Many Requests) from TTS API. Probable cause: Unknown
+2026-11-29 09:38:34,937 WARNING nes2net.vi_bench | gtts failed: 429 (Too Many Requests) from TTS API. Probable cause: Unknown
+2026-11-29 09:38:50,276 WARNING nes2net.vi_bench | gtts failed: 429 (Too Many Requests) from TTS API. Probable cause: Unknown
+2026-11-29 09:38:50,463 WARNING nes2net.vi_bench | gtts failed: 429 (Too Many Requests) from TTS API. Probable cause: Unknown
+2026-11-29 09:38:51,286 WARNING nes2net.vi_bench | gtts failed: 429 (Too Many Requests) from TTS API. Probable cause: Unknown
+2026-11-29 09:38:52,631 WARNING nes2net.vi_bench | gtts failed: 429 (Too Many Requests) from TTS API. Probable cause: Unknown
