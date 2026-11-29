@@ -2,6 +2,13 @@
 
 Newest first. One entry per manifest version.
 
+## v18 · 2026-11-29T11:47+00:00 (auto)
+
+- `history_runB3` (runB3/history.json): updated
+- `ablation` (runB3_eval/partC_ablation.csv): updated, status partial
+- Regenerate: Fig. dev EER, Section V (ablation grid), Training section
+- Note: ablation moved to A3_pooling; runB3 epoch 62 (val EER 0.13%).
+
 ## v17 · 2026-11-29T11:36+00:00 (auto)
 
 - `ablation` (runB3_eval/partC_ablation.csv): updated, status partial
