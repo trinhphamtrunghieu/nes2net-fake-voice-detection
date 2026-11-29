@@ -1,6 +1,6 @@
 # Handoff: Nes2Net reproduction + Vietnamese track (for the next agent)
 
-Last update: **2026-11-29 18:15 UTC** (keep this line current). Reader: an agent taking over the experiment
+Last update: **2026-11-29 18:20 UTC** (keep this line current). Reader: an agent taking over the experiment
 work. Read this file first, then `report/FINDINGS.md` (all results so far), then `report/AGENT_GUIDE.md`.
 
 ## 1. The user and the rules
@@ -119,7 +119,10 @@ entry when tracked artifacts change). Then add a human `- Note:` line under the 
 changed and what the report agent must regenerate, update `report/FINDINGS.md`, commit, push. `summary.json` keys:
 `vi_track` (round 1), `vi_track2` (round 2), `quick_exp`, `english`, `english_epoch75`, `ablation`, `layers`.
 
-## 7. Running right now (round 2, started 29/11 ~15:40-16:20 UTC)
+## 7. Round 2 (29/11 15:40-18:20 UTC): FINISHED, nothing is running now
+
+All vast boxes below are destroyed; Kaggle v0c deleted (never got a GPU). Results: FINDINGS.md section 7.
+Credit left $1.40 (ask Hieu to top up before new vast work). The table below is kept as a record.
 
 Design (see `vi_track2.py`): fine-tune the released checkpoint 3 epochs on VSASV; variants **V0** (baseline),
 **V3** (+ TTS spoofs: FLEURS-vi train sentences by mms and edge_f, with the FLEURS recordings as bona fide), **V4** (V3
@@ -167,6 +170,7 @@ If something breaks: fix `vi_track2.py`, run `python3 -m pytest -q tests/test_vi
 
 - 2026-11-29 16:20 UTC: created (round 2 running on 6 vast boxes + 2 Kaggle kernels).
 - 2026-11-29 16:25 UTC: section 1b, credentials and how to request them from Hieu.
+- 2026-11-29 18:20 UTC: round 2 complete (V4 s0 in), box A destroyed, no instances left, Kaggle v0c deleted; FINDINGS section 7 final and verified. Credit $1.40.
 - 2026-11-29 18:15 UTC: round 2 final except V4 s0 (box A finishing; destroy it on DONE). Best = V6. Space redeployed with V6 (demo_weights/V6_s0_a0.9.fp16.pth, threshold 3.85); smoke test OK (English gTTS now spoof). Boxes B-H destroyed. Credit ~$1.5. Hieu: no extra seeds for now; next = report + demo.
 - 2026-11-29 17:48 UTC: V0 and V3 have 3 seeds; FINDINGS section 7 draft written; shortcut check done (V3 is NOT a FLEURS-channel shortcut: VIVOS/VSASV bona vs TTS EER 0.28/0.29). Boxes B, C destroyed; left A (V4 s0), D (V4 s1 -> V5 s2), E (V6 s2), F (V4 s2, finishing). Credit $1.94. Seed-mean table: `python scripts/vi2_table.py`.
 - 2026-11-29 17:20 UTC: first round-2 results (V3 x3, V0 s1/s2, P2, V6 s1): V3 drives Vietnamese TTS EER (seen AND unseen) to ~0 and English TTS from 14-39 to 4-16, VSASV ~7 unchanged, but ITW worse (10-14 vs 6-9). Suspected shortcut (FLEURS recording channel = bona fide): check running on Kaggle `hieutrinh123/nes2net-shortcut` (`quick_exp shortcut`, result `runB3_quick/shortcut.json`: VIVOS/VSASV/ITW bona vs the Vietnamese TTS). G, H destroyed. Kaggle v0c still queued after 1.7 h.

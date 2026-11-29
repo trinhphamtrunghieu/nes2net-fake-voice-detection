@@ -1,6 +1,6 @@
 # Findings (29/11/2026, evening) — source for regenerating the report and the slides
 
-> **Sections 1-6 are final.** Section 7 (round 2: DRAFT with V0/V3 final, V4-V6 partial; TTS-mixed fine-tune, codec augmentation,
+> **All sections are final (29/11 18:20 UTC).** Section 7 (round 2: TTS-mixed fine-tune, codec augmentation,
 > partial XLS-R freezing, rehearsal, leave-one-attack-out, alpha and threshold chosen on dev) is running and will
 > be added as a new section + CHANGELOG entry (expected 29/11 ~18:30 UTC). Leave a placeholder subsection for it.
 
@@ -132,7 +132,7 @@ Demo, Kết quả thí nghiệm, Giới hạn, Giới thiệu. Smoke test (`runB
 All three models accept English Google TTS as bona fide: adapting to VSASV (no TTS in its public copy) does not fix
 unseen modern TTS. Next step: TTS-mixed fine-tune with a held-out TTS system (anecdotal: 2 clips).
 
-## 7. Round 2: TTS-mixed fine-tune and variants (29/11 18:15 UTC; V4 seed 0 pending, all others final)
+## 7. Round 2: TTS-mixed fine-tune and variants (final, 29/11 18:20 UTC)
 
 Design: `nes2net/vi_track2.py` docstring. All runs: released checkpoint -> 3 epochs on VSASV (+ variant data), WiSE-FT
 alphas 0.5-1.0 scored; **alpha and decision threshold chosen on dev only** (mean of VSASV-dev and TTS-dev pooled
@@ -148,7 +148,7 @@ Mean ± std over seeds, **dev-chosen alpha** (EER %):
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | V0 VSASV only | 3 | 7.38 ± 1.39 | 20.2 ± 11.9 | 5.76 | 7.49 | 35.8 ± 11.8 | **6.98** | 0.5 / 0.6 / 0.9 |
 | **V3 + TTS spoofs** | 3 | 6.76 ± 0.53 | 6.71 | **0.02** | **0.00** | **6.58 ± 1.96** | 12.17 ± 1.67 | 1.0 / 1.0 / 0.75 |
-| V4 V3 + codec aug | 2 (seed 0 PENDING) | 6.83 | 5.06 | 0.00 | 0.00 | 6.71 | 12.37 | 0.9 / 0.9 |
+| V4 V3 + codec aug | 3 | 6.41 ± 0.59 | 5.90 ± 2.40 | 0.00 | 0.00 | 6.25 ± 2.50 | 11.53 ± 1.25 | 0.75 / 0.9 / 0.9 |
 | V5 V3 + XLS-R 0-11 frozen | 3 | 9.22 ± 1.51 | 23.8 ± 6.9 | 0.86 | 0.41 | 20.9 ± 6.4 | 8.54 ± 0.98 | 0.75 / 0.75 / 0.6 |
 | **V6 V3 + ASVspoof19 rehearsal** | 3 | **6.25 ± 0.78** | **4.72 ± 0.44** | 0.00 | 0.02 | **6.22 ± 1.75** | 10.32 ± 0.67 | 0.9 / 0.9 / 0.9 |
 
@@ -170,7 +170,10 @@ Reading:
 2. Cost: ITW (English in-the-wild) gets worse (7.0 -> 12.2). The shortcut check rules out a recording-channel
    artefact. **V6 (rehearsal with 3000 ASVspoof19 files) is the best variant**: best VSASV (6.25) and replay (4.7),
    TTS unseen ~0, English TTS 6.2, and recovers part of the ITW cost (10.3); its dev-chosen alpha is 0.9 on all 3 seeds.
-   Codec augmentation (V4) adds nothing on these test sets (none of them is codec-degraded).
+   Codec augmentation (V4) is close to V6 on VSASV/TTS but worse on ITW (11.5); none of our test sets is
+   codec-degraded, so this test cannot show its intended benefit.
+6. V0c (frozen XLS-R + BN in eval mode, debug of round-1 V0b) was NOT run: the Kaggle kernel never got a GPU
+   (queued > 2.5 h) and was deleted to keep vast credit. The round-1 V0b result stays unexplained.
 3. Dev-chosen alpha: V0 picks small alphas (forgetting matters on TTS-dev); V3 picks 0.75-1.0 (little to forget).
 4. Freezing the lower half of XLS-R (V5) hurts VSASV/replay/English TTS: the lower layers must adapt.
 5. Adversarial attacks are the type that does not transfer from the others (P2).
