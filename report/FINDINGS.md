@@ -1,5 +1,9 @@
 # Findings (29/11/2026, evening) — source for regenerating the report and the slides
 
+> **Sections 1-6 are final: start writing now.** Section 7 (round 2: TTS-mixed fine-tune, codec augmentation,
+> partial XLS-R freezing, rehearsal, leave-one-attack-out, alpha and threshold chosen on dev) is running and will
+> be added as a new section + CHANGELOG entry (expected 29/11 ~18:30 UTC). Leave a placeholder subsection for it.
+
 Every number below is in `report/results/summary.json` (key in brackets) or `report/results/raw/`. EER in %.
 Numbers marked **PENDING** (none left at 15:05 UTC) are still being computed; take them from `summary.json` once `status` is `done`
 (see `report/CHANGELOG.md` for when they land). Read this file together with `AGENT_GUIDE.md`.
@@ -111,6 +115,10 @@ are in git history and agree within ~0.1 on VSASV).
   = paper, our training = gap; (3) ablation + layers; (4) short-utterance scoring finding; (5) Vietnamese:
   zero-shot fails on VC/replay, works on TTS; (6) fine-tune + WiSE-FT table (3 seeds); (7) demo (HF Space);
   (8) limitations and next steps (TTS-mixed fine-tune, partial XLS-R freezing, fix V0b, more seeds).
+
+## 7. Round 2 (PENDING)
+
+See `nes2net/vi_track2.py` docstring for the design; results will appear under `summary.json` -> `vi_track2`.
 
 ## 6. HF Space demo (redeployed 29/11 15:07 UTC from this branch)
 

@@ -12,6 +12,7 @@ Newest first. One entry per manifest version.
 - Regenerate: Table I (released column + epoch-75 column), new subsection on short-utterance scoring, Vietnamese section (main table FINDINGS.md section 4), Discussion, Limitations, slides (outline in FINDINGS.md section 5).
 - Note: FINAL English numbers in: epoch-75 avg (47/42/67) LA19 0.35, ITW 4 s 13.55, ITW full 17.12, DF10 4.69 (epoch 50: 0.35/14.95/17.67/4.49). quick_exp cont: released ckpt ITW 4 s 8.65 -> 8.72 -> 9.05 after 1-2 epochs of our loop (loop is not broken). FINDINGS.md section 1 updated; no PENDING rows left.
 - Regenerate: Table I epoch-75 column, reproducibility discussion.
+- Note: **Report agent: start now.** FINDINGS.md sections 1-6 are final (round 1 + English + demo). Round 2 (`vi_track2`) is running; it will arrive as FINDINGS section 7 with its own CHANGELOG entry. Keep a placeholder subsection "Round 2" in the Vietnamese section.
 
 ## v26 · 2026-11-29T13:37+00:00 (auto)
 
