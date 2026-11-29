@@ -1,0 +1,9 @@
+===== 07:52 python -u -m nes2net.run --no-drive --preset paper_train --set run.sanity=false --set run.B=false --set run.B_eval=true --set B.out="runB3" --set B.eval_sets=[]
+07:59:01 INFO  nes2net.run | averaged epochs [47, 42, 38]; BatchNorm stats recalibrated on 200 train batches -> avg.pth
+{'averaged_epochs': [47, 42, 38], 'missing_best_epochs': [], 'avg_bn_recal_batches': 200}
+===== exit 0
+===== 07:59 python -u -m nes2net.vi_bench --work /root/work/work --stages synth
+2026-11-29 08:00:09,485 INFO nes2net.vi_bench | mms: 347/347 new sentences in 0.7 min
+2026-11-29 08:01:43,018 INFO nes2net.vi_bench | gtts: 347/347 new sentences in 1.6 min
+2026-11-29 08:03:05,418 WARNING nes2net.vi_bench | edge vi-VN-HoaiMyNeural failed: No audio was received. Please verify that your parameters are correct.
+2026-11-29 08:06:01,467 INFO nes2net.vi_bench | edge_f: 346/347 new sentences in 4.3 min

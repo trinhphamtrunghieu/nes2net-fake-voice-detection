@@ -1,0 +1,157 @@
+{
+ "version": 1,
+ "updated_at": "2026-11-29T08:10+00:00",
+ "jobs": {
+  "eval": {
+   "steps": [
+    "avg+LA19/ITW4s/DF10",
+    "VI probe ours",
+    "VI probe official",
+    "ITW full/DF all/LA21",
+    "ablation grid",
+    "layer study"
+   ],
+   "steps_finished": 3,
+   "all_done": false,
+   "failed_steps": 0
+  },
+  "vi": {
+   "steps": [
+    "avg_rebuild",
+    "synth",
+    "vixtts",
+    "vi_bench_zero_shot",
+    "vi_bench_finetune"
+   ],
+   "steps_finished": 1,
+   "all_done": false,
+   "failed_steps": 0
+  }
+ },
+ "artifacts": {
+  "history_runB2": {
+   "hf_path": "runB2/history.json",
+   "local": "report/results/raw/runB2/history.json",
+   "sha256_16": "972f30d1308e5d8a",
+   "feeds": [
+    "Fig. dev EER",
+    "Training section"
+   ],
+   "status": null
+  },
+  "history_runB3": {
+   "hf_path": "runB3/history.json",
+   "local": "report/results/raw/runB3/history.json",
+   "sha256_16": "318d9b73fde28523",
+   "feeds": [
+    "Fig. dev EER",
+    "Training section"
+   ],
+   "status": null
+  },
+  "english_avg": {
+   "hf_path": "runB3_eval/partB_results.json",
+   "local": "report/results/raw/runB3_eval/partB_results.json",
+   "sha256_16": "1f24beea23f5570b",
+   "feeds": [
+    "Table I (LA19, ITW 4s, DF10)",
+    "Abstract"
+   ],
+   "status": "done"
+  },
+  "english_full": {
+   "hf_path": "runB3_eval/partA_full_results_runB3.json",
+   "local": "report/results/raw/runB3_eval/partA_full_results_runB3.json",
+   "sha256_16": null,
+   "feeds": [
+    "Table I (ITW full, DF all, LA21)",
+    "Abstract"
+   ],
+   "status": "pending"
+  },
+  "english_full_partial": {
+   "hf_path": "runB3_eval/partA_full_results.json",
+   "local": "report/results/raw/runB3_eval/partA_full_results.json",
+   "sha256_16": "f06e49407953ecf7",
+   "feeds": [
+    "Table I (in progress)"
+   ],
+   "status": null
+  },
+  "vi_probe_runB3": {
+   "hf_path": "runB3_eval/partVI_results_runB3.json",
+   "local": "report/results/raw/runB3_eval/partVI_results_runB3.json",
+   "sha256_16": "dc476058d72a9464",
+   "feeds": [
+    "Table II (Vietnamese probe)"
+   ],
+   "status": null
+  },
+  "vi_probe_official": {
+   "hf_path": "runB3_eval/partVI_results_official.json",
+   "local": "report/results/raw/runB3_eval/partVI_results_official.json",
+   "sha256_16": "79987baaed55e616",
+   "feeds": [
+    "Table II (Vietnamese probe)"
+   ],
+   "status": null
+  },
+  "ablation": {
+   "hf_path": "runB3_eval/partC_ablation.csv",
+   "local": "report/results/raw/runB3_eval/partC_ablation.csv",
+   "sha256_16": null,
+   "feeds": [
+    "Section V (ablation grid)"
+   ],
+   "status": "pending"
+  },
+  "layers": {
+   "hf_path": "runB3_eval/partC_layers.csv",
+   "local": "report/results/raw/runB3_eval/partC_layers.csv",
+   "sha256_16": null,
+   "feeds": [
+    "Section V (SSL layer study)"
+   ],
+   "status": "pending"
+  },
+  "vi_bench": {
+   "hf_path": "runB3_vi/results.json",
+   "local": "report/results/raw/runB3_vi/results.json",
+   "sha256_16": null,
+   "feeds": [
+    "Table III (multi-system Vietnamese)",
+    "VSASV paragraph",
+    "Fine-tune paragraph"
+   ],
+   "status": "pending"
+  },
+  "log_eval": {
+   "hf_path": "runB3_eval_logs/eval_stdout.log",
+   "local": "report/results/raw/runB3_eval_logs/eval_stdout.log",
+   "sha256_16": "5a225321c1a6e1ac",
+   "feeds": [
+    "job status"
+   ],
+   "status": null
+  },
+  "log_vi": {
+   "hf_path": "runB3_vi_logs/vi_stdout.log",
+   "local": "report/results/raw/runB3_vi_logs/vi_stdout.log",
+   "sha256_16": "669a2b3053857fa6",
+   "feeds": [
+    "job status"
+   ],
+   "status": null
+  },
+  "notes": {
+   "hf_path": "NOTES.md",
+   "local": "report/results/raw/NOTES.md",
+   "sha256_16": "10dfab9c5b49eb36",
+   "feeds": [
+    "Reproducibility",
+    "Limitations"
+   ],
+   "status": null
+  }
+ }
+}

@@ -1,0 +1,354 @@
+{
+ "generated_at": "2026-11-29T08:10+00:00",
+ "jobs": {
+  "eval": {
+   "steps": [
+    "avg+LA19/ITW4s/DF10",
+    "VI probe ours",
+    "VI probe official",
+    "ITW full/DF all/LA21",
+    "ablation grid",
+    "layer study"
+   ],
+   "steps_finished": 3,
+   "all_done": false,
+   "failed_steps": 0
+  },
+  "vi": {
+   "steps": [
+    "avg_rebuild",
+    "synth",
+    "vixtts",
+    "vi_bench_zero_shot",
+    "vi_bench_finetune"
+   ],
+   "steps_finished": 1,
+   "all_done": false,
+   "failed_steps": 0
+  }
+ },
+ "training": {
+  "status": "done",
+  "epochs": 50,
+  "invalid_epochs": [
+   24,
+   25
+  ],
+  "invalid_reason": "stale BatchNorm running stats (fixed by recalibration, commit 5587cc7)",
+  "best_dev_loss": [
+   0.005144071246393514,
+   47
+  ],
+  "dev_eer_last": 0.117,
+  "dev_eer_by_epoch": {
+   "1": 20.525,
+   "2": 7.615,
+   "3": 3.1,
+   "4": 1.453,
+   "5": 0.86,
+   "6": 0.745,
+   "7": 0.628,
+   "8": 0.668,
+   "9": 0.471,
+   "10": 0.438,
+   "11": 0.471,
+   "12": 0.354,
+   "13": 0.354,
+   "14": 0.942,
+   "15": 0.314,
+   "16": 0.274,
+   "17": 0.237,
+   "18": 0.274,
+   "19": 0.237,
+   "20": 0.237,
+   "21": 0.237,
+   "22": 0.237,
+   "23": 0.553,
+   "24": 94.112,
+   "25": 71.664,
+   "26": 0.161,
+   "27": 0.197,
+   "28": 0.201,
+   "29": 0.197,
+   "30": 0.197,
+   "31": 0.197,
+   "32": 0.197,
+   "33": 0.197,
+   "34": 0.199,
+   "35": 0.197,
+   "36": 0.197,
+   "37": 0.188,
+   "38": 0.159,
+   "39": 0.197,
+   "40": 0.197,
+   "41": 0.164,
+   "42": 0.157,
+   "43": 0.157,
+   "44": 0.157,
+   "45": 0.157,
+   "46": 0.117,
+   "47": 0.157,
+   "48": 0.124,
+   "49": 0.157,
+   "50": 0.117
+  }
+ },
+ "english": {
+  "status": "done",
+  "model": "runB3 avg.pth",
+  "reference": {
+   "first_eval": {
+    "LA19 eval": 0.67,
+    "ITW 4s": 20.74,
+    "DF21 10 shards": 7.27
+   },
+   "released_ckpt": {
+    "LA19 eval": 0.13,
+    "ITW 4s": 8.48
+   },
+   "paper": {
+    "ITW full utt": 5.52,
+    "DF21 all shards": 1.65
+   }
+  },
+  "averaged_epochs": [
+   47,
+   42,
+   38
+  ],
+  "LA19 eval": {
+   "eer": 0.351,
+   "minDCF": 0.34,
+   "n": 71237,
+   "per_attack_eer": {
+    "A07": 0.187,
+    "A08": 0.139,
+    "A09": 0.041,
+    "A10": 0.367,
+    "A11": 0.896,
+    "A12": 0.098,
+    "A13": 0.041,
+    "A14": 0.041,
+    "A15": 0.081,
+    "A16": 0.139,
+    "A17": 0.261,
+    "A18": 1.321,
+    "A19": 0.628
+   }
+  },
+  "ITW 4s": {
+   "eer": 14.953,
+   "minDCF": 0.996,
+   "n": 31779,
+   "per_attack_eer": {}
+  },
+  "DF21 10 shards": {
+   "eer": 4.492,
+   "minDCF": 0.495,
+   "n": 66728,
+   "per_attack_eer": {
+    "A07": 5.563,
+    "A08": 4.27,
+    "A09": 2.97,
+    "A10": 23.179,
+    "A11": 26.331,
+    "A12": 6.291,
+    "A13": 2.853,
+    "A14": 2.1,
+    "A15": 3.772,
+    "A16": 3.516,
+    "A17": 4.476,
+    "A18": 14.475,
+    "A19": 10.99,
+    "HUB-B00": 2.863,
+    "HUB-B01": 2.996,
+    "HUB-D01": 1.85,
+    "HUB-D02": 2.525,
+    "HUB-D03": 1.624,
+    "HUB-D04": 1.842,
+    "HUB-D05": 1.594,
+    "HUB-N03": 1.8,
+    "HUB-N04": 2.65,
+    "HUB-N05": 2.725,
+    "HUB-N06": 2.31,
+    "HUB-N07": 1.592,
+    "HUB-N08": 1.877,
+    "HUB-N09": 1.944,
+    "HUB-N10": 8.575,
+    "HUB-N11": 1.864,
+    "HUB-N12": 2.289,
+    "HUB-N13": 2.198,
+    "HUB-N14": 2.069,
+    "HUB-N15": 1.847,
+    "HUB-N16": 1.499,
+    "HUB-N17": 3.319,
+    "HUB-N18": 3.853,
+    "HUB-N19": 1.867,
+    "HUB-N20": 1.8,
+    "SPO-B00": 1.642,
+    "SPO-B01": 2.192,
+    "SPO-N03": 1.568,
+    "SPO-N04": 2.102,
+    "SPO-N05": 2.84,
+    "SPO-N06": 1.739,
+    "SPO-N10": 7.549,
+    "SPO-N11": 1.605,
+    "SPO-N12": 1.809,
+    "SPO-N13": 1.879,
+    "SPO-N16": 1.508,
+    "SPO-N17": 2.066,
+    "SPO-N18": 3.709,
+    "Task1-team01": 1.913,
+    "Task1-team02": 2.891,
+    "Task1-team03": 1.857,
+    "Task1-team04": 2.347,
+    "Task1-team06": 1.857,
+    "Task1-team07": 7.636,
+    "Task1-team08": 1.811,
+    "Task1-team09": 2.051,
+    "Task1-team10": 10.06,
+    "Task1-team11": 7.919,
+    "Task1-team12": 2.06,
+    "Task1-team13": 8.099,
+    "Task1-team14": 4.634,
+    "Task1-team16": 1.93,
+    "Task1-team17": 1.603,
+    "Task1-team18": 1.53,
+    "Task1-team19": 1.568,
+    "Task1-team20": 2.17,
+    "Task1-team21": 1.796,
+    "Task1-team22": 5.582,
+    "Task1-team23": 5.89,
+    "Task1-team24": 2.856,
+    "Task1-team25": 8.676,
+    "Task1-team26": 2.372,
+    "Task1-team27": 5.983,
+    "Task1-team28": 3.776,
+    "Task1-team29": 16.522,
+    "Task1-team30": 4.777,
+    "Task1-team31": 2.223,
+    "Task1-team32": 3.009,
+    "Task1-team33": 4.251,
+    "Task2-team02": 2.447,
+    "Task2-team03": 1.907,
+    "Task2-team05": 1.829,
+    "Task2-team06": 2.084,
+    "Task2-team07": 2.746,
+    "Task2-team08": 3.475,
+    "Task2-team09": 1.887,
+    "Task2-team10": 7.836,
+    "Task2-team11": 4.818,
+    "Task2-team12": 1.623,
+    "Task2-team13": 5.332,
+    "Task2-team15": 2.634,
+    "Task2-team16": 1.693,
+    "Task2-team18": 2.147,
+    "Task2-team19": 1.778,
+    "Task2-team20": 1.836,
+    "Task2-team22": 2.64,
+    "Task2-team23": 2.885,
+    "Task2-team24": 3.288,
+    "Task2-team25": 6.926,
+    "Task2-team26": 3.356,
+    "Task2-team27": 3.953,
+    "Task2-team28": 2.956,
+    "Task2-team29": 11.714,
+    "Task2-team30": 4.362,
+    "Task2-team31": 2.187,
+    "Task2-team32": 3.083,
+    "Task2-team33": 1.833
+   }
+  },
+  "ITW full utt": {
+   "status": "partial",
+   "eer_all_trials": 17.669,
+   "eer_eval_phase": null,
+   "breakdown_eer": {}
+  },
+  "DF21 all shards": {
+   "status": "pending"
+  },
+  "LA21": {
+   "status": "pending"
+  }
+ },
+ "vi_probe": {
+  "runB3": {
+   "vi (FLEURS vs MMS-TTS) | raw | 4s": {
+    "eer": 1.729,
+    "n": 694
+   },
+   "vi (FLEURS vs MMS-TTS) | raw | full utt": {
+    "eer": 2.017,
+    "n": 694
+   },
+   "vi (FLEURS vs MMS-TTS) | norm | 4s": {
+    "eer": 2.017,
+    "n": 694
+   },
+   "vi (FLEURS vs MMS-TTS) | norm | full utt": {
+    "eer": 2.882,
+    "n": 694
+   },
+   "en control (FLEURS vs MMS-TTS) | raw | 4s": {
+    "eer": 5.429,
+    "n": 700
+   },
+   "en control (FLEURS vs MMS-TTS) | raw | full utt": {
+    "eer": 3.143,
+    "n": 700
+   },
+   "en control (FLEURS vs MMS-TTS) | norm | 4s": {
+    "eer": 7.714,
+    "n": 700
+   },
+   "en control (FLEURS vs MMS-TTS) | norm | full utt": {
+    "eer": 6.571,
+    "n": 700
+   }
+  },
+  "released": {
+   "vi (FLEURS vs MMS-TTS) | raw | 4s": {
+    "eer": 7.205,
+    "n": 694
+   },
+   "vi (FLEURS vs MMS-TTS) | raw | full utt": {
+    "eer": 14.121,
+    "n": 694
+   },
+   "vi (FLEURS vs MMS-TTS) | norm | 4s": {
+    "eer": 4.323,
+    "n": 694
+   },
+   "vi (FLEURS vs MMS-TTS) | norm | full utt": {
+    "eer": 8.357,
+    "n": 694
+   },
+   "en control (FLEURS vs MMS-TTS) | raw | 4s": {
+    "eer": 19.143,
+    "n": 700
+   },
+   "en control (FLEURS vs MMS-TTS) | raw | full utt": {
+    "eer": 20.857,
+    "n": 700
+   },
+   "en control (FLEURS vs MMS-TTS) | norm | 4s": {
+    "eer": 9.429,
+    "n": 700
+   },
+   "en control (FLEURS vs MMS-TTS) | norm | full utt": {
+    "eer": 9.143,
+    "n": 700
+   }
+  }
+ },
+ "ablation": {
+  "status": "pending"
+ },
+ "layers": {
+  "status": "pending"
+ },
+ "vi_bench": {
+  "status": "pending"
+ }
+}

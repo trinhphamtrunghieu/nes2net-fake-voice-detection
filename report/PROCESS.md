@@ -1,6 +1,6 @@
 # Nes2Net reproduction: quá trình thực hiện
 
-*Cập nhật: 29/11/2026, 15:00 (GMT+7).* File này ghi lại quá trình làm, các quyết định và các con số đã có, để làm nguồn viết report. Bản paper dạng IEEE ở `report/ieee/report.tex`; các ô đánh dấu TBD sẽ được điền khi các job đánh giá xong. Kết quả thô (JSON) ở `report/results/`.
+*Cập nhật: 29/11/2026, 15:00 (GMT+7).* File này ghi lại quá trình làm, các quyết định và các con số đã có, để làm nguồn viết report. Bản paper dạng IEEE ở `report/ieee/report.tex`; các ô đánh dấu TBD sẽ được điền khi các job đánh giá xong. Kết quả thô ở `report/results/raw/`, số đã trích ở `report/results/summary.json`; agent viết report đọc `report/AGENT_GUIDE.md`.
 
 ## 1. Mục tiêu
 
