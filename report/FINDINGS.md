@@ -39,10 +39,21 @@ Released ckpt, ITW subset of 3000 (`quick_exp.runs.crops.released`, by duration 
 | multicrop, tiled remainder | 11.47 | 10.68 | 9.94 | 8.09 | 13.77 |
 | overlapping 4 s windows, hop 2 s | 8.20 | 10.68 | 3.73 | 4.05 | 1.09 |
 
-Finding: most of the 4 s vs full-utterance gap comes from **files shorter than 4 s, which are tiled (repeated) to
-4 s**; scoring them unpadded is much better (10.7 -> 7.4). Overlapping windows help only the long files. Our own
-model (`quick_exp.runs.crops.runB3_last_state`): **PENDING**. Caveat: the HF demo (space/app.py) still tiles
-clips shorter than 4 s.
+Our model (`quick_exp.runs.crops.runB3_last_state`, last_state at epoch ~74-75 when the job started):
+
+| Scoring | all | <4 s | 4-8 s | 8-16 s | >=16 s |
+| --- | --- | --- | --- | --- | --- |
+| first 4 s | 13.33 | 16.01 | 7.00 | 10.96 | 17.03 |
+| full utterance | 14.53 | 15.73 | 11.06 | 26.91 | 17.03 |
+| multicrop, tiled remainder | 17.80 | 16.13 | 18.85 | 18.82 | 15.94 |
+| overlapping 4 s windows, hop 2 s | 14.20 | 16.13 | 9.47 | 9.05 | 1.09 |
+
+Findings: (a) for the released model most of the 4 s vs full-utterance gap comes from **files shorter than 4 s,
+which are tiled (repeated) to 4 s**; scoring them unpadded is much better (10.7 -> 7.4). (b) Our model is weak on
+short files whatever the scoring (~16) and breaks on long files when scored as one full utterance (8-16 s: 26.9),
+while overlapping 4 s windows fix the long files (9.0 / 1.1). So the English gap of our model is mostly on short
+clips, not a scoring artefact. (c) Old tiled multicrop is the worst mode for both models. Caveat: the HF demo
+(space/app.py) still tiles clips shorter than 4 s.
 
 ## 3. Ablation and layer study (frozen-SSL short training, 3 seeds; `ablation`, `layers`)
 
