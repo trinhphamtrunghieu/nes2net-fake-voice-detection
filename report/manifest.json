@@ -1,6 +1,6 @@
 {
- "version": 15,
- "updated_at": "2026-11-29T11:12+00:00",
+ "version": 16,
+ "updated_at": "2026-11-29T11:24+00:00",
  "jobs": {
   "eval": {
    "steps": [
@@ -42,7 +42,7 @@
   "history_runB3": {
    "hf_path": "runB3/history.json",
    "local": "report/results/raw/runB3/history.json",
-   "sha256_16": "f47b055b25707336",
+   "sha256_16": "c8ef60b098b1c22f",
    "feeds": [
     "Fig. dev EER",
     "Training section"
@@ -99,7 +99,7 @@
   "ablation": {
    "hf_path": "runB3_eval/partC_ablation.csv",
    "local": "report/results/raw/runB3_eval/partC_ablation.csv",
-   "sha256_16": "0bd3fff2abc1da2a",
+   "sha256_16": "945cb25516975a78",
    "feeds": [
     "Section V (ablation grid)"
    ],
@@ -175,7 +175,7 @@
   "log_official": {
    "hf_path": "official_eval_logs/official.log",
    "local": "report/results/raw/official_eval_logs/official.log",
-   "sha256_16": "aa245c5c104f433c",
+   "sha256_16": "0f59507eeeece4f9",
    "feeds": [
     "job status"
    ],
@@ -184,7 +184,7 @@
   "log_vitrack": {
    "hf_path": "runB3_vitrack_logs/vitrack.log",
    "local": "report/results/raw/runB3_vitrack_logs/vitrack.log",
-   "sha256_16": "2102b451ae26512b",
+   "sha256_16": "58d86b4779652949",
    "feeds": [
     "job status"
    ],

@@ -2,6 +2,13 @@
 
 Newest first. One entry per manifest version.
 
+## v16 · 2026-11-29T11:24+00:00 (auto)
+
+- `history_runB3` (runB3/history.json): updated
+- `ablation` (runB3_eval/partC_ablation.csv): updated, status partial
+- Regenerate: Fig. dev EER, Section V (ablation grid), Training section
+- Note: VI track P0 (released ckpt zero-shot, VSASV speaker-disjoint test subset): pooled EER 31.9% (VC 25.0, adversarial 35.0, replay 76.7 inverted). Differs from the earlier vi_bench VSASV zero-shot (49.5%) because subset/sampling differ — compare V0–V2 against P0, not against vi_bench. runB3 epoch 60.
+
 ## v15 · 2026-11-29T11:12+00:00 (auto)
 
 - `history_runB3` (runB3/history.json): updated

@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-11-29T11:12+00:00",
+ "generated_at": "2026-11-29T11:24+00:00",
  "jobs": {
   "eval": {
    "steps": [
@@ -29,7 +29,7 @@
  },
  "training": {
   "status": "partial",
-  "epochs": 59,
+  "epochs": 60,
   "invalid_epochs": [
    24,
    25
@@ -39,7 +39,7 @@
    0.005144071246393514,
    47
   ],
-  "dev_eer_last": 0.126,
+  "dev_eer_last": 0.157,
   "dev_eer_by_epoch": {
    "1": 20.525,
    "2": 7.615,
@@ -99,7 +99,8 @@
    "56": 0.117,
    "57": 0.117,
    "58": 0.117,
-   "59": 0.126
+   "59": 0.126,
+   "60": 0.157
   }
  },
  "english": {
@@ -614,6 +615,40 @@
     "hfbench_InTheWild_n4000_eer": {
      "mean": 24.318,
      "std": 2.888
+    }
+   },
+   {
+    "group": "A2_se_ratio",
+    "cfg": "{\"SE_ratio\": [4], \"backend\": \"nes2net_x\"}",
+    "n_seeds": 3,
+    "dev_eer": {
+     "mean": 0.971,
+     "std": 0.048
+    },
+    "asv19_test_n4000_eer": {
+     "mean": 2.088,
+     "std": 0.191
+    },
+    "hfbench_InTheWild_n4000_eer": {
+     "mean": 22.925,
+     "std": 1.041
+    }
+   },
+   {
+    "group": "A2_se_ratio",
+    "cfg": "{\"SE_ratio\": [8], \"backend\": \"nes2net_x\"}",
+    "n_seeds": 2,
+    "dev_eer": {
+     "mean": 1.09,
+     "std": 0.184
+    },
+    "asv19_test_n4000_eer": {
+     "mean": 2.201,
+     "std": 0.127
+    },
+    "hfbench_InTheWild_n4000_eer": {
+     "mean": 25.527,
+     "std": 1.899
     }
    }
   ]
@@ -1475,8 +1510,62 @@
   "note": "same evaluation as english (epoch 50) but for the epoch-75 average; answers whether longer training closes the gap to the paper"
  },
  "vi_track": {
-  "status": "pending",
-  "runs": {},
+  "status": "partial",
+  "runs": {
+   "P0": {
+    "variant": "P0",
+    "seed": 0,
+    "cfg": null,
+    "n": {
+     "train": 12600,
+     "dev": 1640,
+     "test": 6120,
+     "vsasv_test": 6120,
+     "tts_fleurs_bona": 1735,
+     "tts_vivos_bona": 2148,
+     "itw_subset": 2000
+    },
+    "train_min": null,
+    "eval": {
+     "vsasv_test": {
+      "n_bona": 3000,
+      "adversarial_attack": 35.0,
+      "replay": 76.717,
+      "voice_conversion": 25.0,
+      "pooled_all": 31.863,
+      "bona_mean": 1.084837106068929
+     },
+     "tts_fleurs_bona": {
+      "n_bona": 347,
+      "edge_f": 2.305,
+      "edge_m": 6.34,
+      "gtts": 2.594,
+      "mms": 7.205,
+      "pooled_all": 4.899,
+      "pooled_held_out": 4.611,
+      "pooled_seen": 5.476,
+      "bona_mean": 5.594009531334429
+     },
+     "tts_vivos_bona": {
+      "n_bona": 760,
+      "edge_f": 1.378,
+      "edge_m": 5.711,
+      "gtts": 1.51,
+      "mms": 6.328,
+      "pooled_all": 4.884,
+      "pooled_held_out": 4.608,
+      "pooled_seen": 5.159,
+      "bona_mean": 5.713250220449347
+     },
+     "itw_subset": {
+      "n_bona": 1260,
+      "-": 8.503,
+      "pooled_all": 8.503,
+      "bona_mean": 1.5506059888809447
+     }
+    }
+   }
+  },
   "note": "init = released checkpoint; vsasv_test is speaker-disjoint from train/dev; tts_* = cross-source probe (P3); itw_subset = English forgetting check"
  }
 }
