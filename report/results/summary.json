@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-11-29T11:47+00:00",
+ "generated_at": "2026-11-29T11:59+00:00",
  "jobs": {
   "eval": {
    "steps": [
@@ -29,7 +29,7 @@
  },
  "training": {
   "status": "partial",
-  "epochs": 61,
+  "epochs": 62,
   "invalid_epochs": [
    24,
    25
@@ -39,7 +39,7 @@
    0.005144071246393514,
    47
   ],
-  "dev_eer_last": 0.157,
+  "dev_eer_last": 0.126,
   "dev_eer_by_epoch": {
    "1": 20.525,
    "2": 7.615,
@@ -101,7 +101,8 @@
    "58": 0.117,
    "59": 0.126,
    "60": 0.157,
-   "61": 0.157
+   "61": 0.157,
+   "62": 0.126
   }
  },
  "english": {
@@ -689,18 +690,35 @@
    {
     "group": "A3_pooling",
     "cfg": "{\"backend\": \"nes2net_x\", \"pool_func\": \"mean\"}",
-    "n_seeds": 1,
+    "n_seeds": 3,
     "dev_eer": {
-     "mean": 1.84,
-     "std": 0.0
+     "mean": 1.217,
+     "std": 0.44
     },
     "asv19_test_n4000_eer": {
-     "mean": 2.596,
-     "std": 0.0
+     "mean": 2.065,
+     "std": 0.376
     },
     "hfbench_InTheWild_n4000_eer": {
-     "mean": 28.426,
-     "std": 0.0
+     "mean": 26.082,
+     "std": 2.406
+    }
+   },
+   {
+    "group": "A3_pooling",
+    "cfg": "{\"backend\": \"nes2net_x\", \"pool_func\": \"ASTP\"}",
+    "n_seeds": 3,
+    "dev_eer": {
+     "mean": 0.792,
+     "std": 0.244
+    },
+    "asv19_test_n4000_eer": {
+     "mean": 1.534,
+     "std": 0.026
+    },
+    "hfbench_InTheWild_n4000_eer": {
+     "mean": 19.308,
+     "std": 1.152
     }
    }
   ]
@@ -1726,6 +1744,118 @@
       "-": 9.198,
       "pooled_all": 9.198,
       "bona_mean": 1.177454582093254
+     }
+    }
+   },
+   "V1_s0": {
+    "variant": "V1",
+    "seed": 0,
+    "cfg": {
+     "bn_recal_batches": 200,
+     "multi_bona": false
+    },
+    "n": {
+     "train": 12600,
+     "dev": 1640,
+     "test": 6120,
+     "vsasv_test": 6120,
+     "tts_fleurs_bona": 1735,
+     "tts_vivos_bona": 2148,
+     "itw_subset": 2000
+    },
+    "train_min": 15.6,
+    "eval": {
+     "vsasv_test": {
+      "n_bona": 3000,
+      "adversarial_attack": 10.4,
+      "replay": 3.433,
+      "voice_conversion": 4.6,
+      "pooled_all": 7.206,
+      "bona_mean": 2.3823661104838054
+     },
+     "tts_fleurs_bona": {
+      "n_bona": 347,
+      "edge_f": 13.256,
+      "edge_m": 29.107,
+      "gtts": 4.611,
+      "mms": 21.902,
+      "pooled_all": 19.885,
+      "pooled_held_out": 24.207,
+      "pooled_seen": 16.21,
+      "bona_mean": 1.3740213267741355
+     },
+     "tts_vivos_bona": {
+      "n_bona": 760,
+      "edge_f": 3.164,
+      "edge_m": 12.38,
+      "gtts": 0.341,
+      "mms": 10.109,
+      "pooled_all": 7.496,
+      "pooled_held_out": 8.323,
+      "pooled_seen": 6.466,
+      "bona_mean": 1.883470314427426
+     },
+     "itw_subset": {
+      "n_bona": 1260,
+      "-": 8.396,
+      "pooled_all": 8.396,
+      "bona_mean": 1.9568690345400857
+     }
+    }
+   },
+   "V1_s1": {
+    "variant": "V1",
+    "seed": 1,
+    "cfg": {
+     "bn_recal_batches": 200,
+     "multi_bona": false
+    },
+    "n": {
+     "train": 12600,
+     "dev": 1640,
+     "test": 6120,
+     "vsasv_test": 6120,
+     "tts_fleurs_bona": 1735,
+     "tts_vivos_bona": 2148,
+     "itw_subset": 2000
+    },
+    "train_min": 14.3,
+    "eval": {
+     "vsasv_test": {
+      "n_bona": 3000,
+      "adversarial_attack": 10.867,
+      "replay": 5.933,
+      "voice_conversion": 5.733,
+      "pooled_all": 8.137,
+      "bona_mean": 1.8359530232747396
+     },
+     "tts_fleurs_bona": {
+      "n_bona": 347,
+      "edge_f": 6.916,
+      "edge_m": 13.545,
+      "gtts": 4.611,
+      "mms": 11.527,
+      "pooled_all": 9.834,
+      "pooled_held_out": 10.663,
+      "pooled_seen": 8.718,
+      "bona_mean": 1.2703108114193085
+     },
+     "tts_vivos_bona": {
+      "n_bona": 760,
+      "edge_f": 1.444,
+      "edge_m": 6.328,
+      "gtts": 0.893,
+      "mms": 7.496,
+      "pooled_all": 4.71,
+      "pooled_held_out": 4.608,
+      "pooled_seen": 4.746,
+      "bona_mean": 1.4383220471833882
+     },
+     "itw_subset": {
+      "n_bona": 1260,
+      "-": 9.853,
+      "pooled_all": 9.853,
+      "bona_mean": 1.3977097889733694
      }
     }
    }

@@ -2,6 +2,13 @@
 
 Newest first. One entry per manifest version.
 
+## v19 · 2026-11-29T11:59+00:00 (auto)
+
+- `history_runB3` (runB3/history.json): updated
+- `ablation` (runB3_eval/partC_ablation.csv): updated, status partial
+- Regenerate: Fig. dev EER, Section V (ablation grid), Training section
+- Note: VI track V1 (+Precise-BN recal) s0/s1: VSASV 7.21/8.14, TTS-FLEURS 19.9/9.8, ITW 8.4/9.9 — no gain over V0 (within seed noise, slightly worse). BN recal does not help the short Vietnamese fine-tune. Released ckpt DF21 shard 57/80. runB3 epoch 63.
+
 ## v18 · 2026-11-29T11:47+00:00 (auto)
 
 - `history_runB3` (runB3/history.json): updated

@@ -26,3 +26,6 @@
 ===== 11:33 run --variant V1 --seed 0
 11:39:17 INFO  nes2net.train | == epoch 1/3 | train loss 0.8820 | val loss 0.1481 / aug nan | val EER 14.39% / aug nan% | best 0.1481 / inf | saved | train 4.7 + val 0.5 min
 11:44:28 INFO  nes2net.train | == epoch 2/3 | train loss 0.2101 | val loss 0.1312 / aug nan | val EER 13.72% / aug nan% | best 0.1312 / inf | saved | train 4.7 + val 0.4 min
+11:49:39 INFO  nes2net.train | == epoch 3/3 | train loss 0.1396 | val loss 0.1263 / aug nan | val EER 12.38% / aug nan% | best 0.1263 / inf | saved | train 4.7 + val 0.4 min
+===== exit 0
+===== 11:50 run --variant V2 --seed 0
