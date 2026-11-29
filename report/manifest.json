@@ -1,6 +1,6 @@
 {
- "version": 2,
- "updated_at": "2026-11-29T08:12+00:00",
+ "version": 3,
+ "updated_at": "2026-11-29T08:23+00:00",
  "jobs": {
   "eval": {
    "steps": [
@@ -23,9 +23,9 @@
     "vi_bench_zero_shot",
     "vi_bench_finetune"
    ],
-   "steps_finished": 1,
+   "steps_finished": 3,
    "all_done": false,
-   "failed_steps": 0
+   "failed_steps": 1
   }
  },
  "artifacts": {
@@ -117,18 +117,27 @@
   "vi_bench": {
    "hf_path": "runB3_vi/results.json",
    "local": "report/results/raw/runB3_vi/results.json",
-   "sha256_16": null,
+   "sha256_16": "405a334d360e88e1",
    "feeds": [
     "Table III (multi-system Vietnamese)",
     "VSASV paragraph",
     "Fine-tune paragraph"
    ],
-   "status": "pending"
+   "status": "partial"
+  },
+  "itw_diag": {
+   "hf_path": "runB3_itwdiag/results.json",
+   "local": "report/results/raw/runB3_itwdiag/results.json",
+   "sha256_16": null,
+   "feeds": [
+    "ITW analysis (checkpoints, BatchNorm variants, long utterances)"
+   ],
+   "status": null
   },
   "log_eval": {
    "hf_path": "runB3_eval_logs/eval_stdout.log",
    "local": "report/results/raw/runB3_eval_logs/eval_stdout.log",
-   "sha256_16": "8d96d0d6c7a96ba0",
+   "sha256_16": "909d227d885ed969",
    "feeds": [
     "job status"
    ],
@@ -137,7 +146,7 @@
   "log_vi": {
    "hf_path": "runB3_vi_logs/vi_stdout.log",
    "local": "report/results/raw/runB3_vi_logs/vi_stdout.log",
-   "sha256_16": "876428f0291bf0e5",
+   "sha256_16": "cf6a8c8f7619b668",
    "feeds": [
     "job status"
    ],

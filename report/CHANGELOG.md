@@ -2,6 +2,14 @@
 
 Newest first. One entry per manifest version.
 
+## v3 · 2026-11-29T08:23+00:00 (auto)
+
+- `vi_bench` (runB3_vi/results.json): new, status partial
+- Regenerate: Fine-tune paragraph, Table III (multi-system Vietnamese), VSASV paragraph
+- Note: zero-shot Vietnamese multi-system results are in (347 FLEURS test sentences per system, 4 s). Pooled EER raw / RMS-norm: released Nes2Net 5.15 / 3.17, runB3 0.58 / 1.12, AASIST 21.90 / 29.65. Per system for runB3 (raw): mms 1.44, gtts 0.00, edge_f 0.00, edge_m 0.58.
+- Missing in this version: viXTTS (voice cloning) failed to install in its venv -> held-out set is edge_f + edge_m only; VIVOS (2nd bona fide source) not loadable (dataset script no longer supported) -> raw_vivos_bona absent; VSASV is gated for the token's account -> vsasv_counts empty. Fine-tune stage running.
+- Caveat for the text: all bona fide audio is FLEURS; near-zero EERs mean these TTS systems are easy to separate from FLEURS recordings, not that Vietnamese deepfakes in general are solved (no channel/codec variety, no commercial cloning).
+
 ## v2 · 2026-11-29T08:12+00:00 (auto)
 
 - `english_full` (runB3_eval/partA_full_results_runB3.json): not available yet, status partial
