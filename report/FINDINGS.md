@@ -1,6 +1,6 @@
 # Findings (29/11/2026, evening) — source for regenerating the report and the slides
 
-> **Sections 1-6 are final: start writing now.** Section 7 (round 2: TTS-mixed fine-tune, codec augmentation,
+> **Sections 1-6 are final.** Section 7 (round 2: DRAFT with V0/V3 final, V4-V6 partial; TTS-mixed fine-tune, codec augmentation,
 > partial XLS-R freezing, rehearsal, leave-one-attack-out, alpha and threshold chosen on dev) is running and will
 > be added as a new section + CHANGELOG entry (expected 29/11 ~18:30 UTC). Leave a placeholder subsection for it.
 
@@ -132,6 +132,43 @@ Demo, Kết quả thí nghiệm, Giới hạn, Giới thiệu. Smoke test (`runB
 All three models accept English Google TTS as bona fide: adapting to VSASV (no TTS in its public copy) does not fix
 unseen modern TTS. Next step: TTS-mixed fine-tune with a held-out TTS system (anecdotal: 2 clips).
 
-## 7. Round 2 (PENDING)
+## 7. Round 2: TTS-mixed fine-tune and variants (DRAFT, 29/11 17:45 UTC; V4/V5/V6 still running)
 
-See `nes2net/vi_track2.py` docstring for the design; results will appear under `summary.json` -> `vi_track2`.
+Design: `nes2net/vi_track2.py` docstring. All runs: released checkpoint -> 3 epochs on VSASV (+ variant data), WiSE-FT
+alphas 0.5-1.0 scored; **alpha and decision threshold chosen on dev only** (mean of VSASV-dev and TTS-dev pooled
+EER). Test: `vsasv_test`; `tts_vi` = FLEURS-vi test bona vs mms, edge_f (**seen** in V3+ training) and gtts, edge_m
+(**unseen**); `tts_en` = FLEURS-en test bona vs gtts_en, edge_en (unseen; the demo failure case); `itw_subset` 2000.
+Keys: `summary.json` -> `vi_track2.runs`; seed means in `report/results/vi_track2_table.json`
+(`python scripts/vi2_table.py`). Note V0 here is re-run under the new dev (VSASV dev + TTS dev): use these V0
+numbers, not round 1's, when comparing with V3.
+
+Mean ± std over seeds, **dev-chosen alpha** (EER %):
+
+| Variant | seeds | VSASV | replay | TTS-vi seen | TTS-vi unseen | TTS-en (unseen) | ITW | chosen alpha |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| V0 VSASV only | 3 | 7.38 ± 1.39 | 20.2 ± 11.9 | 5.76 | 7.49 | 35.8 ± 11.8 | **6.98** | 0.5 / 0.6 / 0.9 |
+| **V3 + TTS spoofs** | 3 | 6.76 ± 0.53 | 6.71 | **0.02** | **0.00** | **6.58 ± 1.96** | 12.17 ± 1.67 | 1.0 / 1.0 / 0.75 |
+| V4 V3 + codec aug | 1 (PENDING 3) | 6.83 | 2.50 | 0.00 | 0.00 | 9.67 | 12.85 | 0.9 |
+| V5 V3 + XLS-R 0-11 frozen | 2 (PENDING 3) | 8.15 | 19.1 | 0.61 | 0.18 | 17.0 | 9.23 | 0.75 / 0.75 |
+| V6 V3 + ASVspoof19 rehearsal | 2 (PENDING 3) | 6.05 | 4.55 | 0.00 | 0.04 | 5.00 | 10.47 | 0.9 / 0.9 |
+
+At alpha 1.0 (no interpolation): V0 VSASV 6.72, TTS-vi unseen 14.1, TTS-en 25.1, ITW 8.97; V3 7.11 / 0.02 / 8.89 /
+13.25. At alpha 0.75: V0 5.88 / 9.51 / 41.3 / 7.10; V3 7.78 / 0.02 / 5.69 / 9.60 (`vi_track2_table.json`).
+
+P2, leave one attack type out of training (V3 recipe, seed 0, alpha 1.0): without adversarial attacks VSASV
+**16.1** (adversarial is not learned from the other types); without voice conversion VSASV 9.1.
+
+**Shortcut check** (`quick_exp.runs.shortcut`, `runB3_quick/shortcut.json`): is V3 detecting TTS or just "FLEURS
+recording = bona fide"? EER of Vietnamese TTS against bona fide from OTHER sources, V3 seed 0 (alpha 1):
+FLEURS bona 0.00, **VIVOS bona 0.28, VSASV bona 0.29** (released: 4.9 / 4.9 / 27.2; V0 s2: 8.9 / 5.0 / 3.1). Mean
+log-odds of bona fide stay similar across sources (FLEURS 3.6, VIVOS 3.2, VSASV 4.2, ITW 3.1) while TTS spoofs drop
+to -13.6 (V0: -2.4). So V3 learned TTS artefacts, not the FLEURS channel.
+
+Reading:
+1. Adding ~2000 Vietnamese TTS files (two systems) to the fine-tune removes the TTS forgetting and generalises to
+   **unseen** TTS systems, Vietnamese (gtts, edge_m: 0.0) and English (gTTS/Edge en: 35.8 -> 6.6), with VSASV unchanged.
+2. Cost: ITW (English in-the-wild) gets worse (7.0 -> 12.2). The shortcut check rules out a recording-channel
+   artefact; V6 (rehearsal with ASVspoof19) recovers part of it (10.5) and is the best trade-off so far (PENDING s2).
+3. Dev-chosen alpha: V0 picks small alphas (forgetting matters on TTS-dev); V3 picks 0.75-1.0 (little to forget).
+4. Freezing the lower half of XLS-R (V5) hurts VSASV/replay/English TTS: the lower layers must adapt.
+5. Adversarial attacks are the type that does not transfer from the others (P2).
