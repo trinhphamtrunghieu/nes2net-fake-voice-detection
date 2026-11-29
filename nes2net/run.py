@@ -59,8 +59,19 @@ def _tag(s: str) -> str:
 
 
 def _official_model(cfg, env):
+    """The released checkpoint, or with ``ckpt.path`` set (relative to WORK) one of OUR trained
+    checkpoints (avg.pth / epoch_N.pth / best_eer.pth / last_state.pth), so parts A, A_full and VI can
+    score the reproduced model with exactly the same code."""
     from huggingface_hub import hf_hub_download
-    from .model import load_official_checkpoint
+    from .model import load_official_checkpoint, SSLNes2Net
+    if cfg['ckpt'].get('path'):
+        p = cfg['ckpt']['path'] if os.path.isabs(cfg['ckpt']['path']) else os.path.join(env.work, cfg['ckpt']['path'])
+        sd = torch.load(p, map_location='cpu', weights_only=False)
+        sd = sd.get('model', sd) if isinstance(sd, dict) and 'model' in sd else sd
+        model = SSLNes2Net(pretrained_ssl=False, backend=cfg['B']['backend'])
+        model.load_state_dict(sd)
+        log.info('trained checkpoint loaded (strict): %s', p)
+        return model.to(env.device).eval()
     ck = hf_hub_download(cfg['ckpt']['repo'], cfg['ckpt']['file'])
     model = load_official_checkpoint(ck).to(env.device)
     log.info('official checkpoint loaded (strict): %s/%s', cfg['ckpt']['repo'], cfg['ckpt']['file'])
@@ -261,6 +272,8 @@ def eval_trained(cfg: dict, env: Env) -> dict:
     from .datasets_zoo import get_items
     from .model import SSLNes2Net
     b, out = cfg['B'], os.path.join(env.work, cfg['B']['out'])
+    if not os.path.exists(os.path.join(out, 'history.json')):
+        _hub_sync(b, out, start=False)                  # e.g. a fresh GPU box: pull the run from the Hub
     hist = json.load(open(os.path.join(out, 'history.json')))
     assert hist, 'no finished epoch yet: run training first'
     # best by val loss among checkpoints that still exist (files lost with a recycled runtime are skipped)
@@ -278,9 +291,20 @@ def eval_trained(cfg: dict, env: Env) -> dict:
         log.warning('best epochs %s have no checkpoint file; averaged %s instead', missing, best or 'none')
     model.to(env.device)
     res = {'averaged_epochs': best, 'missing_best_epochs': missing}
-    for name, spec in b['eval_sets']:
+    if best and len(best) > 1 and b.get('bn_recal_batches'):
+        # averaged weights + averaged BN stats do not match each other: recompute the stats exactly for
+        # the averaged weights (same procedure as before every validation during training)
+        nb = engine.recalibrate_bn(model, get_items(b['train']), b['bn_recal_batches'], b['bs'], algo=b['algo'],
+                                   seed=b['seed'], device=env.device, workers=env.workers)
+        torch.save(model.state_dict(), os.path.join(out, 'avg.pth'))
+        res['avg_bn_recal_batches'] = nb
+        log.info('averaged epochs %s; BatchNorm stats recalibrated on %d train batches -> avg.pth', best, nb)
+    for entry in b['eval_sets']:
+        name, spec, full = (list(entry) + [False])[:3]
         items = get_items(spec)
-        s = engine.score(model, items, device=env.device, workers=env.workers, desc=name)
+        s = engine.score(model, items, bs=1 if full else 32, device=env.device, workers=env.workers, full=full,
+                         desc=name)
+        engine.write_scores(s, os.path.join(env.work, f'B_{_tag(name)}.txt'))
         res[name] = engine.evaluate_scores(s, items)
         log.info('B %s EER=%.2f%%', name, res[name]['eer'])
     json.dump(res, open(os.path.join(env.work, 'partB_results.json'), 'w'), indent=1)

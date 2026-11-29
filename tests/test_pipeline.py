@@ -161,3 +161,19 @@ def test_recalibrate_bn_exact_and_restores(tmp_path):
     engine.recalibrate_bn(m, items, n_batches=3, bs=4, algo=0, seed=1, device='cpu', amp=False, workers=0)
     assert torch.allclose(m.bn.running_mean, a)                       # deterministic, prior stats irrelevant
     assert engine.recalibrate_bn(torch.nn.Linear(2, 2), items, 3, 4, device='cpu', workers=0) == 0
+
+
+def test_official_model_loads_local_trained_ckpt(tmp_path, monkeypatch):
+    """ckpt.path -> parts A / A_full / VI score OUR checkpoint (plain state_dict or last_state)."""
+    from types import SimpleNamespace
+    from nes2net import run, model as M
+    m = _tiny_model()
+    torch.save({'model': m.state_dict(), 'epoch': 3}, tmp_path / 'last_state.pth')
+    torch.save(m.state_dict(), tmp_path / 'avg.pth')
+    monkeypatch.setattr(M, 'SSLNes2Net', lambda **kw: _tiny_model())
+    env = SimpleNamespace(work=str(tmp_path), device='cpu')
+    for f in ('avg.pth', 'last_state.pth'):
+        got = run._official_model({'ckpt': {'path': f}, 'B': {'backend': 'nes2net_x'}}, env)
+        assert not got.training
+        for k, v in m.state_dict().items():
+            assert torch.equal(got.state_dict()[k], v), k

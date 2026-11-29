@@ -103,4 +103,8 @@ Khác code gốc: bản augment cố định giữa các epoch, nên val loss gi
   0.004 -> 0.15 -> 0.006 within 100 steps at lr 2.5e-7, and runB2/runB3 epoch 24 reported val EER 91-94 %
   although the same weights score 0.2 % on the full dev set once the stats are recalibrated (diagnosed on
   vast.ai 28-29/11, see NOTES.md in the run repo). The earlier "DDP broke eval" diagnosis was this effect.
-  `B.bn_recal_batches=0` restores the official behaviour.
+  `B.bn_recal_batches=0` restores the official behaviour. `eval_trained` also recalibrates the BN stats of the
+  averaged checkpoint (averaged weights + averaged stats do not match) and saves it as `<out>/avg.pth`.
+- `ckpt.path` (relative to WORK): parts A, A_full and VI score this trained checkpoint (e.g. `runB3/avg.pth`)
+  instead of the released one, with the same code. `scripts/vast_eval_runB3.sh` runs the whole evaluation
+  (avg + LA19/ITW/DF10, VI zero-shot for both models, ITW full / DF all shards / LA21, ablation grid, layer study).
