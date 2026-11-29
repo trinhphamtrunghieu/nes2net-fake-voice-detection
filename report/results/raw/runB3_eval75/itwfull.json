@@ -1,0 +1,14 @@
+{
+ "averaged_epochs": [
+  47,
+  42,
+  67
+ ],
+ "missing_best_epochs": [],
+ "avg_bn_recal_batches": 200,
+ "ITW full utt": {
+  "n": 31779,
+  "eer": 17.11875945617877,
+  "minDCF": 0.9968942543705855
+ }
+}

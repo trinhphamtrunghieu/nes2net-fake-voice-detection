@@ -186,9 +186,9 @@ Kết quả này khớp với lựa chọn của paper.
 """
 
 LIMITS = """
-- Checkpoint chính thức học từ ASVspoof 2019 LA (tiếng Anh, giọng đọc sạch). Nhiễu, nhạc nền, nén codec hay
-  TTS đời mới đều làm độ chính xác giảm. Trong lần thử của chúng tôi, một câu Google TTS tiếng Anh vẫn được
-  chấm là giọng thật.
+- Checkpoint chính thức chỉ học các hệ giả mạo của ASVspoof 2019 LA (tiếng Anh, giọng đọc sạch, TTS và VC từ
+  khoảng 2018). Mô hình tổng quát kém sang hệ TTS chưa gặp khi train. Ví dụ, một câu Google TTS tiếng Anh vẫn bị
+  chấm là giọng thật. Nhiễu, nhạc nền và nén codec cũng làm độ chính xác giảm.
 - Bản tiếng Việt học từ bản công khai của VSASV: chưa có TTS, voice conversion chỉ từ 10 người nói. Chúng tôi
   mới chạy 3 seed.
 - P(bona fide) là softmax chưa hiệu chỉnh, không phải xác suất thật. Ngưỡng 0 chưa tối ưu cho dữ liệu của bạn.

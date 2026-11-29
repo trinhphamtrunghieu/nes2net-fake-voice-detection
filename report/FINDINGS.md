@@ -1,14 +1,15 @@
 # Findings (29/11/2026, evening) — source for regenerating the report and the slides
 
 Every number below is in `report/results/summary.json` (key in brackets) or `report/results/raw/`. EER in %.
-Numbers marked **PENDING** are still being computed; take them from `summary.json` once `status` is `done`
+Numbers marked **PENDING** (none left at 15:05 UTC) are still being computed; take them from `summary.json` once `status` is `done`
 (see `report/CHANGELOG.md` for when they land). Read this file together with `AGENT_GUIDE.md`.
 
 ## Story in one paragraph
 
 The released Nes2Net-X checkpoint reproduces the paper with our code (DF21 1.66 vs 1.65), so the model and the
-evaluation pipeline are right; our own training run does not reach the paper's ITW numbers, so the English gap
-lies in training. On Vietnamese, the released model detects Vietnamese TTS well but fails on the attack types of
+evaluation pipeline are right; our own training run does not reach the paper's ITW numbers (epoch 75: ITW full
+17.1 vs 5.5), and continuing the released checkpoint with our loop keeps it good, so the English gap lies in the
+training run, not in the code. On Vietnamese, the released model detects Vietnamese TTS well but fails on the attack types of
 VSASV (voice conversion, adversarial, replay): the domain shift is in the attack types more than in the language.
 A short fine-tune on VSASV fixes most of it (31.9 -> ~7); none of our pipeline changes (Precise BN, extra bona fide,
 longer fine-tune, back-end-only) helps, but weight-space interpolation with the released checkpoint (WiSE-FT,
@@ -21,12 +22,14 @@ alpha 0.75) improves VSASV and ITW on all 3 seeds.
 | Released ckpt, DF21 all 80 shards, eval phase | **1.66** (paper 1.65); all trials 3.62 | `english.released_ckpt_full["DF21 all shards"]` |
 | Released ckpt, ITW full utterance | **6.31** (paper 5.52 best / 6.60 mean) | `english.released_ckpt_full["ITW full utt"]` |
 | Ours, epoch-50 avg (47/42/38): LA19 / ITW 4 s / ITW full / DF21 eval phase / LA21 | 0.35 / 14.95 / 17.67 / 4.68 / 5.45 | `english` |
-| Ours, epoch-75 avg | **PENDING** | `english_epoch75` |
+| Ours, epoch-75 avg (47/42/67): LA19 / ITW 4 s / ITW full / DF21 10 shards | 0.35 / 13.55 / 17.12 / 4.69 (epoch 50: 0.35 / 14.95 / 17.67 / 4.49) | `english_epoch75` |
 | Dev EER epochs 50 -> 75 | flat at 0.11-0.16; best dev loss still epoch 47 | `training` |
-| Continue-training the released ckpt on LA19 with our loop (ITW@4000, 4 s, per epoch) | epoch 0 = 8.65; epochs 1-2 **PENDING** | `quick_exp.runs.cont` |
+| Continue-training the released ckpt on LA19 with our loop (ITW@4000, 4 s, per epoch) | epoch 0 = 8.65, epoch 1 = 8.72, epoch 2 = 9.05 (LA19 dev EER 0.00) | `quick_exp.runs.cont` |
 
-Reading of `quick_exp.runs.cont`: ITW clearly worse after 1 epoch => our training loop damages generalisation
-(bug / recipe detail); stable => the gap comes from initialisation or recipe details not in the paper.
+Reading: training 25 more epochs (50 -> 75) closes little of the gap (ITW full 17.7 -> 17.1, paper 5.5). Our loop
+does not damage a good model: the released checkpoint stays at ~8.7-9.1 on ITW after 2 epochs of our training (slow
+drift, +0.4). So the gap comes from the run itself (from-scratch optimisation path, seed, recipe details the paper
+does not give), not from a bug in the training step, the data loader or the evaluation.
 
 ## 2. Inference detail: how long and short utterances are scored (new)
 

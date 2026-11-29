@@ -10,6 +10,8 @@ Newest first. One entry per manifest version.
 - Note: runB3 training stopped after epoch 75 (marker runB3/STOPPED_AT_75); eval75 (fast + itwfull) running. Quick diagnostics: runB3_quick/cont.json (released ckpt continued on LA19, vast) and runB3_quick/crops.json (long-utterance scoring, Kaggle).
 - Note: **REGENERATE REPORT AND SLIDES NOW** from `report/FINDINGS.md` (new file: conclusions, key tables with their summary.json keys, caveats, report + slide outline). New summary keys: `vi_track.runs` (V0/V1/V2 3 seeds, 10-epoch, back-end-only, WiSE-FT), `quick_exp.runs` (continue-train diagnostic, short-utterance scoring). Still PENDING (fill later, a new version will be logged): `english_epoch75`, `quick_exp.runs.cont` epochs 1-2, `quick_exp.runs.crops.runB3_last_state`.
 - Regenerate: Table I (released column + epoch-75 column), new subsection on short-utterance scoring, Vietnamese section (main table FINDINGS.md section 4), Discussion, Limitations, slides (outline in FINDINGS.md section 5).
+- Note: FINAL English numbers in: epoch-75 avg (47/42/67) LA19 0.35, ITW 4 s 13.55, ITW full 17.12, DF10 4.69 (epoch 50: 0.35/14.95/17.67/4.49). quick_exp cont: released ckpt ITW 4 s 8.65 -> 8.72 -> 9.05 after 1-2 epochs of our loop (loop is not broken). FINDINGS.md section 1 updated; no PENDING rows left.
+- Regenerate: Table I epoch-75 column, reproducibility discussion.
 
 ## v26 · 2026-11-29T13:37+00:00 (auto)
 
