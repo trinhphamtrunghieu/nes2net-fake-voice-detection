@@ -5,6 +5,11 @@
   "runB3_ep38": 16.97,
   "runB3_ep41": 14.073,
   "runB3_ep42": 15.038,
-  "runB3_ep47": 13.364
+  "runB3_ep47": 13.364,
+  "runB3_best_eer": 12.94,
+  "runB3_avg": 15.004
+ },
+ "d2_bn_variants_itw4s": {
+  "runB3_last_state_ep50 | as_saved": 13.024
  }
 }

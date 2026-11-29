@@ -6,3 +6,5 @@
 2026-11-29 09:32:25,100 INFO nes2net.itw_diag | D1 runB3_ep41: ITW 4s EER 14.07%
 2026-11-29 09:35:11,049 INFO nes2net.itw_diag | D1 runB3_ep42: ITW 4s EER 15.04%
 2026-11-29 09:38:01,384 INFO nes2net.itw_diag | D1 runB3_ep47: ITW 4s EER 13.36%
+2026-11-29 09:40:47,212 INFO nes2net.itw_diag | D1 runB3_best_eer: ITW 4s EER 12.94%
+2026-11-29 09:46:43,767 INFO nes2net.itw_diag | D2 runB3_last_state_ep50 | as_saved: ITW 4s EER 13.02%

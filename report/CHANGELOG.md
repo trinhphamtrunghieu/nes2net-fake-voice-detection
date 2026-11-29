@@ -2,6 +2,15 @@
 
 Newest first. One entry per manifest version.
 
+## v8 · 2026-11-29T09:50+00:00 (auto)
+
+- `history_runB3` (runB3/history.json): updated
+- `ablation` (runB3_eval/partC_ablation.csv): updated, status partial
+- `itw_diag` (runB3_itwdiag/results.json): updated
+- Regenerate: Fig. dev EER, ITW analysis (checkpoints, BatchNorm variants, long utterances), Section V (ablation grid), Training section
+- Note: D1 complete: runB3 best_eer.pth 12.94%, avg (47/42/38, rebuilt on this box) 15.00% (eval box: 14.95%; same recipe, tiny numeric difference). D2 started: epoch-50 weights with their saved BN stats 13.02%, BN recalibrated on clean LA19 13.64% (other variants pending).
+- Note: epoch 52: dev loss 0.0104 / aug 0.0424, dev EER 0.12% / 0.47%.
+
 ## v7 · 2026-11-29T09:39+00:00 (auto)
 
 - `ablation` (runB3_eval/partC_ablation.csv): updated, status partial
