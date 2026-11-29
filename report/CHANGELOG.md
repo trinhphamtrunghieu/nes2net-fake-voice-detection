@@ -8,6 +8,8 @@ Newest first. One entry per manifest version.
 - Regenerate: Fig. dev EER, Training section
 - Note: WiSE-FT over 3 seeds (V0 vs alpha 0.75): VSASV 7.14/7.83/6.27 -> 5.96/7.53/5.51 (better on every seed); ITW 8.25/9.75/8.50 -> 6.50/7.81/7.05 (better on every seed); TTS-FLEURS 16.8/5.8/7.2 -> 12.1/9.5/5.8 (mixed). V0_s0/V0_s1 are reruns on other hosts (not bit-identical to the first runs; first-run numbers are in git history). alpha 0.6 hurts replay (23-28%), alpha 0.9 is close to V0.
 - Note: runB3 training stopped after epoch 75 (marker runB3/STOPPED_AT_75); eval75 (fast + itwfull) running. Quick diagnostics: runB3_quick/cont.json (released ckpt continued on LA19, vast) and runB3_quick/crops.json (long-utterance scoring, Kaggle).
+- Note: **REGENERATE REPORT AND SLIDES NOW** from `report/FINDINGS.md` (new file: conclusions, key tables with their summary.json keys, caveats, report + slide outline). New summary keys: `vi_track.runs` (V0/V1/V2 3 seeds, 10-epoch, back-end-only, WiSE-FT), `quick_exp.runs` (continue-train diagnostic, short-utterance scoring). Still PENDING (fill later, a new version will be logged): `english_epoch75`, `quick_exp.runs.cont` epochs 1-2, `quick_exp.runs.crops.runB3_last_state`.
+- Regenerate: Table I (released column + epoch-75 column), new subsection on short-utterance scoring, Vietnamese section (main table FINDINGS.md section 4), Discussion, Limitations, slides (outline in FINDINGS.md section 5).
 
 ## v26 · 2026-11-29T13:37+00:00 (auto)
 

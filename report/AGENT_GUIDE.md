@@ -15,6 +15,7 @@ on the Hugging Face run repo.
 | Verbatim copies of the result files | `report/results/raw/<HF path>` |
 | What changed since last time | `report/CHANGELOG.md` (newest first) + `report/manifest.json` (`version`) |
 | Process narrative (Vietnamese) | `report/PROCESS.md`: timeline, diagnosis, decisions, deviations, costs |
+| **Current findings + what to regenerate (start here)** | `report/FINDINGS.md`: conclusions, the key tables with their `summary.json` keys, caveats, report and slide outline (29/11 evening) |
 | Research direction after 29/11 | `report/VI_PLAN.md`: English reproduction = reproducibility study; main contribution = Vietnamese track with the released checkpoint (protocols P0-P3, variants V0-V4) |
 | Current paper draft (IEEE LaTeX) | `report/ieee/report.tex` (+ `IEEEtran.cls`); build `cd report/ieee && latexmk -pdf report.tex` |
 
@@ -54,6 +55,8 @@ All EERs are **percent**. `status` is `done`, `partial` (job still running, numb
 | `vi_probe.runB3`, `vi_probe.released` | `"<probe> \| <raw/norm> \| <4s/full utt>"` → `eer`, `n` | Table II |
 | `ablation.rows` | Per (group, cfg): mean / std over 3 seeds of `dev_eer`, `asv19_test_n4000_eer` (LA19 eval subset), `hfbench_InTheWild_n4000_eer` (ITW subset); see `column_meaning` | Section V ablation table |
 | `layers.rows` | Per SSL layer set (`L8`, `L12`, `L18`, `L24`, `mix[...]`): mean / std of `dev_eer`, `itw_eer` | Section V layer table/figure |
+| `vi_track.runs` | Vietnamese track, one entry per run: `P0` zero-shot; `V0_s<k>`, `V1_s<k>`, `V2_s<k>` 3-epoch fine-tunes; `V0_e10_s<k>` 10 epochs; `V0b_lr<lr>_s0` back-end only (XLS-R frozen; lr 1e-5 run is SUSPECT); `V0_s<k>_wise<alpha>` WiSE-FT interpolation alpha*fine-tuned + (1-alpha)*released. `eval` → `vsasv_test` (per attack + `pooled_all`), `tts_fleurs_bona`, `tts_vivos_bona` (per TTS system, `pooled_all`, `pooled_seen`, `pooled_held_out`), `itw_subset` | Vietnamese section main table (see FINDINGS.md section 4) |
+| `quick_exp.runs` | `cont`: released ckpt continued on LA19 with our loop, `itw4s_by_epoch`; `crops`: per model (`released`, `runB3_last_state`) and scoring mode (`first4s`, `full_utt`, `multicrop_tiled`, `overlap_4s_hop2s`) → `all` + duration buckets | Discussion of the English gap; new "scoring of short utterances" subsection |
 | `vi_bench` | Multi-system Vietnamese study, see below. `run` says which run: v2 (vast rerun, adds VSASV; viXTTS and VIVOS still missing, planned on Kaggle) supersedes v1 (kept as `vi_bench_v1`) | Table III, VSASV and fine-tune paragraphs |
 
 `vi_bench` layout: `systems_available` {system: sentences synthesised}; `n_bona_test`; for each detector
@@ -66,7 +69,7 @@ Systems: `mms`, `gtts` (seen during the fine-tune), `edge_f`, `edge_m`, `vixtts`
 
 ## 4. Facts and caveats that must stay in the report
 
-- **Deviations from the paper**: 50 of 100 epochs; one seed; BatchNorm running statistics recomputed exactly over 200
+- **Deviations from the paper**: 75 of 100 epochs (stopped for the demo deadline; the main English numbers are from the epoch-50 average, `english_epoch75` adds epoch 75); one seed; BatchNorm running statistics recomputed exactly over 200
   training batches before every validation and for the averaged checkpoint (`B.bn_recal_batches=200`).
 - **Epochs 24–25 are invalid**: their dev EER (94% / 72%) came from stale BatchNorm statistics, not from the
   weights; the same weights score 0.20% once the statistics are recomputed. An earlier hypothesis blamed DDP;

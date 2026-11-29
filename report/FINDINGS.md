@@ -1,0 +1,99 @@
+# Findings (29/11/2026, evening) — source for regenerating the report and the slides
+
+Every number below is in `report/results/summary.json` (key in brackets) or `report/results/raw/`. EER in %.
+Numbers marked **PENDING** are still being computed; take them from `summary.json` once `status` is `done`
+(see `report/CHANGELOG.md` for when they land). Read this file together with `AGENT_GUIDE.md`.
+
+## Story in one paragraph
+
+The released Nes2Net-X checkpoint reproduces the paper with our code (DF21 1.66 vs 1.65), so the model and the
+evaluation pipeline are right; our own training run does not reach the paper's ITW numbers, so the English gap
+lies in training. On Vietnamese, the released model detects Vietnamese TTS well but fails on the attack types of
+VSASV (voice conversion, adversarial, replay): the domain shift is in the attack types more than in the language.
+A short fine-tune on VSASV fixes most of it (31.9 -> ~7); none of our pipeline changes (Precise BN, extra bona fide,
+longer fine-tune, back-end-only) helps, but weight-space interpolation with the released checkpoint (WiSE-FT,
+alpha 0.75) improves VSASV and ITW on all 3 seeds.
+
+## 1. Reproducibility (English)
+
+| What | Value | Key |
+| --- | --- | --- |
+| Released ckpt, DF21 all 80 shards, eval phase | **1.66** (paper 1.65); all trials 3.62 | `english.released_ckpt_full["DF21 all shards"]` |
+| Released ckpt, ITW full utterance | **6.31** (paper 5.52 best / 6.60 mean) | `english.released_ckpt_full["ITW full utt"]` |
+| Ours, epoch-50 avg (47/42/38): LA19 / ITW 4 s / ITW full / DF21 eval phase / LA21 | 0.35 / 14.95 / 17.67 / 4.68 / 5.45 | `english` |
+| Ours, epoch-75 avg | **PENDING** | `english_epoch75` |
+| Dev EER epochs 50 -> 75 | flat at 0.11-0.16; best dev loss still epoch 47 | `training` |
+| Continue-training the released ckpt on LA19 with our loop (ITW@4000, 4 s, per epoch) | epoch 0 = 8.65; epochs 1-2 **PENDING** | `quick_exp.runs.cont` |
+
+Reading of `quick_exp.runs.cont`: ITW clearly worse after 1 epoch => our training loop damages generalisation
+(bug / recipe detail); stable => the gap comes from initialisation or recipe details not in the paper.
+
+## 2. Inference detail: how long and short utterances are scored (new)
+
+Released ckpt, ITW subset of 3000 (`quick_exp.runs.crops.released`, by duration bucket):
+
+| Scoring | all | <4 s (n=1742) | 4-8 s | 8-16 s | >=16 s |
+| --- | --- | --- | --- | --- | --- |
+| first 4 s (short files tiled to 4 s) | 8.40 | 10.73 | 4.06 | 5.23 | 2.17 |
+| full utterance | **5.73** | **7.35** | 4.06 | 5.00 | 2.17 |
+| multicrop, tiled remainder | 11.47 | 10.68 | 9.94 | 8.09 | 13.77 |
+| overlapping 4 s windows, hop 2 s | 8.20 | 10.68 | 3.73 | 4.05 | 1.09 |
+
+Finding: most of the 4 s vs full-utterance gap comes from **files shorter than 4 s, which are tiled (repeated) to
+4 s**; scoring them unpadded is much better (10.7 -> 7.4). Overlapping windows help only the long files. Our own
+model (`quick_exp.runs.crops.runB3_last_state`): **PENDING**. Caveat: the HF demo (space/app.py) still tiles
+clips shorter than 4 s.
+
+## 3. Ablation and layer study (frozen-SSL short training, 3 seeds; `ablation`, `layers`)
+
+- Layers, ITW EER: L8 26.2, L12 27.2, L18 27.0, **L24 22.3**, mix(8,12,18,24) 25.4 -> last layer generalises best,
+  consistent with the paper's choice.
+- Ablation grid A0-A5 (baselines, nest ratio, SE ratio, pooling, dilation/kernel, connections): see table rows.
+  These are small-budget runs (frozen XLS-R, 6000 utts): use them for relative comparisons only.
+
+## 4. Vietnamese track (`vi_track.runs`, protocol in VI_PLAN.md)
+
+Test sets: VSASV test (speaker-disjoint, 3000 bona / 1500 VC / 1500 adversarial / 120 replay), TTS probe
+(FLEURS / VIVOS bona fide vs mms, gtts, edge_f, edge_m), ITW subset 2000 (English forgetting check).
+
+| Run | VSASV pooled | replay | TTS FLEURS | TTS VIVOS | ITW | seeds |
+| --- | --- | --- | --- | --- | --- | --- |
+| P0 released, zero-shot | 31.86 | 76.7 (inverted) | 4.90 | 4.88 | 8.50 | - |
+| V0 author's FT, 3 ep (mean) | 7.08 | 4.05 | 9.92 | 4.74 | 8.83 | 3 |
+| V1 + Precise BN | 7.21 / 8.14 | 3.4 / 5.9 | 19.9 / 9.8 | 7.5 / 4.7 | 8.4 / 9.9 | 2 |
+| V2 + FLEURS/VIVOS bona | 8.17 / 8.33 | 4.2 / 2.7 | 12.4 / 11.9 | 12.0 / 12.0 | 12.4 / 13.0 | 2 |
+| V0, 10 ep (best-dev selection) | 7.11 / 6.26 | 3.5 / 1.7 | 19.8 / 13.6 | 7.5 / 7.6 | 8.2 / 9.2 | 2 |
+| V0b back-end only, lr 1e-4 | 14.30 | 10.8 | 35.7 | 32.0 | 34.5 | 1 |
+| V0b back-end only, lr 1e-5 | 33.20 | 18.3 | 87.0 | 78.0 | 65.1 | 1, **SUSPECT** |
+| **WiSE-FT alpha 0.75 (mean)** | **6.33** | 11.45 | 9.13 | **2.85** | **7.12** | 3 |
+| WiSE-FT alpha 0.6 (mean) | 8.30 | 25.6 | 8.36 | 3.03 | 6.37 | 2 |
+| WiSE-FT alpha 0.9 (mean) | 6.65 | 5.46 | 11.13 | 3.55 | 8.18 | 2 |
+
+Per seed (V0 -> WiSE 0.75): VSASV 7.14/7.83/6.27 -> 5.96/7.53/5.51 and ITW 8.25/9.75/8.50 -> 6.50/7.81/7.05 —
+better on **every** seed; TTS FLEURS 16.8/5.8/7.2 -> 12.1/9.5/5.8 (mixed); **replay gets worse**
+4.2/4.8/3.2 -> 11.0/14.2/9.2 (only 120 replay trials).
+
+Conclusions:
+1. Domain shift = attack types (VC / adversarial / replay), not language: the released model already detects
+   Vietnamese TTS (4.9; AASIST 21.9 in `vi_bench`).
+2. A 3-epoch fine-tune on 12.6k VSASV utterances gives the largest gain (31.9 -> 7.1) without hurting ITW, but
+   increases TTS-probe EER (forgetting) with high seed variance.
+3. Our pipeline changes do not help on Vietnamese: Precise BN = no effect; extra bona fide = worse; 10 epochs =
+   overfits after epoch 3-4; back-end-only = forgets much more (lr 1e-5 run suspect, do not report as a finding).
+4. WiSE-FT alpha 0.75: best VSASV and ITW on all seeds (no forgetting of English, even better than zero-shot) and
+   better TTS-VIVOS; costs replay (and alpha <= 0.6 breaks replay). The trade-off is controlled by alpha.
+
+Caveats for the text: the public VSASV copy has no TTS and the train VC comes from 10 speakers; 2-3 seeds; replay
+has 120 trials; V0_s0/V0_s1 in `summary.json` are reruns on other hosts (not bit-identical to the first runs, which
+are in git history and agree within ~0.1 on VSASV).
+
+## 5. What to regenerate
+
+- **Report** (`report/ieee/report.tex`): Table I add released column (DF21 1.66, ITW full 6.31) and epoch-75
+  column; new subsection "Scoring of short utterances" (section 2 above); Vietnamese section rewritten around
+  the table in section 4 (P0 -> V0 -> variants -> WiSE-FT); Discussion: reproducibility (model/eval reproduced,
+  training not) + attack-type shift + WiSE-FT trade-off (replay); Limitations as in the caveats.
+- **Slides** (for the demo video), suggested order: (1) problem and Nes2Net-X; (2) reproduction: released ckpt
+  = paper, our training = gap; (3) ablation + layers; (4) short-utterance scoring finding; (5) Vietnamese:
+  zero-shot fails on VC/replay, works on TTS; (6) fine-tune + WiSE-FT table (3 seeds); (7) demo (HF Space);
+  (8) limitations and next steps (TTS-mixed fine-tune, partial XLS-R freezing, fix V0b, more seeds).
