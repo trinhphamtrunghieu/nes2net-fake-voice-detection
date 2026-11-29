@@ -39,6 +39,7 @@ ARTIFACTS = {
     'ablation': ('runB3_eval/partC_ablation.csv', ['Section V (ablation grid)']),
     'layers': ('runB3_eval/partC_layers.csv', ['Section V (SSL layer study)']),
     'vi_bench': ('runB3_vi/results.json', ['Table III (multi-system Vietnamese)', 'VSASV paragraph', 'Fine-tune paragraph']),
+    'itw_diag': ('runB3_itwdiag/results.json', ['ITW analysis (checkpoints, BatchNorm variants, long utterances)']),
     'log_eval': ('runB3_eval_logs/eval_stdout.log', ['job status']),
     'log_vi': ('runB3_vi_logs/vi_stdout.log', ['job status']),
     'notes': ('NOTES.md', ['Reproducibility', 'Limitations']),
@@ -174,6 +175,10 @@ def summarize():
         S['vi_bench'] = {'status': 'done' if 'VI ALL DONE' in vi_log else 'partial', **vb}
     else:
         S['vi_bench'] = {'status': 'pending'}
+    d = load('itw_diag')
+    S['itw_diag'] = ({'status': 'partial', **d} if d else {'status': 'pending'})
+    S['itw_diag']['note'] = ('adabn_ITW_unlabeled_DIAGNOSTIC uses unlabeled ITW audio for BatchNorm statistics (transductive): '
+                             'diagnostic only, never a reportable ITW result')
     return S
 
 
