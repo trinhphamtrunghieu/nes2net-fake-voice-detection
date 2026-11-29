@@ -1,6 +1,6 @@
 # Handoff: Nes2Net reproduction + Vietnamese track (for the next agent)
 
-Last update: **2026-11-29 16:20 UTC** (keep this line current). Reader: an agent taking over the experiment
+Last update: **2026-11-29 16:25 UTC** (keep this line current). Reader: an agent taking over the experiment
 work. Read this file first, then `report/FINDINGS.md` (all results so far), then `report/AGENT_GUIDE.md`.
 
 ## 1. The user and the rules
@@ -20,6 +20,27 @@ The user is **Hieu** (writes Vietnamese; answer in Vietnamese, short; he reads o
 - **Messages to Hieu:** only when a step finishes, on errors, or when he asks; numbers first, no recap of steps.
 - **Report writing** is done by another agent from `report/` (it has HF access). Your duty: keep
   `report/results/`, `report/FINDINGS.md` and `report/CHANGELOG.md` current (section 6).
+
+## 1b. Credentials: what you need and how to ask Hieu for it
+
+Nothing secret is in the repo. Check what your session already has before asking. If something is missing, ask
+Hieu once with a message listing **only** the items you need (template below). Store each secret in the file named
+here with `chmod 600`. Never echo a secret, put it in a command line that gets logged, or commit it.
+
+| Item | Needed for | Scope to ask for | Where it goes | Notes |
+| --- | --- | --- | --- | --- |
+| **Hugging Face token** (account `trinhphamtrunghieu`) | Reading/writing the private run repo `nes2net-runs`, uploading results/logs/weights, deploying the Space | **Write** (fine-grained: write on `trinhphamtrunghieu/nes2net-runs` and the Space `trinhphamtrunghieu/nes2net-fake-voice-detection`; read on `hustep-lab/VSASV-Dataset`, `SpeechAntiSpoofingBenchmarks/Nes2Net`, `google/fleurs`) | `~/.hf_token` | The same account already accepted the gated VSASV terms. GPU boxes receive it as the `HF_TOKEN` instance env (vast) or embedded in a private Kaggle kernel; both are allowed. |
+| **vast.ai API key** | Renting / destroying GPU boxes, reading credit | Account API key (Console → Account → API Keys) | `~/.vast_api_key` | Ask Hieu before spending; he tops up credit himself (ask when credit < ~$1.5). |
+| **Kaggle access token** (user `hieutrinh123`) | Free T4 kernels (`kaggle kernels push/status/delete`) | New API token (Kaggle → Settings → API → Create New Token) | `~/.kaggle/access_token` (or `~/.kaggle/kaggle.json`) | Kaggle secrets cannot be set from the API: the HF token is embedded in the private kernel code instead. |
+| **GitHub push** to `trinhphamtrunghieu/nes2net-fake-voice-detection` | Commit/push on `feat/vi-zeroshot` | Repo write access through the session's GitHub connection (or a fine-grained PAT with contents:write on this repo only) | session git credentials | Never merge to `main`. |
+| **Space secret `HF_TOKEN`** | The Space reading `demo_weights/` from the private run repo | **Read** token | set by Hieu in Space → Settings → Secrets (already done 29/11) | Agents may not add it themselves (refused). |
+| Colab (MCP connector, Google account of Hieu) | Optional free GPU | Hieu connects it in the app | n/a | Gave no GPU on 29/11. |
+
+Template (send in Vietnamese, adjust the list):
+
+> Mình cần thêm quyền để chạy tiếp: (1) HF token quyền **write** cho repo `nes2net-runs` và Space demo, (2) vast.ai
+> API key. Bạn gửi qua kênh riêng hoặc dán vào file `~/.hf_token`, `~/.vast_api_key` trên máy chạy agent; mình sẽ
+> không in ra hay đưa lên git.
 
 ## 2. Project in one paragraph
 
@@ -141,3 +162,4 @@ If something breaks: fix `vi_track2.py`, run `python3 -m pytest -q tests/test_vi
 ## 9. Change log of this file
 
 - 2026-11-29 16:20 UTC: created (round 2 running on 6 vast boxes + 2 Kaggle kernels).
+- 2026-11-29 16:25 UTC: section 1b, credentials and how to request them from Hieu.
