@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-11-29T08:23+00:00",
+ "generated_at": "2026-11-29T08:30+00:00",
  "jobs": {
   "eval": {
    "steps": [
@@ -350,6 +350,7 @@
  },
  "vi_bench": {
   "status": "partial",
+  "run": "v1 (vast)",
   "systems_available": {
    "mms": 347,
    "gtts": 347,

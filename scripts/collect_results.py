@@ -40,6 +40,8 @@ ARTIFACTS = {
     'layers': ('runB3_eval/partC_layers.csv', ['Section V (SSL layer study)']),
     'vi_bench': ('runB3_vi/results.json', ['Table III (multi-system Vietnamese)', 'VSASV paragraph', 'Fine-tune paragraph']),
     'itw_diag': ('runB3_itwdiag/results.json', ['ITW analysis (checkpoints, BatchNorm variants, long utterances)']),
+    'vi_bench_v2': ('runB3_vi2/results.json', ['Table III (multi-system Vietnamese)', 'VSASV paragraph', 'Fine-tune paragraph']),
+    'log_vi2': ('runB3_vi2/vi2.log', ['job status']),
     'log_eval': ('runB3_eval_logs/eval_stdout.log', ['job status']),
     'log_vi': ('runB3_vi_logs/vi_stdout.log', ['job status']),
     'notes': ('NOTES.md', ['Reproducibility', 'Limitations']),
@@ -170,9 +172,15 @@ def summarize():
     S['layers'] = {'status': 'done', 'rows': agg(ly, ['layers'], ['dev_eer', 'itw_eer'])} if ly else {'status': 'pending'}
 
     # multi-system Vietnamese study
-    vb = load('vi_bench')
-    if vb:
-        S['vi_bench'] = {'status': 'done' if 'VI ALL DONE' in vi_log else 'partial', **vb}
+    # v2 (Colab rerun: + viXTTS cloning, VIVOS bona fide, VSASV) supersedes v1 (vast run without them) once present
+    vb2, vb = load('vi_bench_v2'), load('vi_bench')
+    vi2_log = load('log_vi2') or ''
+    if vb2:
+        S['vi_bench'] = {'status': 'done' if 'VI2 ALL DONE' in vi2_log else 'partial', 'run': 'v2 (Colab)', **vb2}
+        if vb:
+            S['vi_bench_v1'] = {'status': 'done' if 'VI ALL DONE' in vi_log else 'partial', 'run': 'v1 (vast, superseded)', **vb}
+    elif vb:
+        S['vi_bench'] = {'status': 'done' if 'VI ALL DONE' in vi_log else 'partial', 'run': 'v1 (vast)', **vb}
     else:
         S['vi_bench'] = {'status': 'pending'}
     d = load('itw_diag')
@@ -198,7 +206,7 @@ def main():
     status = {'english_avg': S['english']['status'],
               'english_full': 'done' if all(x == 'done' for x in fs) else ('partial' if 'done' in fs else 'pending'),
               'english_full_partial': 'done' if all(x == 'done' for x in fs) else ('partial' if 'done' in fs else 'pending'),
-              'ablation': S['ablation']['status'], 'layers': S['layers']['status'], 'vi_bench': S['vi_bench']['status'],
+              'ablation': S['ablation']['status'], 'layers': S['layers']['status'], 'vi_bench': S.get('vi_bench_v1', S['vi_bench'])['status'], 'vi_bench_v2': S['vi_bench']['status'] if S['vi_bench'].get('run', '').startswith('v2') else 'pending',
               'training': S['training']['status']}
     arts = {}
     for name, (path, feeds) in ARTIFACTS.items():

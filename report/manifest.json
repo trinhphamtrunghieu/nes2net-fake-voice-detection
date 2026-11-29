@@ -1,6 +1,6 @@
 {
- "version": 3,
- "updated_at": "2026-11-29T08:23+00:00",
+ "version": 4,
+ "updated_at": "2026-11-29T08:30+00:00",
  "jobs": {
   "eval": {
    "steps": [
@@ -134,10 +134,30 @@
    ],
    "status": null
   },
+  "vi_bench_v2": {
+   "hf_path": "runB3_vi2/results.json",
+   "local": "report/results/raw/runB3_vi2/results.json",
+   "sha256_16": null,
+   "feeds": [
+    "Table III (multi-system Vietnamese)",
+    "VSASV paragraph",
+    "Fine-tune paragraph"
+   ],
+   "status": "pending"
+  },
+  "log_vi2": {
+   "hf_path": "runB3_vi2/vi2.log",
+   "local": "report/results/raw/runB3_vi2/vi2.log",
+   "sha256_16": "e3b0c44298fc1c14",
+   "feeds": [
+    "job status"
+   ],
+   "status": null
+  },
   "log_eval": {
    "hf_path": "runB3_eval_logs/eval_stdout.log",
    "local": "report/results/raw/runB3_eval_logs/eval_stdout.log",
-   "sha256_16": "909d227d885ed969",
+   "sha256_16": "341fc1f94fb96608",
    "feeds": [
     "job status"
    ],
@@ -146,7 +166,7 @@
   "log_vi": {
    "hf_path": "runB3_vi_logs/vi_stdout.log",
    "local": "report/results/raw/runB3_vi_logs/vi_stdout.log",
-   "sha256_16": "cf6a8c8f7619b668",
+   "sha256_16": "b1ae37d71101d229",
    "feeds": [
     "job status"
    ],

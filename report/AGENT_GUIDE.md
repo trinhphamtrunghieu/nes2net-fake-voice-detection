@@ -51,12 +51,12 @@ All EERs are **percent**. `status` is `done`, `partial` (job still running, numb
 | `vi_probe.runB3`, `vi_probe.released` | `"<probe> \| <raw/norm> \| <4s/full utt>"` → `eer`, `n` | Table II |
 | `ablation.rows` | Per (group, cfg): mean / std over 3 seeds of `dev_eer`, `asv19_test_n4000_eer` (LA19 eval subset), `hfbench_InTheWild_n4000_eer` (ITW subset); see `column_meaning` | Section V ablation table |
 | `layers.rows` | Per SSL layer set (`L8`, `L12`, `L18`, `L24`, `mix[...]`): mean / std of `dev_eer`, `itw_eer` | Section V layer table/figure |
-| `vi_bench` | Verbatim `runB3_vi/results.json`, see below | Table III, VSASV and fine-tune paragraphs |
+| `vi_bench` | Multi-system Vietnamese study, see below. `run` says which run: v2 (Colab, with viXTTS cloning, VIVOS bona fide and VSASV) supersedes v1 (vast, without them; kept as `vi_bench_v1`) | Table III, VSASV and fine-tune paragraphs |
 
 `vi_bench` layout: `systems_available` {system: sentences synthesised}; `n_bona_test`; for each detector
 (`nes2net_official`, `runB3`, `aasist`, `runB3_vi_ft`) and each set (`raw`, `norm`, `raw_vivos_bona`; `vsasv` if
 present) → per system `{eer, n, spoof_mean}`, `pooled_all`, `pooled_seen`, `pooled_held_out`, `bona_mean`.
-`vsasv_counts` = utt_type census of the public VSASV copy; `finetune` = fine-tune config + history.
+`vsasv_counts` = utt_type census of the public VSASV copy (all 432 shards); the `vsasv` set = up to 2000 utterances per utt_type sampled inside at most 8 shards per type, each spoof utt_type reported like a system; `finetune` = fine-tune config + history.
 Systems: `mms`, `gtts` (seen during the fine-tune), `edge_f`, `edge_m`, `vixtts` (held out). A detector with
 `{"error": ...}` could not be loaded: say so instead of inventing numbers. A system missing from
 `systems_available` could not run on the box: drop its row.
