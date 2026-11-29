@@ -1,0 +1,272 @@
+\documentclass[conference]{IEEEtran}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{xcolor}
+\usepackage{url}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.16}
+\usepackage[hidelinks]{hyperref}
+
+% values still being computed are shown in red; remove when the evaluation jobs finish
+\newcommand{\tbd}[1][TBD]{\textcolor{red}{#1}}
+
+\begin{document}
+
+\title{Reproducing Nes2Net-X for Speech Anti-Spoofing:\\
+Training Pitfalls, Benchmark Results and a Vietnamese Domain-Shift Study}
+
+\author{\IEEEauthorblockN{Hieu Trinh}
+\IEEEauthorblockA{Technical report, 29 November 2026}}
+
+\maketitle
+
+\begin{abstract}
+We reproduce the wav2vec2 XLS-R 300M + Nes2Net-X speech anti-spoofing system with its official
+training recipe for 50 of the 100 paper epochs. After averaging the three best epochs, the model reaches
+0.35\% EER on ASVspoof~2019 LA eval, 14.95\% on In-the-Wild (4\,s) and 4.49\% on the first 10 shards of
+ASVspoof~2021 DF, against 0.13\%, 8.48\% and 1.65\% (all shards) for the released checkpoint. We
+document a failure mode that cost several days: BatchNorm running statistics with momentum 0.1 made the
+evaluation-mode output swing within 100 steps, producing dev EERs of 91--94\% from healthy weights. Exact
+recalibration of the statistics before validation removes it. On a text-matched Vietnamese probe
+(FLEURS read speech vs.\ MMS-TTS) our model reaches 1.7--2.9\% EER zero-shot, well below the released
+checkpoint (4.3--14.1\%), but an English control behaves alike, so the probe mainly measures one TTS
+system. We therefore extend the study to several Vietnamese TTS and voice-cloning systems, an AASIST
+baseline and a fine-tune with held-out systems, and relate the results to recent multilingual
+benchmarks that report severe cross-lingual degradation.
+\end{abstract}
+
+\begin{IEEEkeywords}
+anti-spoofing, deepfake detection, self-supervised learning, reproducibility, domain shift, Vietnamese
+\end{IEEEkeywords}
+
+\section{Introduction}
+Nes2Net~\cite{nes2net} replaces the heavy back-ends of foundation-model countermeasures with a nested
+Res2Net design that works directly on high-dimensional SSL features. Its XLS-R~\cite{xlsr} variant
+Nes2Net-X reports 1.65\% EER on ASVspoof~2021 DF~\cite{asv21} and 5.52\% on In-the-Wild
+(ITW)~\cite{itw}. We reproduce this system from scratch with the official recipe, evaluate it with the
+same code as the released checkpoint, and ask how far it transfers to Vietnamese speech, a language absent
+from its English training data (ASVspoof~2019 LA~\cite{asv19}).
+
+Our contributions are: (i)~a reproduction with all deviations stated; (ii)~a diagnosis of an
+evaluation-time BatchNorm failure that mimics model collapse; (iii)~a Vietnamese domain-shift study with
+several synthesis systems, detectors and a held-out-system fine-tune.
+
+\section{Experimental setup}
+\subsection{Model and recipe}
+The front-end is XLS-R 300M with all 24 layers fine-tuned and all dropouts set to 0, as in the official
+fairseq configuration; the back-end is Nes2Net-X (315.9M parameters in total). Training follows the
+official recipe: Adam, learning rate $2.5\times10^{-7}$, weight decay $10^{-4}$, batch size 12, weighted
+cross-entropy with weights 0.1 (spoof) and 0.9 (bona fide), RawBoost~\cite{rawboost} algorithm~4, 4\,s
+crops (64,600 samples) and mixed precision. The model is selected on the full LA dev set (24,844
+utterances); the three epochs with the lowest dev loss are weight-averaged, as in the official code.
+
+\subsection{Deviations from the paper}
+\begin{enumerate}
+\item \emph{50 of 100 epochs.} Training stopped at epoch 50 as planned.
+\item \emph{BatchNorm recalibration.} Before every validation, and for the averaged checkpoint, the
+BatchNorm running statistics are recomputed exactly (cumulative average) over 200 training batches with
+the training augmentation (Section~\ref{sec:bn}); the official code keeps momentum-0.1 statistics.
+\item \emph{One run.} The paper reports best and mean over runs; ours is a single seed.
+\end{enumerate}
+
+\subsection{Evaluation}
+We score our averaged checkpoint and the released checkpoint (\texttt{nes2net\_x\_DF1.65.pth}) with the
+same code: ASVspoof~2019 LA eval, ITW with the first 4\,s and with full utterances, ASVspoof~2021 DF and
+LA. ``DF10'' denotes the eval-phase trials of the first 10 of 80 DF shards, used in our first evaluation.
+The metric is the equal error rate (EER).
+
+\section{Training and the BatchNorm pitfall}\label{sec:bn}
+Epochs 1--22 ran on Colab and Kaggle, epochs 23--50 on a rented RTX~3090. Fig.~\ref{fig:dev} shows the dev
+EER. At epoch 24 the dev EER jumped to 91--94\% in two independent runs (two GPUs with SyncBatchNorm, and
+one GPU), while the training loss stayed at 0.014. We first blamed distributed training, which was wrong.
+
+Five short diagnostic runs located the cause. A checkpoint saved after the ``collapse'' scored 0.2\% EER
+on balanced dev subsets in evaluation, batch-statistics and training mode alike, and 0.20\% on the full
+dev set through the very validation function of the training loop. Re-running four short epochs from
+those weights reproduced the effect at small scale: the dev loss went $0.004\rightarrow0.15\rightarrow
+0.006$ within 100 steps at the tiny learning rate, i.e.\ with almost unchanged weights. Recomputing the
+BatchNorm statistics of the bad end-of-epoch weights brought the loss from 0.137 back to 0.006--0.008.
+With momentum 0.1, the running statistics follow roughly the last ten batches of 12 RawBoost-augmented
+utterances, so the evaluation-mode output depends on which batches happened to end the epoch. This is the
+``batch'' estimation problem discussed by Wu and Johnson~\cite{rethinkbn}; recalibrating the statistics
+(``precise BN'') fixed it, and from epoch 27 the dev EER stayed at 0.12--0.20\%.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}
+\begin{semilogyaxis}[width=\columnwidth, height=5.2cm, xmin=1, xmax=50, ymin=0.08, ymax=120,
+  xlabel={epoch}, ylabel={dev EER (\%)}, grid=major, grid style={gray!20},
+  tick label style={font=\footnotesize}, label style={font=\footnotesize}]
+\addplot[blue!70!black, thick, mark=*, mark size=1pt] coordinates {
+(1,20.525)(2,7.615)(3,3.1)(4,1.453)(5,0.86)(6,0.745)(7,0.628)(8,0.668)(9,0.471)(10,0.438)
+(11,0.471)(12,0.354)(13,0.354)(14,0.942)(15,0.314)(16,0.274)(17,0.237)(18,0.274)(19,0.237)(20,0.237)
+(21,0.237)(22,0.237)(23,0.553)};
+\addplot[blue!70!black, thick, mark=*, mark size=1pt] coordinates {
+(26,0.161)(27,0.197)(28,0.201)(29,0.197)(30,0.197)(31,0.197)(32,0.197)(33,0.197)(34,0.199)(35,0.197)
+(36,0.197)(37,0.188)(38,0.159)(39,0.197)(40,0.197)(41,0.164)(42,0.157)(43,0.157)(44,0.157)(45,0.157)
+(46,0.117)(47,0.157)(48,0.124)(49,0.157)(50,0.117)};
+\addplot[gray, only marks, mark=o, mark size=2pt] coordinates {(24,94.112)(25,71.664)};
+\draw[gray, dashed] (axis cs:26.5,0.08) -- (axis cs:26.5,120);
+\node[font=\scriptsize, gray, anchor=west] at (axis cs:27,25) {$\leftarrow$ ep.\ 24--25: stale BN statistics};
+\node[font=\scriptsize, gray, anchor=west] at (axis cs:27,8) {BN recalibration from ep.\ 27};
+\end{semilogyaxis}
+\end{tikzpicture}
+\caption{Dev EER (ASVspoof~2019 LA dev, 24,844 utterances) per epoch. Epochs 24--25 (open circles) were
+measured with stale BatchNorm statistics and are not a real collapse.}
+\label{fig:dev}
+\end{figure}
+
+\section{Results on standard benchmarks}
+Table~\ref{tab:main} compares our averaged checkpoint (epochs 47, 42 and 38) with our first evaluation, the
+released checkpoint and the paper.
+
+\begin{table}[t]
+\centering
+\caption{EER (\%) on standard benchmarks}
+\label{tab:main}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lcccc}
+\toprule
+Test set & Ours (ep.\,50) & First eval. & Released ckpt & Paper \\
+\midrule
+LA19 eval & 0.35 & 0.67 & 0.13 & -- \\
+ITW, 4\,s & 14.95 & 20.74 & 8.48 & -- \\
+ITW, full utt. & \tbd & -- & -- & 5.52 \\
+DF21, 10 shards & 4.49 & 7.27 & -- & -- \\
+DF21, all shards & \tbd & -- & -- & 1.65 \\
+LA21 & \tbd & -- & -- & -- \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Training to 50 epochs halved the gap to the released checkpoint on LA19 and DF10 relative to our first
+evaluation, but ITW remains far behind (14.95\% vs.\ 8.48\%). The remaining gap is plausibly due to the
+50 missing epochs and a single seed; the BatchNorm recalibration changes only the statistics used at
+evaluation and is not expected to cost accuracy, but we have not isolated its effect.
+
+\section{Back-end ablations}
+\tbd[Ablation grid on frozen XLS-R features (nest ratio, SE ratio, pooling, dilation/kernel, connections; 3 seeds) and SSL layer study (layers 8, 12, 18, 24 and their mix): results pending.]
+
+\section{Vietnamese domain shift}
+\subsection{Text-matched probe}
+Bona fide speech is FLEURS~\cite{fleurs} Vietnamese read speech (test split, one recording per sentence,
+694 sentences); spoofs are the same sentences synthesised with MMS-TTS~\cite{mms}. Pairing by sentence
+removes content cues. Loudness cues are controlled by an RMS-normalised copy of every item; channel
+cues are controlled by an English probe built the same way.
+
+\begin{table}[t]
+\centering
+\caption{Zero-shot EER (\%) on FLEURS vs.\ MMS-TTS probes (4\,s / full utterance)}
+\label{tab:probe}
+\begin{tabular}{llcc}
+\toprule
+Probe & Level & Ours & Released ckpt \\
+\midrule
+\multirow{2}{*}{Vietnamese} & raw & 1.73 / 2.02 & 7.20 / 14.12 \\
+ & RMS-norm & 2.02 / 2.88 & 4.32 / 8.36 \\
+\multirow{2}{*}{English control} & raw & 5.43 / 3.14 & 19.14 / 20.86 \\
+ & RMS-norm & 7.71 / 6.57 & 9.43 / 9.14 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:probe} shows our model ahead of the released checkpoint in all eight cells, although it is
+behind on every standard benchmark. The English control is not easier than Vietnamese for either model,
+so the probe does not isolate a language effect: it mainly tests how detectable one VITS-based system is
+against clean read speech, with about 700 trials per class. We therefore do not read it as evidence of
+robustness to Vietnamese deepfakes.
+
+\subsection{Multi-system study}
+To approach the domain-shift question we extend the probe (Table~\ref{tab:vi}): five synthesis systems
+for the same FLEURS test sentences (MMS-TTS, Google TTS, Microsoft Edge neural TTS with a female and a male
+voice, and viXTTS voice cloning of the bona fide speaker), a second bona fide source with other
+microphones and speakers (VIVOS~\cite{vivos} test), and AASIST~\cite{aasist} trained on LA19 as an
+established baseline. We also fine-tune our model for three epochs on FLEURS-train bona fide speech
+against MMS-TTS and Google TTS only, and test on the held-out Edge-TTS and viXTTS systems.
+
+\begin{table}[t]
+\centering
+\caption{EER (\%) per spoofing system on Vietnamese (FLEURS test bona fide, 4\,s)}
+\label{tab:vi}
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{lcccc}
+\toprule
+System & Released & Ours & AASIST & Ours + vi FT \\
+\midrule
+MMS-TTS (seen in FT) & \tbd & \tbd & \tbd & \tbd \\
+Google TTS (seen in FT) & \tbd & \tbd & \tbd & \tbd \\
+Edge-TTS female (held out) & \tbd & \tbd & \tbd & \tbd \\
+Edge-TTS male (held out) & \tbd & \tbd & \tbd & \tbd \\
+viXTTS cloning (held out) & \tbd & \tbd & \tbd & \tbd \\
+\midrule
+Pooled, held-out systems & \tbd & \tbd & \tbd & \tbd \\
+Pooled, VIVOS bona fide & \tbd & \tbd & \tbd & \tbd \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Comparison with other work}
+Published numbers on Vietnamese are not directly comparable to ours because data and protocols differ.
+SEA-Spoof~\cite{seaspoof} pairs VIVOS bona fide speech with ten open-source and four commercial systems and
+reports, for MoLEx trained on ASVspoof~5, ASVspoof~2019, DFADD and Fake-or-Real, a Vietnamese EER of
+48.50\% before and 0.01\% after fine-tuning on SEA-Spoof. LRLspoof~\cite{lrlspoof} finds language to be an
+independent source of domain shift across 66 languages. The VSASV dataset~\cite{vsasv} and the VLSP~2025
+VSASV challenge~\cite{vlsp25} target spoofing-aware speaker verification; the challenge reports fused
+SASV-EER (best 17.78\% on the private test, with an XLSR-Conformer+TCM countermeasure), not stand-alone
+countermeasure EER. The public VSASV copy is described by its authors as incomplete; \tbd[our census of
+its spoof labels and a zero-shot evaluation, if spoofs are present, are pending].
+A fair comparison therefore requires running the methods on the same Vietnamese data, which
+Table~\ref{tab:vi} does for three detectors.
+
+\section{Limitations}
+The model was trained for half the paper's epochs on one seed. The Vietnamese probes use read speech from
+two corpora and at most five synthesis systems; they include no telephony codecs, compression,
+replay or commercial voice-cloning services, which SEA-Spoof found harder to detect than open-source
+systems~\cite{seaspoof}. Each probe has about 700 trials per class, so differences of a few tenths of a
+percent are not significant.
+
+\section{Reproducibility}
+Code is in the project repository (branch \texttt{feat/vi-zeroshot}; training 5587cc7, evaluation
+44a02fd, Vietnamese study a6ec9d7), with vast.ai scripts in \texttt{scripts/}. Checkpoints, histories and
+results are in the private Hugging Face repository \texttt{nes2net-runs} (\texttt{runB3/},
+\texttt{runB3\_eval/}, \texttt{runB3\_vi/}). Epochs 23--50 and all evaluations ran on rented RTX~3090 and
+2080\,Ti GPUs at US\$0.08--0.22 per hour, about US\$3 in total.
+
+\begin{thebibliography}{99}
+\bibitem{nes2net} T.~Liu, D.-T.~Truong, R.~K.~Das, K.~A.~Lee, and H.~Li, ``Nes2Net: A lightweight nested
+architecture for foundation model driven speech anti-spoofing,'' arXiv:2504.05657, 2025.
+\bibitem{xlsr} A.~Babu \emph{et al.}, ``XLS-R: Self-supervised cross-lingual speech representation
+learning at scale,'' in \emph{Proc. Interspeech}, 2022.
+\bibitem{asv19} X.~Wang \emph{et al.}, ``ASVspoof 2019: A large-scale public database of synthesized,
+converted and replayed speech,'' \emph{Computer Speech \& Language}, vol.~64, 2020.
+\bibitem{asv21} J.~Yamagishi \emph{et al.}, ``ASVspoof 2021: Accelerating progress in spoofed and deepfake
+speech detection,'' in \emph{Proc. ASVspoof 2021 Workshop}, 2021.
+\bibitem{itw} N.~M.~M\"uller, P.~Czempin, F.~Dieckmann, A.~Froghyar, and K.~B\"ottinger, ``Does audio
+deepfake detection generalize?'' in \emph{Proc. Interspeech}, 2022.
+\bibitem{rawboost} H.~Tak, M.~Kamble, J.~Patino, M.~Todisco, and N.~Evans, ``RawBoost: A raw data boosting
+and augmentation method applied to automatic speaker verification anti-spoofing,'' in \emph{Proc. ICASSP},
+2022.
+\bibitem{aasist} J.-w.~Jung \emph{et al.}, ``AASIST: Audio anti-spoofing using integrated spectro-temporal
+graph attention networks,'' in \emph{Proc. ICASSP}, 2022.
+\bibitem{rethinkbn} Y.~Wu and J.~Johnson, ``Rethinking `batch' in BatchNorm,'' arXiv:2105.07576, 2021.
+\bibitem{fleurs} A.~Conneau \emph{et al.}, ``FLEURS: Few-shot learning evaluation of universal
+representations of speech,'' in \emph{Proc. IEEE SLT}, 2022.
+\bibitem{mms} V.~Pratap \emph{et al.}, ``Scaling speech technology to 1,000+ languages,''
+arXiv:2305.13516, 2023.
+\bibitem{vivos} H.-T.~Luong and H.-Q.~Vu, ``A non-expert Kaldi recipe for Vietnamese speech recognition
+system,'' in \emph{Proc. WLSI/OIAF4HLT}, 2016.
+\bibitem{seaspoof} J.~Wu, N.~Hou, Z.~Pan, Q.~Zhang, S.~H.~Bhupendra, and S.~Mondal, ``SEA-Spoof: Bridging
+the gap in multilingual audio deepfake detection for South-East Asian,'' arXiv:2509.19865, 2025.
+\bibitem{lrlspoof} ``LRLspoof: A large-scale multilingual synthetic-speech corpus for cross-lingual spoof
+detection,'' arXiv:2603.02364, 2026.
+\bibitem{vsasv} V.~Hoang, V.~T.~Pham, H.~N.~Xuan, P.~Nhi, P.~Dat, and T.~T.~T.~Nguyen, ``VSASV: A
+Vietnamese dataset for spoofing-aware speaker verification,'' in \emph{Proc. Interspeech}, 2024,
+pp.~4288--4292.
+\bibitem{vlsp25} P.~T.~Dat, H.~L.~Vu, and N.~T.~T.~Trang, ``The Vietnamese spoofing-aware speaker
+verification challenge 2025: Summary and results,'' in \emph{Proc. VLSP}, 2025.
+\end{thebibliography}
+
+\end{document}
