@@ -189,7 +189,7 @@ def make_items(bona_rows, spoof_paths: dict, norm=False, bona_tag='fleurs'):
     return items
 
 
-def load_vsasv(n_per_class=2000, repo='hustep-lab/VSASV-Dataset', seed=0):
+def load_vsasv(n_per_class=2000, repo='hustep-lab/VSASV-Dataset', seed=0, max_shards=8):
     """VSASV (Interspeech 2024) as published on the Hub: count utt_type over all shards (column read
     only), then sample n_per_class bona fide / spoof utterances. The README says the public copy is
     incomplete, so the spoof part may be missing -> items = [] and the counts tell why."""
@@ -210,6 +210,11 @@ def load_vsasv(n_per_class=2000, repo='hustep-lab/VSASV-Dataset', seed=0):
     rng = np.random.default_rng(seed); items = []
     for t, locs in where.items():
         lab = 1 if str(t).lower().startswith('bona') else 0
+        # sample inside at most max_shards shards per class: reading the audio column of rows spread over
+        # all 432 shards would download most of the 69 GB
+        shards = sorted({f for f, _ in locs})
+        keep = set(rng.choice(len(shards), size=min(max_shards, len(shards)), replace=False).tolist())
+        locs = [l for l in locs if shards.index(l[0]) in keep]
         pick = sorted(rng.choice(len(locs), size=min(n_per_class, len(locs)), replace=False).tolist())
         byf = {}
         for j in pick:
@@ -337,7 +342,7 @@ def main(argv=None):
         vs = load_vsasv(n_per_class=2000)
         res['vsasv_counts'] = vs.pop('counts'); save()
         if vs['items'] and {it.label for it in vs['items']} == {0, 1}:
-            sets.clear(); sets['vsasv'] = vs['items']
+            sets.clear(); sets['vsasv'] = vs['items']   # per 'system' = VSASV utt_type (replay, VC, TTS, adversarial...)
             run_scores(a.detectors.split(','))
     if 'finetune' in stages:
         from . import engine
