@@ -4,6 +4,8 @@ Three models, same architecture (wav2vec 2.0 XLS-R 300M + Nes2Net-X):
   paper    official checkpoint (ASVspoof2019 LA + RawBoost), SpeechAntiSpoofingBenchmarks/Nes2Net nes2net_x_DF1.65.pth
   vi_wise  official checkpoint fine-tuned 3 epochs on VSASV, then WiSE-FT: 0.75 * fine-tuned + 0.25 * official
   vi_ft    the same fine-tune without interpolation
+  vi_tts   round 2 (V6): VSASV + Vietnamese TTS spoofs (mms, edge) + 3000 ASVspoof19 files, WiSE-FT alpha 0.9;
+           default threshold = EER threshold on the dev split
 The Vietnamese weights live in the private run repo (demo_weights/*.fp16.pth); the Space reads them with its
 HF_TOKEN secret. A model whose weights cannot be loaded is hidden from the menu.
 """
@@ -35,7 +37,8 @@ MAX_SEC = 60
 DEVICE = 'cuda' if (torch.cuda.is_available() or os.environ.get('SPACES_ZERO_GPU')) else 'cpu'
 
 M_PAPER = 'Paper: checkpoint chính thức (ASVspoof 2019 LA)'
-M_WISE = 'Tiếng Việt: fine-tune VSASV + WiSE-FT α=0.75 (khuyên dùng)'
+M_TTS = 'Tiếng Việt: fine-tune VSASV + TTS (V6, khuyên dùng)'
+M_WISE = 'Tiếng Việt: fine-tune VSASV + WiSE-FT α=0.75'
 M_FT = 'Tiếng Việt: fine-tune VSASV (chưa nội suy)'
 P_PAPER = 'Paper (4 s đầu)'
 P_SLIDE = 'Cửa sổ trượt (toàn câu)'
@@ -52,10 +55,11 @@ def _fake():
 def _load_models():
     from huggingface_hub import hf_hub_download
     if os.environ.get('DEMO_FAKE'):          # UI test without the checkpoints
-        return {M_PAPER: _fake(), M_WISE: _fake()}
+        return {M_PAPER: _fake(), M_TTS: _fake(), M_WISE: _fake()}
     models = {M_PAPER: load_official_checkpoint(hf_hub_download(CKPT_REPO, CKPT_FILE)).eval()}
     tok = os.environ.get('HF_TOKEN')
-    for name, f in ((M_WISE, 'demo_weights/V0_s2_wise0.75.fp16.pth'), (M_FT, 'demo_weights/V0_s2.fp16.pth')):
+    for name, f in ((M_TTS, 'demo_weights/V6_s0_a0.9.fp16.pth'), (M_WISE, 'demo_weights/V0_s2_wise0.75.fp16.pth'),
+                    (M_FT, 'demo_weights/V0_s2.fp16.pth')):
         try:
             sd = torch.load(hf_hub_download(RUN_REPO, f, token=tok), map_location='cpu')
             m = SSLNes2Net(pretrained_ssl=False)
@@ -65,6 +69,9 @@ def _load_models():
             log.warning('cannot load %s (%s): %r', name, f, e)
     return models
 
+
+# default decision threshold per model (log-odds): EER threshold on the dev split where we have one
+THRESHOLDS = {M_TTS: 3.85}
 
 # ZeroGPU rule: load at module scope and move to "cuda" eagerly
 MODELS = {k: v.to(DEVICE) for k, v in _load_models().items()}
@@ -229,11 +236,13 @@ with gr.Blocks(title='Nes2Net-X anti-spoofing') as demo:
                     inp = gr.Audio(sources=['upload', 'microphone'], type='filepath', label='Audio (wav/flac/mp3)')
                     mdl = gr.Radio(list(MODELS), value=M_PAPER, label='Mô hình')
                     mode = gr.Radio([P_PAPER, P_SLIDE], value=P_SLIDE, label='Cách chấm')
-                    thr = gr.Slider(-5, 5, value=0.0, step=0.1, label='Ngưỡng log-odds')
+                    thr = gr.Slider(-5, 8, value=THRESHOLDS.get(M_PAPER, 0.0), step=0.05,
+                                    label='Ngưỡng log-odds (đổi theo mô hình; V6 dùng ngưỡng chọn trên tập dev)')
                     btn = gr.Button('Phân tích', variant='primary')
                 with gr.Column():
                     out = gr.Markdown()
                     plot = gr.LinePlot(x='t (s)', y='P(bona fide)', y_lim=[0, 1], label='P(bona fide) theo thời gian')
+            mdl.change(lambda m: THRESHOLDS.get(m, 0.0), mdl, thr, api_name=False)
             btn.click(detect_spoof, [inp, mdl, mode, thr], [out, plot], api_name='detect_spoof')
         with gr.Tab('Kết quả thí nghiệm'):
             gr.Markdown(RESULTS)
