@@ -116,10 +116,6 @@ are in git history and agree within ~0.1 on VSASV).
   zero-shot fails on VC/replay, works on TTS; (6) fine-tune + WiSE-FT table (3 seeds); (7) demo (HF Space);
   (8) limitations and next steps (TTS-mixed fine-tune, partial XLS-R freezing, fix V0b, more seeds).
 
-## 7. Round 2 (PENDING)
-
-See `nes2net/vi_track2.py` docstring for the design; results will appear under `summary.json` -> `vi_track2`.
-
 ## 6. HF Space demo (redeployed 29/11 15:07 UTC from this branch)
 
 Three models: paper checkpoint, Vietnamese fine-tune (V0 seed 2 re-trained for export), V0 + WiSE-FT 0.75
@@ -135,3 +131,7 @@ Demo, Kết quả thí nghiệm, Giới hạn, Giới thiệu. Smoke test (`runB
 
 All three models accept English Google TTS as bona fide: adapting to VSASV (no TTS in its public copy) does not fix
 unseen modern TTS. Next step: TTS-mixed fine-tune with a held-out TTS system (anecdotal: 2 clips).
+
+## 7. Round 2 (PENDING)
+
+See `nes2net/vi_track2.py` docstring for the design; results will appear under `summary.json` -> `vi_track2`.
