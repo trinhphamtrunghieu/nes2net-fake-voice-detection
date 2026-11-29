@@ -2,6 +2,12 @@
 
 Newest first. One entry per manifest version.
 
+## v17 · 2026-11-29T11:36+00:00 (auto)
+
+- `ablation` (runB3_eval/partC_ablation.csv): updated, status partial
+- Regenerate: Section V (ablation grid)
+- Note: VI track V0 (fine-tune on VSASV, no BN recal) seeds 0/1: VSASV-test pooled EER 7.11/7.79 (P0 31.9); but TTS FLEURS probe degrades 19.9/9.5 (P0 4.9) — forgetting of TTS detection, high seed variance; ITW subset 8.2/9.2 (P0 8.5). runB3 epoch 61.
+
 ## v16 · 2026-11-29T11:24+00:00 (auto)
 
 - `history_runB3` (runB3/history.json): updated
