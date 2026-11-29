@@ -2,6 +2,13 @@
 
 Newest first. One entry per manifest version.
 
+## v24 · 2026-11-29T13:13+00:00 (auto)
+
+- `history_runB3` (runB3/history.json): updated
+- Regenerate: Fig. dev EER, Training section
+- Note: V0_e10_s1 (10-epoch V0, best-dev-EER selection): VSASV 6.26 (3-ep 7.79), TTS-FLEURS 13.6 (9.5), TTS-VIVOS 7.6 (3.4), ITW 9.2 (9.2) - longer FT helps VSASV a little and forgets TTS more.
+- Note: V0b_lr1e-05_s0 is SUSPECT: VSASV 33.2 (no better than zero-shot) and TTS probes inverted (FLEURS 87%) - FLEURS bona scores drop below the TTS spoof scores. Could be shortcut learning on VSASV channel cues or a bug in the frozen-SSL path; do not report V0b until checked.
+
 ## v23 · 2026-11-29T13:00+00:00 (auto)
 
 - `history_runB3` (runB3/history.json): updated
