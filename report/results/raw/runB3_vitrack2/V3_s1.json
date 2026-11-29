@@ -1,0 +1,854 @@
+{
+ "variant": "V3",
+ "seed": 1,
+ "cfg": {
+  "tts": true
+ },
+ "lr": 1e-06,
+ "epochs": 3,
+ "alphas": [
+  0.5,
+  0.6,
+  0.75,
+  0.9,
+  1.0
+ ],
+ "n_train": 15600,
+ "n_train_bona": 7000,
+ "n_trainable": 315949735,
+ "history": [
+  {
+   "epoch": 1,
+   "train_loss": 0.5556664822092549,
+   "val_loss_wo_aug": 0.11175259928384626,
+   "val_loss_w_aug": NaN,
+   "val_eer_wo_aug": 11.08279988673447,
+   "val_eer_w_aug": NaN,
+   "saved": true,
+   "sec": 353.11493706703186,
+   "train_sec": 339.89422631263733,
+   "val_sec": 12.05667495727539
+  },
+  {
+   "epoch": 2,
+   "train_loss": 0.1795957494945301,
+   "val_loss_wo_aug": 0.09546429716942911,
+   "val_loss_w_aug": NaN,
+   "val_eer_wo_aug": 8.875050482074801,
+   "val_eer_w_aug": NaN,
+   "saved": true,
+   "sec": 342.3262481689453,
+   "train_sec": 332.45420265197754,
+   "val_sec": 8.504208087921143
+  },
+  {
+   "epoch": 3,
+   "train_loss": 0.12952884667739945,
+   "val_loss_wo_aug": 0.09290952105887057,
+   "val_loss_w_aug": NaN,
+   "val_eer_wo_aug": 9.068530286923867,
+   "val_eer_w_aug": NaN,
+   "saved": true,
+   "sec": 340.7871723175049,
+   "train_sec": 331.5395061969757,
+   "val_sec": 8.624506711959839
+  }
+ ],
+ "train_min": 17.4,
+ "dev": {
+  "0.5": {
+   "vsasv_dev": {
+    "pooled": {
+     "eer": 14.146,
+     "thr": 5.0449,
+     "n_bona": 800,
+     "n_spoof": 840
+    },
+    "voice_conversion": {
+     "eer": 16.25,
+     "thr": 5.4922,
+     "n_bona": 800,
+     "n_spoof": 400
+    },
+    "adversarial_attack": {
+     "eer": 3.563,
+     "thr": 2.248,
+     "n_bona": 800,
+     "n_spoof": 400
+    },
+    "replay": {
+     "eer": 60.062,
+     "thr": 9.75,
+     "n_bona": 800,
+     "n_spoof": 40
+    }
+   },
+   "tts_dev": {
+    "pooled": {
+     "eer": 0.675,
+     "thr": 4.21,
+     "n_bona": 149,
+     "n_spoof": 295
+    }
+   }
+  },
+  "0.6": {
+   "vsasv_dev": {
+    "pooled": {
+     "eer": 13.232,
+     "thr": 5.6973,
+     "n_bona": 800,
+     "n_spoof": 840
+    },
+    "voice_conversion": {
+     "eer": 14.5,
+     "thr": 5.8691,
+     "n_bona": 800,
+     "n_spoof": 400
+    },
+    "adversarial_attack": {
+     "eer": 5.438,
+     "thr": 3.6396,
+     "n_bona": 800,
+     "n_spoof": 400
+    },
+    "replay": {
+     "eer": 50.062,
+     "thr": 9.0664,
+     "n_bona": 800,
+     "n_spoof": 40
+    }
+   },
+   "tts_dev": {
+    "pooled": {
+     "eer": 0.505,
+     "thr": 5.2676,
+     "n_bona": 149,
+     "n_spoof": 295
+    }
+   }
+  },
+  "0.75": {
+   "vsasv_dev": {
+    "pooled": {
+     "eer": 13.476,
+     "thr": 5.5586,
+     "n_bona": 800,
+     "n_spoof": 840
+    },
+    "voice_conversion": {
+     "eer": 11.75,
+     "thr": 5.377,
+     "n_bona": 800,
+     "n_spoof": 400
+    },
+    "adversarial_attack": {
+     "eer": 9.188,
+     "thr": 4.9863,
+     "n_bona": 800,
+     "n_spoof": 400
+    },
+    "replay": {
+     "eer": 27.812,
+     "thr": 6.8516,
+     "n_bona": 800,
+     "n_spoof": 40
+    }
+   },
+   "tts_dev": {
+    "pooled": {
+     "eer": 0.0,
+     "thr": 4.8633,
+     "n_bona": 149,
+     "n_spoof": 295
+    }
+   }
+  },
+  "0.9": {
+   "vsasv_dev": {
+    "pooled": {
+     "eer": 10.854,
+     "thr": 3.9141,
+     "n_bona": 800,
+     "n_spoof": 840
+    },
+    "voice_conversion": {
+     "eer": 8.562,
+     "thr": 3.6172,
+     "n_bona": 800,
+     "n_spoof": 400
+    },
+    "adversarial_attack": {
+     "eer": 13.938,
+     "thr": 4.1445,
+     "n_bona": 800,
+     "n_spoof": 400
+    },
+    "replay": {
+     "eer": 12.5,
+     "thr": 4.0693,
+     "n_bona": 800,
+     "n_spoof": 40
+    }
+   },
+   "tts_dev": {
+    "pooled": {
+     "eer": 0.0,
+     "thr": 2.2881,
+     "n_bona": 149,
+     "n_spoof": 295
+    }
+   }
+  },
+  "1.0": {
+   "vsasv_dev": {
+    "pooled": {
+     "eer": 10.61,
+     "thr": 2.6924,
+     "n_bona": 800,
+     "n_spoof": 840
+    },
+    "voice_conversion": {
+     "eer": 7.0,
+     "thr": 2.4287,
+     "n_bona": 800,
+     "n_spoof": 400
+    },
+    "adversarial_attack": {
+     "eer": 15.5,
+     "thr": 2.9248,
+     "n_bona": 800,
+     "n_spoof": 400
+    },
+    "replay": {
+     "eer": 7.312,
+     "thr": 2.4326,
+     "n_bona": 800,
+     "n_spoof": 40
+    }
+   },
+   "tts_dev": {
+    "pooled": {
+     "eer": 0.0,
+     "thr": 0.9946,
+     "n_bona": 149,
+     "n_spoof": 295
+    }
+   }
+  }
+ },
+ "test": {
+  "0.5": {
+   "vsasv_test": {
+    "pooled": {
+     "eer": 13.938,
+     "thr": 4.2031,
+     "n_bona": 3000,
+     "n_spoof": 3120
+    },
+    "voice_conversion": {
+     "eer": 9.2,
+     "thr": 1.9712,
+     "n_bona": 3000,
+     "n_spoof": 1500
+    },
+    "adversarial_attack": {
+     "eer": 14.467,
+     "thr": 4.4414,
+     "n_bona": 3000,
+     "n_spoof": 1500
+    },
+    "replay": {
+     "eer": 41.867,
+     "thr": 9.2461,
+     "n_bona": 3000,
+     "n_spoof": 120
+    }
+   },
+   "tts_vi": {
+    "pooled": {
+     "eer": 0.288,
+     "thr": 2.9395,
+     "n_bona": 347,
+     "n_spoof": 1388
+    },
+    "seen": {
+     "eer": 0.504,
+     "thr": 3.0557,
+     "n_bona": 347,
+     "n_spoof": 694
+    },
+    "unseen": {
+     "eer": 0.288,
+     "thr": 2.395,
+     "n_bona": 347,
+     "n_spoof": 694
+    },
+    "mms": {
+     "eer": 0.576,
+     "thr": 3.3174,
+     "n_bona": 347,
+     "n_spoof": 347
+    },
+    "edge_f": {
+     "eer": 0.0,
+     "thr": -3.957,
+     "n_bona": 347,
+     "n_spoof": 347
+    },
+    "gtts": {
+     "eer": 0.0,
+     "thr": -3.6602,
+     "n_bona": 347,
+     "n_spoof": 347
+    },
+    "edge_m": {
+     "eer": 0.288,
+     "thr": 2.4243,
+     "n_bona": 347,
+     "n_spoof": 347
+    }
+   },
+   "tts_en": {
+    "pooled": {
+     "eer": 13.0,
+     "thr": 8.9531,
+     "n_bona": 300,
+     "n_spoof": 600
+    },
+    "gtts_en": {
+     "eer": 20.0,
+     "thr": 9.2969,
+     "n_bona": 300,
+     "n_spoof": 300
+    },
+    "edge_en": {
+     "eer": 1.333,
+     "thr": 6.6172,
+     "n_bona": 300,
+     "n_spoof": 300
+    }
+   },
+   "itw_subset": {
+    "pooled": {
+     "eer": 7.593,
+     "thr": -1.2817,
+     "n_bona": 1260,
+     "n_spoof": 740
+    }
+   }
+  },
+  "0.6": {
+   "vsasv_test": {
+    "pooled": {
+     "eer": 11.732,
+     "thr": 5.2324,
+     "n_bona": 3000,
+     "n_spoof": 3120
+    },
+    "voice_conversion": {
+     "eer": 6.917,
+     "thr": 2.998,
+     "n_bona": 3000,
+     "n_spoof": 1500
+    },
+    "adversarial_attack": {
+     "eer": 12.267,
+     "thr": 5.4688,
+     "n_bona": 3000,
+     "n_spoof": 1500
+    },
+    "replay": {
+     "eer": 32.683,
+     "thr": 8.6523,
+     "n_bona": 3000,
+     "n_spoof": 120
+    }
+   },
+   "tts_vi": {
+    "pooled": {
+     "eer": 0.252,
+     "thr": 2.4907,
+     "n_bona": 347,
+     "n_spoof": 1388
+    },
+    "seen": {
+     "eer": 0.288,
+     "thr": 2.4907,
+     "n_bona": 347,
+     "n_spoof": 694
+    },
+    "unseen": {
+     "eer": 0.072,
+     "thr": 2.1055,
+     "n_bona": 347,
+     "n_spoof": 694
+    },
+    "mms": {
+     "eer": 0.288,
+     "thr": 2.5117,
+     "n_bona": 347,
+     "n_spoof": 347
+    },
+    "edge_f": {
+     "eer": 0.0,
+     "thr": -4.7246,
+     "n_bona": 347,
+     "n_spoof": 347
+    },
+    "gtts": {
+     "eer": 0.0,
+     "thr": -5.0312,
+     "n_bona": 347,
+     "n_spoof": 347
+    },
+    "edge_m": {
+     "eer": 0.288,
+     "thr": 2.4907,
+     "n_bona": 347,
+     "n_spoof": 347
+    }
+   },
+   "tts_en": {
+    "pooled": {
+     "eer": 7.917,
+     "thr": 8.2539,
+     "n_bona": 300,
+     "n_spoof": 600
+    },
+    "gtts_en": {
+     "eer": 10.333,
+     "thr": 8.4414,
+     "n_bona": 300,
+     "n_spoof": 300
+    },
+    "edge_en": {
+     "eer": 0.667,
+     "thr": 6.209,
+     "n_bona": 300,
+     "n_spoof": 300
+    }
+   },
+   "itw_subset": {
+    "pooled": {
+     "eer": 8.102,
+     "thr": 0.7802,
+     "n_bona": 1260,
+     "n_spoof": 740
+    }
+   }
+  },
+  "0.75": {
+   "vsasv_test": {
+    "pooled": {
+     "eer": 8.726,
+     "thr": 5.3477,
+     "n_bona": 3000,
+     "n_spoof": 3120
+    },
+    "voice_conversion": {
+     "eer": 4.533,
+     "thr": 3.792,
+     "n_bona": 3000,
+     "n_spoof": 1500
+    },
+    "adversarial_attack": {
+     "eer": 9.533,
+     "thr": 5.541,
+     "n_bona": 3000,
+     "n_spoof": 1500
+    },
+    "replay": {
+     "eer": 19.983,
+     "thr": 6.9863,
+     "n_bona": 3000,
+     "n_spoof": 120
+    }
+   },
+   "tts_vi": {
+    "pooled": {
+     "eer": 0.036,
+     "thr": 1.73,
+     "n_bona": 347,
+     "n_spoof": 1388
+    },
+    "seen": {
+     "eer": 0.0,
+     "thr": 1.73,
+     "n_bona": 347,
+     "n_spoof": 694
+    },
+    "unseen": {
+     "eer": 0.072,
+     "thr": 1.5046,
+     "n_bona": 347,
+     "n_spoof": 694
+    },
+    "mms": {
+     "eer": 0.0,
+     "thr": 1.73,
+     "n_bona": 347,
+     "n_spoof": 347
+    },
+    "edge_f": {
+     "eer": 0.0,
+     "thr": -6.4492,
+     "n_bona": 347,
+     "n_spoof": 347
+    },
+    "gtts": {
+     "eer": 0.0,
+     "thr": -7.4355,
+     "n_bona": 347,
+     "n_spoof": 347
+    },
+    "edge_m": {
+     "eer": 0.288,
+     "thr": 1.9102,
+     "n_bona": 347,
+     "n_spoof": 347
+    }
+   },
+   "tts_en": {
+    "pooled": {
+     "eer": 3.667,
+     "thr": 6.0957,
+     "n_bona": 300,
+     "n_spoof": 600
+    },
+    "gtts_en": {
+     "eer": 5.333,
+     "thr": 6.2852,
+     "n_bona": 300,
+     "n_spoof": 300
+    },
+    "edge_en": {
+     "eer": 0.667,
+     "thr": 4.6953,
+     "n_bona": 300,
+     "n_spoof": 300
+    }
+   },
+   "itw_subset": {
+    "pooled": {
+     "eer": 9.746,
+     "thr": 2.333,
+     "n_bona": 1260,
+     "n_spoof": 740
+    }
+   }
+  },
+  "0.9": {
+   "vsasv_test": {
+    "pooled": {
+     "eer": 7.173,
+     "thr": 3.6768,
+     "n_bona": 3000,
+     "n_spoof": 3120
+    },
+    "voice_conversion": {
+     "eer": 4.133,
+     "thr": 3.1338,
+     "n_bona": 3000,
+     "n_spoof": 1500
+    },
+    "adversarial_attack": {
+     "eer": 10.0,
+     "thr": 4.042,
+     "n_bona": 3000,
+     "n_spoof": 1500
+    },
+    "replay": {
+     "eer": 9.033,
+     "thr": 3.9053,
+     "n_bona": 3000,
+     "n_spoof": 120
+    }
+   },
+   "tts_vi": {
+    "pooled": {
+     "eer": 0.0,
+     "thr": 1.2654,
+     "n_bona": 347,
+     "n_spoof": 1388
+    },
+    "seen": {
+     "eer": 0.0,
+     "thr": 0.4361,
+     "n_bona": 347,
+     "n_spoof": 694
+    },
+    "unseen": {
+     "eer": 0.0,
+     "thr": 1.2654,
+     "n_bona": 347,
+     "n_spoof": 694
+    },
+    "mms": {
+     "eer": 0.0,
+     "thr": 0.4361,
+     "n_bona": 347,
+     "n_spoof": 347
+    },
+    "edge_f": {
+     "eer": 0.0,
+     "thr": -8.5898,
+     "n_bona": 347,
+     "n_spoof": 347
+    },
+    "gtts": {
+     "eer": 0.0,
+     "thr": -10.5234,
+     "n_bona": 347,
+     "n_spoof": 347
+    },
+    "edge_m": {
+     "eer": 0.0,
+     "thr": 1.2654,
+     "n_bona": 347,
+     "n_spoof": 347
+    }
+   },
+   "tts_en": {
+    "pooled": {
+     "eer": 3.333,
+     "thr": 3.1465,
+     "n_bona": 300,
+     "n_spoof": 600
+    },
+    "gtts_en": {
+     "eer": 4.333,
+     "thr": 3.2334,
+     "n_bona": 300,
+     "n_spoof": 300
+    },
+    "edge_en": {
+     "eer": 1.0,
+     "thr": 2.79,
+     "n_bona": 300,
+     "n_spoof": 300
+    }
+   },
+   "itw_subset": {
+    "pooled": {
+     "eer": 12.153,
+     "thr": 2.5605,
+     "n_bona": 1260,
+     "n_spoof": 740
+    }
+   }
+  },
+  "1.0": {
+   "vsasv_test": {
+    "pooled": {
+     "eer": 6.994,
+     "thr": 2.4648,
+     "n_bona": 3000,
+     "n_spoof": 3120
+    },
+    "voice_conversion": {
+     "eer": 4.533,
+     "thr": 2.1836,
+     "n_bona": 3000,
+     "n_spoof": 1500
+    },
+    "adversarial_attack": {
+     "eer": 10.133,
+     "thr": 2.7217,
+     "n_bona": 3000,
+     "n_spoof": 1500
+    },
+    "replay": {
+     "eer": 6.0,
+     "thr": 2.374,
+     "n_bona": 3000,
+     "n_spoof": 120
+    }
+   },
+   "tts_vi": {
+    "pooled": {
+     "eer": 0.0,
+     "thr": 0.7106,
+     "n_bona": 347,
+     "n_spoof": 1388
+    },
+    "seen": {
+     "eer": 0.0,
+     "thr": -0.6858,
+     "n_bona": 347,
+     "n_spoof": 694
+    },
+    "unseen": {
+     "eer": 0.0,
+     "thr": 0.7106,
+     "n_bona": 347,
+     "n_spoof": 694
+    },
+    "mms": {
+     "eer": 0.0,
+     "thr": -0.6858,
+     "n_bona": 347,
+     "n_spoof": 347
+    },
+    "edge_f": {
+     "eer": 0.0,
+     "thr": -10.9102,
+     "n_bona": 347,
+     "n_spoof": 347
+    },
+    "gtts": {
+     "eer": 0.0,
+     "thr": -13.4023,
+     "n_bona": 347,
+     "n_spoof": 347
+    },
+    "edge_m": {
+     "eer": 0.0,
+     "thr": 0.7106,
+     "n_bona": 347,
+     "n_spoof": 347
+    }
+   },
+   "tts_en": {
+    "pooled": {
+     "eer": 4.0,
+     "thr": 1.8926,
+     "n_bona": 300,
+     "n_spoof": 600
+    },
+    "gtts_en": {
+     "eer": 4.667,
+     "thr": 1.937,
+     "n_bona": 300,
+     "n_spoof": 300
+    },
+    "edge_en": {
+     "eer": 2.0,
+     "thr": 1.856,
+     "n_bona": 300,
+     "n_spoof": 300
+    }
+   },
+   "itw_subset": {
+    "pooled": {
+     "eer": 14.051,
+     "thr": 1.9146,
+     "n_bona": 1260,
+     "n_spoof": 740
+    }
+   }
+  }
+ },
+ "chosen": {
+  "alpha": 1.0,
+  "dev_criterion": {
+   "0.5": 7.411,
+   "0.6": 6.869,
+   "0.75": 6.738,
+   "0.9": 5.427,
+   "1.0": 5.305
+  },
+  "dev_threshold_log_odds": 2.4551,
+  "dev_eer_at_threshold": 8.347,
+  "test": {
+   "vsasv_test": {
+    "pooled": {
+     "eer": 6.994,
+     "thr": 2.4648,
+     "n_bona": 3000,
+     "n_spoof": 3120
+    },
+    "voice_conversion": {
+     "eer": 4.533,
+     "thr": 2.1836,
+     "n_bona": 3000,
+     "n_spoof": 1500
+    },
+    "adversarial_attack": {
+     "eer": 10.133,
+     "thr": 2.7217,
+     "n_bona": 3000,
+     "n_spoof": 1500
+    },
+    "replay": {
+     "eer": 6.0,
+     "thr": 2.374,
+     "n_bona": 3000,
+     "n_spoof": 120
+    }
+   },
+   "tts_vi": {
+    "pooled": {
+     "eer": 0.0,
+     "thr": 0.7106,
+     "n_bona": 347,
+     "n_spoof": 1388
+    },
+    "seen": {
+     "eer": 0.0,
+     "thr": -0.6858,
+     "n_bona": 347,
+     "n_spoof": 694
+    },
+    "unseen": {
+     "eer": 0.0,
+     "thr": 0.7106,
+     "n_bona": 347,
+     "n_spoof": 694
+    },
+    "mms": {
+     "eer": 0.0,
+     "thr": -0.6858,
+     "n_bona": 347,
+     "n_spoof": 347
+    },
+    "edge_f": {
+     "eer": 0.0,
+     "thr": -10.9102,
+     "n_bona": 347,
+     "n_spoof": 347
+    },
+    "gtts": {
+     "eer": 0.0,
+     "thr": -13.4023,
+     "n_bona": 347,
+     "n_spoof": 347
+    },
+    "edge_m": {
+     "eer": 0.0,
+     "thr": 0.7106,
+     "n_bona": 347,
+     "n_spoof": 347
+    }
+   },
+   "tts_en": {
+    "pooled": {
+     "eer": 4.0,
+     "thr": 1.8926,
+     "n_bona": 300,
+     "n_spoof": 600
+    },
+    "gtts_en": {
+     "eer": 4.667,
+     "thr": 1.937,
+     "n_bona": 300,
+     "n_spoof": 300
+    },
+    "edge_en": {
+     "eer": 2.0,
+     "thr": 1.856,
+     "n_bona": 300,
+     "n_spoof": 300
+    }
+   },
+   "itw_subset": {
+    "pooled": {
+     "eer": 14.051,
+     "thr": 1.9146,
+     "n_bona": 1260,
+     "n_spoof": 740
+    }
+   }
+  }
+ }
+}
