@@ -111,3 +111,19 @@ are in git history and agree within ~0.1 on VSASV).
   = paper, our training = gap; (3) ablation + layers; (4) short-utterance scoring finding; (5) Vietnamese:
   zero-shot fails on VC/replay, works on TTS; (6) fine-tune + WiSE-FT table (3 seeds); (7) demo (HF Space);
   (8) limitations and next steps (TTS-mixed fine-tune, partial XLS-R freezing, fix V0b, more seeds).
+
+## 6. HF Space demo (redeployed 29/11 15:07 UTC from this branch)
+
+Three models: paper checkpoint, Vietnamese fine-tune (V0 seed 2 re-trained for export), V0 + WiSE-FT 0.75
+(weights: HF run repo `demo_weights/`). Sliding mode scores clips shorter than 4 s without tiling. Tabs:
+Demo, Kết quả thí nghiệm, Giới hạn, Giới thiệu. Smoke test (`runB3_quick_logs/demo_smoke2.txt`, log-odds, > 0 = bona):
+
+| Clip | Paper | WiSE-FT 0.75 | Fine-tune |
+| --- | --- | --- | --- |
+| LibriSpeech real | +9.68 | +9.14 | +4.66 |
+| gTTS Vietnamese | -4.24 | -3.29 | -4.67 |
+| gTTS English (US) | +3.85 (miss) | +6.68 (miss) | +2.80 (miss) |
+| gTTS English (UK) | +8.80 (miss) | +7.21 (miss) | +2.86 (miss) |
+
+All three models accept English Google TTS as bona fide: adapting to VSASV (no TTS in its public copy) does not fix
+unseen modern TTS. Next step: TTS-mixed fine-tune with a held-out TTS system (anecdotal: 2 clips).
