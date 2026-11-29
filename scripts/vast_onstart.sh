@@ -1,5 +1,5 @@
 #!/bin/bash
-# vast.ai onstart for paper_train (1 GPU). Env: HF_TOKEN (required), REPO_REF (default feat/vi-zeroshot).
+# vast.ai onstart for paper_train (1 GPU). Env: HF_TOKEN (required), REPO_REF (default feat/vi-zeroshot), EPOCHS (default 50).
 # Resumes from / syncs to the HF run repo (B.hub_repo) and mirrors its own logs to <out>_logs/ there.
 # Image pytorch/pytorch:2.5.1-cuda12.4-cudnn9-runtime; pick hosts with inet cost ~0.001 $/GB (setup pulls ~15 GB).
 exec >> /root/onstart.log 2>&1
@@ -37,7 +37,7 @@ python -c "import torch,transformers,datasets;print(torch.__version__,transforme
 nvidia-smi; nproc; df -h /root
 mkdir -p /root/work && cd /root/work
 PYTHONPATH=/root/repo nohup python -u -m nes2net.run --preset paper_train --set run.sanity=false \
-  --set B.save_every_steps=1100 --set B.epochs=50 --set 'B.out="runB3"' --set B.ddp=false \
+  --set B.save_every_steps=1100 --set B.epochs=${EPOCHS:-50} --set 'B.out="runB3"' --set B.ddp=false \
   --set 'B.init_from={"weights": "runB2/best_eer.pth", "history": "runB2/history.json", "upto_epoch": 22}' \
   >> /root/train_stdout.log 2>&1 &
 echo started
