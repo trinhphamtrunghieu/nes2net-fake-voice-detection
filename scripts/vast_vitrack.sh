@@ -59,7 +59,8 @@ print("V2" if m("V2") < m("V0") else "V0")'
   echo "auto-picked variant $VARIANTS" >> $L
 fi
 if [ -n "$JOBS" ]; then   # explicit runs: JOBS='--variant V0 --seed 2 --wise 0.25,0.5;--variant V0b --seed 0 --lr 1e-4'
-  IFS=';' read -ra JL <<< "$JOBS"; for j in "${JL[@]}"; do R run $j; done
+  # vast splits env values on spaces, so JOBS may use '~' instead of spaces
+  IFS=';' read -ra JL <<< "${JOBS//\~/ }"; for j in "${JL[@]}"; do R run $j; done
 else
 for s in ${SEEDS:-0}; do for v in ${VARIANTS:-V0 V1 V2}; do R run --variant $v --seed $s --epochs ${FT_EPOCHS:-3}; done; done
 fi
