@@ -6,6 +6,7 @@ Kept up to date while the evaluation jobs run. **A report-writing agent starts w
 - `results/summary.json` — every number the report cites, with status (pending / partial / done)
 - `results/raw/` — verbatim copies of the result files from the HF run repo `trinhphamtrunghieu/nes2net-runs`
 - `manifest.json` + `CHANGELOG.md` — version of the results and what changed per version
+- `VI_PLAN.md` — the agreed Vietnamese track (protocols P0-P3, variants V0-V4, status)
 - `PROCESS.md` — the process report (timeline, diagnosis, decisions, results so far), in Vietnamese
 - `ieee/report.tex` + `ieee/IEEEtran.cls` — the paper draft (IEEE conference), first line = manifest version it was built from;
   red "TBD" = pending numbers. Build: `cd report/ieee && latexmk -pdf report.tex`; `ieee/report.pdf` = last build

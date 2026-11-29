@@ -15,6 +15,7 @@ on the Hugging Face run repo.
 | Verbatim copies of the result files | `report/results/raw/<HF path>` |
 | What changed since last time | `report/CHANGELOG.md` (newest first) + `report/manifest.json` (`version`) |
 | Process narrative (Vietnamese) | `report/PROCESS.md`: timeline, diagnosis, decisions, deviations, costs |
+| Research direction after 29/11 | `report/VI_PLAN.md`: English reproduction = reproducibility study; main contribution = Vietnamese track with the released checkpoint (protocols P0-P3, variants V0-V4) |
 | Current paper draft (IEEE LaTeX) | `report/ieee/report.tex` (+ `IEEEtran.cls`); build `cd report/ieee && latexmk -pdf report.tex` |
 
 ## 2. Update loop (do this every time you are asked to refresh the report)
