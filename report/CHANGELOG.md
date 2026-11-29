@@ -2,6 +2,15 @@
 
 Newest first. One entry per manifest version.
 
+## v13 · 2026-11-29T10:53+00:00 (auto)
+
+- `history_runB3` (runB3/history.json): updated
+- `ablation` (runB3_eval/partC_ablation.csv): updated, status partial
+- `vi_bench_v2` (runB3_vi2/results.json): updated, status done
+- Regenerate: Fig. dev EER, Fine-tune paragraph, Section V (ablation grid), Table III (multi-system Vietnamese), Training section, VSASV paragraph
+- Note: KEY RESULT - zero-shot on real Vietnamese data (VSASV, up to 2000 utts per type sampled in 8 shards; public copy = bonafide / voice_conversion / adversarial_attack / replay, no TTS). EER %: released Nes2Net pooled 49.50 (adversarial 37.45, VC 49.55, replay 83.81); runB3 55.01 (37.20 / 62.60 / 79.18); AASIST 55.41 (46.25 / 68.55 / 56.71); runB3 fine-tuned on the FLEURS TTS probe 60.90. All detectors are at or below chance: the English-trained countermeasures do not transfer to these Vietnamese attacks, and the FLEURS-TTS fine-tune does not help (it even hurts). EER > 50% (replay) = scores inverted. This motivates the Vietnamese fine-tuning track (runB3_vitrack, running).
+- Note: Vietnamese v2 job finished; its vast box was destroyed.
+
 ## v12 · 2026-11-29T10:25+00:00 (auto)
 
 - `history_runB3` (runB3/history.json): updated

@@ -1,6 +1,6 @@
 {
- "version": 12,
- "updated_at": "2026-11-29T10:35+00:00",
+ "version": 13,
+ "updated_at": "2026-11-29T10:53+00:00",
  "jobs": {
   "eval": {
    "steps": [
@@ -42,7 +42,7 @@
   "history_runB3": {
    "hf_path": "runB3/history.json",
    "local": "report/results/raw/runB3/history.json",
-   "sha256_16": "31c6dff5756c8d7c",
+   "sha256_16": "e25cf6e8d27cfb2c",
    "feeds": [
     "Fig. dev EER",
     "Training section"
@@ -99,7 +99,7 @@
   "ablation": {
    "hf_path": "runB3_eval/partC_ablation.csv",
    "local": "report/results/raw/runB3_eval/partC_ablation.csv",
-   "sha256_16": "fb9e9e866bf0ae03",
+   "sha256_16": "969c84ca550ef09b",
    "feeds": [
     "Section V (ablation grid)"
    ],
@@ -137,18 +137,18 @@
   "vi_bench_v2": {
    "hf_path": "runB3_vi2/results.json",
    "local": "report/results/raw/runB3_vi2/results.json",
-   "sha256_16": "2d73ce9aa5843c91",
+   "sha256_16": "36c3a679d4172a59",
    "feeds": [
     "Table III (multi-system Vietnamese)",
     "VSASV paragraph",
     "Fine-tune paragraph"
    ],
-   "status": "partial"
+   "status": "done"
   },
   "log_vi2": {
    "hf_path": "runB3_vi2/vi2.log",
    "local": "report/results/raw/runB3_vi2/vi2.log",
-   "sha256_16": "178078836c545528",
+   "sha256_16": "fc479be7ae1a9004",
    "feeds": [
     "job status"
    ],
@@ -175,7 +175,7 @@
   "log_official": {
    "hf_path": "official_eval_logs/official.log",
    "local": "report/results/raw/official_eval_logs/official.log",
-   "sha256_16": "e428db4b26842c88",
+   "sha256_16": "b96164478846a430",
    "feeds": [
     "job status"
    ],

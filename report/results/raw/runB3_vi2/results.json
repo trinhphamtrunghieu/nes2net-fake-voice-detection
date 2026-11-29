@@ -78,6 +78,29 @@
     "n": 694
    },
    "bona_mean": 6.223373545006304
+  },
+  "vsasv": {
+   "n_bona": 2000,
+   "adversarial_attack": {
+    "eer": 37.45,
+    "n": 2000,
+    "spoof_mean": -1.0916294860839844
+   },
+   "replay": {
+    "eer": 83.8078947368421,
+    "n": 760,
+    "spoof_mean": 5.062351186651933
+   },
+   "voice_conversion": {
+    "eer": 49.55,
+    "n": 2000,
+    "spoof_mean": 1.0433110523223876
+   },
+   "pooled_all": {
+    "eer": 49.497899159663866,
+    "n": 4760
+   },
+   "bona_mean": 0.21176160621643067
   }
  },
  "runB3": {
@@ -152,6 +175,29 @@
     "n": 694
    },
    "bona_mean": 3.187426740223118
+  },
+  "vsasv": {
+   "n_bona": 2000,
+   "adversarial_attack": {
+    "eer": 37.2,
+    "n": 2000,
+    "spoof_mean": -1.954994270324707
+   },
+   "replay": {
+    "eer": 79.18026315789474,
+    "n": 760,
+    "spoof_mean": 1.0133429075542248
+   },
+   "voice_conversion": {
+    "eer": 62.6,
+    "n": 2000,
+    "spoof_mean": 0.49376325225830076
+   },
+   "pooled_all": {
+    "eer": 55.010504201680675,
+    "n": 4760
+   },
+   "bona_mean": -1.5084331741333008
   }
  },
  "aasist": {
@@ -226,6 +272,29 @@
     "n": 694
    },
    "bona_mean": 0.9957494181755296
+  },
+  "vsasv": {
+   "n_bona": 2000,
+   "adversarial_attack": {
+    "eer": 46.25,
+    "n": 2000,
+    "spoof_mean": -3.0272900619935244
+   },
+   "replay": {
+    "eer": 56.705263157894734,
+    "n": 760,
+    "spoof_mean": -1.9251625318129204
+   },
+   "voice_conversion": {
+    "eer": 68.55,
+    "n": 2000,
+    "spoof_mean": -0.5158567922264338
+   },
+   "pooled_all": {
+    "eer": 55.41008403361345,
+    "n": 4760
+   },
+   "bona_mean": -2.762138767288998
   }
  },
  "finetune": {
@@ -349,6 +418,35 @@
     "n": 694
    },
    "bona_mean": 2.0419556015850144
+  },
+  "vsasv": {
+   "n_bona": 2000,
+   "adversarial_attack": {
+    "eer": 53.900000000000006,
+    "n": 2000,
+    "spoof_mean": -1.746256576538086
+   },
+   "replay": {
+    "eer": 80.65394736842106,
+    "n": 760,
+    "spoof_mean": 0.8331915805214329
+   },
+   "voice_conversion": {
+    "eer": 60.25,
+    "n": 2000,
+    "spoof_mean": -0.8767265090942383
+   },
+   "pooled_all": {
+    "eer": 60.90168067226891,
+    "n": 4760
+   },
+   "bona_mean": -2.343204002380371
   }
+ },
+ "vsasv_counts": {
+  "bonafide": 98305,
+  "voice_conversion": 60949,
+  "adversarial_attack": 60949,
+  "replay": 760
  }
 }
