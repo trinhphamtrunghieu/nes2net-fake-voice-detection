@@ -1,6 +1,6 @@
 #!/bin/bash
 # vast.ai onstart: Vietnamese track, reduced (report/VI_PLAN.md): VSASV subset build, P0, V0/V1/V2 seed 0.
-# Env: HF_TOKEN, REPO_REF, SEEDS (default 0), WAIT_FOR_SUBSET, SKIP_P0, VARIANTS (default 'V0 V1 V2'; 'auto' = pick V0 or V2 by TTS probe), FT_EPOCHS (default 3; tag gets _e<N>). Results: <hub_repo>/runB3_vitrack/*.json, logs runB3_vitrack_logs/.
+# Env: HF_TOKEN, REPO_REF, SEEDS (default 0), WAIT_FOR_SUBSET, SKIP_P0, VARIANTS (default 'V0 V1 V2'; 'auto' = pick V0 or V2 by TTS probe), FT_EPOCHS (default 3; tag gets _e<N>), LOG_PREFIX (HF log file name prefix). Results: <hub_repo>/runB3_vitrack/*.json, logs runB3_vitrack_logs/.
 # Image pytorch/pytorch:2.5.1-cuda12.4-cudnn9-runtime; pick hosts with inet cost ~0.001 $/GB (setup pulls ~15 GB).
 exec >> /root/onstart.log 2>&1
 set -x
@@ -14,7 +14,7 @@ while True:
     for f in ('/root/onstart.log', '/root/vitrack.log'):
         if os.path.exists(f):
             try:
-                api.upload_file(path_or_fileobj=f, path_in_repo='runB3_vitrack_logs/' + os.path.basename(f),
+                api.upload_file(path_or_fileobj=f, path_in_repo='runB3_vitrack_logs/' + os.environ.get('LOG_PREFIX', '') + os.path.basename(f),
                                 repo_id='trinhphamtrunghieu/nes2net-runs', commit_message='vast logs')
             except Exception as e:
                 print('logsync', e, flush=True)
