@@ -2,6 +2,13 @@
 
 Newest first. One entry per manifest version.
 
+## v27 · 2026-11-29T14:32+00:00 (auto)
+
+- `history_runB3` (runB3/history.json): updated
+- Regenerate: Fig. dev EER, Training section
+- Note: WiSE-FT over 3 seeds (V0 vs alpha 0.75): VSASV 7.14/7.83/6.27 -> 5.96/7.53/5.51 (better on every seed); ITW 8.25/9.75/8.50 -> 6.50/7.81/7.05 (better on every seed); TTS-FLEURS 16.8/5.8/7.2 -> 12.1/9.5/5.8 (mixed). V0_s0/V0_s1 are reruns on other hosts (not bit-identical to the first runs; first-run numbers are in git history). alpha 0.6 hurts replay (23-28%), alpha 0.9 is close to V0.
+- Note: runB3 training stopped after epoch 75 (marker runB3/STOPPED_AT_75); eval75 (fast + itwfull) running. Quick diagnostics: runB3_quick/cont.json (released ckpt continued on LA19, vast) and runB3_quick/crops.json (long-utterance scoring, Kaggle).
+
 ## v26 · 2026-11-29T13:37+00:00 (auto)
 
 - `history_runB3` (runB3/history.json): updated
