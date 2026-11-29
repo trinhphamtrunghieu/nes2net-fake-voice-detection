@@ -2,6 +2,12 @@
 
 Newest first. One entry per manifest version.
 
+## v22 · 2026-11-29T12:49+00:00 (auto)
+
+- `history_runB3` (runB3/history.json): updated
+- `ablation` (runB3_eval/partC_ablation.csv): updated, status partial
+- Regenerate: Fig. dev EER, Section V (ablation grid), Training section
+
 ## v21 · 2026-11-29T12:27+00:00 (auto)
 
 - `history_runB3` (runB3/history.json): updated
