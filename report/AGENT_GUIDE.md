@@ -49,6 +49,7 @@ All EERs are **percent**. `status` is `done`, `partial` (job still running, numb
 | `english["DF21 all shards"]` | `eer_eval_phase` = the official DF21 number (paper 1.65); `eer_all_trials` = progress+eval; `breakdown_eer` by codec / vocoder | Table I row 5 |
 | `english["LA21"]` | `eer_eval_phase` (official), `breakdown_eer` by codec | Table I row 6 |
 | `english.reference` | Fixed comparison numbers: first evaluation, released checkpoint (measured by us), paper | Table I other columns |
+| `english_epoch75` | runB3 stopped at epoch 75 (decision 29/11 for the demo deadline), best-3 average: LA19 eval, ITW 4 s, DF10, ITW full utt | Table I extra column "ours, ep. 75"; training-length discussion |
 | `english.released_ckpt_full` | Released checkpoint scored by us on ITW full utt and DF21 all shards (eval phase = official metric): checks whether the gap to the paper comes from training or from evaluation | Table I released column, Discussion |
 | `vi_probe.runB3`, `vi_probe.released` | `"<probe> \| <raw/norm> \| <4s/full utt>"` → `eer`, `n` | Table II |
 | `ablation.rows` | Per (group, cfg): mean / std over 3 seeds of `dev_eer`, `asv19_test_n4000_eer` (LA19 eval subset), `hfbench_InTheWild_n4000_eer` (ITW subset); see `column_meaning` | Section V ablation table |

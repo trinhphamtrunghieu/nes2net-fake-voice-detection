@@ -206,6 +206,16 @@ def summarize():
     S['itw_diag'] = ({'status': 'partial', **d} if d else {'status': 'pending'})
     S['itw_diag']['note'] = ('adabn_ITW_unlabeled_DIAGNOSTIC uses unlabeled ITW audio for BatchNorm statistics (transductive): '
                              'diagnostic only, never a reportable ITW result')
+    # runB3 stopped at epoch 75 (Hieu, 29/11): averaged best-3 epochs, BN recalibrated
+    e75 = {}
+    for f in sorted(glob.glob(os.path.join(RAW, 'runB3_eval75', '*.json'))):
+        r = json.load(open(f)); e75['averaged_epochs'] = r.get('averaged_epochs')
+        for k, v in r.items():
+            if isinstance(v, dict) and 'eer' in v:
+                e75[k] = {'eer': r2(v['eer']), 'minDCF': r2(v.get('minDCF')), 'n': v.get('n')}
+    S['english_epoch75'] = {'status': 'done' if len(e75) >= 5 else ('partial' if e75 else 'pending'), **e75,
+                            'note': 'same evaluation as english (epoch 50) but for the epoch-75 average; answers whether '
+                                    'longer training closes the gap to the paper'}
     # Vietnamese track (VI_PLAN.md): one json per run, P0 zero-shot + V0/V1/V2 x seeds
     vt = {}
     for f in sorted(glob.glob(os.path.join(RAW, 'runB3_vitrack', '*.json'))):
@@ -225,7 +235,7 @@ def main():
     ap.add_argument('--offline', action='store_true')
     a = ap.parse_args()
     if not a.offline:
-        pull(); pull_dir('runB3_vitrack/')
+        pull(); pull_dir('runB3_vitrack/'); pull_dir('runB3_eval75/')
     S = summarize()
     os.makedirs(os.path.join(ROOT, 'results'), exist_ok=True)
     json.dump(S, open(os.path.join(ROOT, 'results', 'summary.json'), 'w'), indent=1, ensure_ascii=False)
