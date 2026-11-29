@@ -1,6 +1,6 @@
 # Handoff: Nes2Net reproduction + Vietnamese track (for the next agent)
 
-Last update: **2026-11-29 16:40 UTC** (keep this line current). Reader: an agent taking over the experiment
+Last update: **2026-11-29 17:20 UTC** (keep this line current). Reader: an agent taking over the experiment
 work. Read this file first, then `report/FINDINGS.md` (all results so far), then `report/AGENT_GUIDE.md`.
 
 ## 1. The user and the rules
@@ -167,6 +167,7 @@ If something breaks: fix `vi_track2.py`, run `python3 -m pytest -q tests/test_vi
 
 - 2026-11-29 16:20 UTC: created (round 2 running on 6 vast boxes + 2 Kaggle kernels).
 - 2026-11-29 16:25 UTC: section 1b, credentials and how to request them from Hieu.
+- 2026-11-29 17:20 UTC: first round-2 results (V3 x3, V0 s1/s2, P2, V6 s1): V3 drives Vietnamese TTS EER (seen AND unseen) to ~0 and English TTS from 14-39 to 4-16, VSASV ~7 unchanged, but ITW worse (10-14 vs 6-9). Suspected shortcut (FLEURS recording channel = bona fide): check running on Kaggle `hieutrinh123/nes2net-shortcut` (`quick_exp shortcut`, result `runB3_quick/shortcut.json`: VIVOS/VSASV/ITW bona vs the Vietnamese TTS). G, H destroyed. Kaggle v0c still queued after 1.7 h.
 - 2026-11-29 16:40 UTC: P2 moved from Kaggle to vast boxes G/H (Hieu wants all report numbers by ~18:15 UTC); Kaggle p2 kernel deleted.
 - 2026-11-29 16:35 UTC: credit guard added (section 1).
 - 2026-11-29 16:28 UTC: TTS build finished on box A (vi_train mms 1000 + edge_f 1000; vi_dev 149 sentences; vi_test 347 x mms/edge_f/gtts/edge_m; en_test 300 x gtts_en/edge_en); tar uploading. Credit $4.39.
