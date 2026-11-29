@@ -163,7 +163,8 @@ def load_vivos_test(limit=None) -> list[dict]:
     """VIVOS test (AILAB-VNUHCM/vivos) as a second bona fide source; [] if unavailable."""
     try:
         from datasets import load_dataset
-        ds = load_dataset('AILAB-VNUHCM/vivos', split='test')
+        # the repo ships a loading script (no longer supported); the Hub's parquet conversion has the same data
+        ds = load_dataset('AILAB-VNUHCM/vivos', split='test', revision='refs/convert/parquet')
         rows = []
         for i, r in enumerate(ds):
             a = r['audio']; x = np.asarray(a['array'], np.float32)
