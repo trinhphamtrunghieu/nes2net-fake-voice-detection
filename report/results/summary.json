@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-11-29T10:25+00:00",
+ "generated_at": "2026-11-29T10:35+00:00",
  "jobs": {
   "eval": {
    "steps": [
@@ -1316,5 +1316,10 @@
    }
   },
   "note": "adabn_ITW_unlabeled_DIAGNOSTIC uses unlabeled ITW audio for BatchNorm statistics (transductive): diagnostic only, never a reportable ITW result"
+ },
+ "vi_track": {
+  "status": "pending",
+  "runs": {},
+  "note": "init = released checkpoint; vsasv_test is speaker-disjoint from train/dev; tts_* = cross-source probe (P3); itw_subset = English forgetting check"
  }
 }

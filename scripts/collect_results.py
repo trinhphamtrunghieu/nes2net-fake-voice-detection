@@ -16,6 +16,7 @@ from __future__ import annotations
 
 import argparse
 import csv
+import glob
 import datetime as dt
 import hashlib
 import json
@@ -45,6 +46,7 @@ ARTIFACTS = {
     'log_itw': ('runB3_itwdiag/itw.log', ['job status']),
     'official_full': ('official_eval/partA_full_results_official.json', ['Table I (released checkpoint column: ITW full, DF all)']),
     'log_official': ('official_eval_logs/official.log', ['job status']),
+    'log_vitrack': ('runB3_vitrack_logs/vitrack.log', ['job status']),
     'log_eval': ('runB3_eval_logs/eval_stdout.log', ['job status']),
     'log_vi': ('runB3_vi_logs/vi_stdout.log', ['job status']),
     'notes': ('NOTES.md', ['Reproducibility', 'Limitations']),
@@ -55,6 +57,16 @@ VI_STEPS = ['avg_rebuild', 'synth', 'vixtts', 'vi_bench_zero_shot', 'vi_bench_fi
 
 def sha(p):
     return hashlib.sha256(open(p, 'rb').read()).hexdigest()[:16] if os.path.exists(p) else None
+
+
+def pull_dir(prefix):
+    from huggingface_hub import HfApi, hf_hub_download
+    tok = os.environ.get('HF_TOKEN')
+    for f in HfApi(token=tok).list_repo_files(REPO):
+        if f.startswith(prefix) and f.endswith('.json'):
+            p = hf_hub_download(REPO, f, token=tok, force_download=True)
+            dst = os.path.join(RAW, f); os.makedirs(os.path.dirname(dst), exist_ok=True)
+            open(dst, 'wb').write(open(p, 'rb').read())
 
 
 def pull():
@@ -194,6 +206,17 @@ def summarize():
     S['itw_diag'] = ({'status': 'partial', **d} if d else {'status': 'pending'})
     S['itw_diag']['note'] = ('adabn_ITW_unlabeled_DIAGNOSTIC uses unlabeled ITW audio for BatchNorm statistics (transductive): '
                              'diagnostic only, never a reportable ITW result')
+    # Vietnamese track (VI_PLAN.md): one json per run, P0 zero-shot + V0/V1/V2 x seeds
+    vt = {}
+    for f in sorted(glob.glob(os.path.join(RAW, 'runB3_vitrack', '*.json'))):
+        r = json.load(open(f)); name = os.path.basename(f)[:-5]
+        vt[name] = {'variant': r['variant'], 'seed': r.get('seed'), 'cfg': r.get('cfg'), 'n': r.get('n'),
+                    'train_min': r.get('train_min'),
+                    'eval': {s: {k: (round(v['eer'], 3) if isinstance(v, dict) and 'eer' in v else v)
+                                 for k, v in e.items()} for s, e in r['eval'].items()}}
+    S['vi_track'] = {'status': 'partial' if vt else 'pending', 'runs': vt,
+                     'note': 'init = released checkpoint; vsasv_test is speaker-disjoint from train/dev; tts_* = '
+                             'cross-source probe (P3); itw_subset = English forgetting check'}
     return S
 
 
@@ -202,7 +225,7 @@ def main():
     ap.add_argument('--offline', action='store_true')
     a = ap.parse_args()
     if not a.offline:
-        pull()
+        pull(); pull_dir('runB3_vitrack/')
     S = summarize()
     os.makedirs(os.path.join(ROOT, 'results'), exist_ok=True)
     json.dump(S, open(os.path.join(ROOT, 'results', 'summary.json'), 'w'), indent=1, ensure_ascii=False)

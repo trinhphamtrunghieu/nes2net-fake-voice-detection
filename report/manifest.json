@@ -1,6 +1,6 @@
 {
  "version": 12,
- "updated_at": "2026-11-29T10:25+00:00",
+ "updated_at": "2026-11-29T10:35+00:00",
  "jobs": {
   "eval": {
    "steps": [
@@ -176,6 +176,15 @@
    "hf_path": "official_eval_logs/official.log",
    "local": "report/results/raw/official_eval_logs/official.log",
    "sha256_16": "e428db4b26842c88",
+   "feeds": [
+    "job status"
+   ],
+   "status": null
+  },
+  "log_vitrack": {
+   "hf_path": "runB3_vitrack_logs/vitrack.log",
+   "local": "report/results/raw/runB3_vitrack_logs/vitrack.log",
+   "sha256_16": null,
    "feeds": [
     "job status"
    ],

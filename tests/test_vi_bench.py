@@ -23,3 +23,21 @@ def test_items_and_summary(tmp_path):
     assert V.summarize(scores, items)['pooled_all']['eer'] == 100
     normed = V.make_items(rows, paths, norm=True)
     assert len(normed) == len(items)
+
+
+def test_vi_track_split_and_variants():
+    from nes2net import vi_track as T
+    sp = [T.split_of(f'id{i:05d}') for i in range(2000)]
+    assert all(s in ('train', 'dev', 'test') for s in sp)
+    assert T.split_of('id00007') == T.split_of('id00007')              # stable
+    frac = {s: sp.count(s) / len(sp) for s in ('train', 'dev', 'test')}
+    assert 0.65 < frac['train'] < 0.75 and 0.07 < frac['dev'] < 0.13 and 0.16 < frac['test'] < 0.24
+    assert T.VARIANTS['V0']['bn_recal_batches'] == 0 and T.VARIANTS['V1']['bn_recal_batches'] > 0
+    assert T.VARIANTS['V2']['multi_bona'] and not T.VARIANTS['V1']['multi_bona']
+
+
+def test_summary_without_attack_meta():
+    from nes2net.data import Item
+    items = [Item('a', None, 1, {}), Item('b', None, 0, None), Item('c', None, 0, {'attack': 'x'})]
+    out = V.summarize({'a': 1.0, 'b': -1.0, 'c': -2.0}, items)
+    assert out['spoof']['eer'] == 0 and out['x']['eer'] == 0

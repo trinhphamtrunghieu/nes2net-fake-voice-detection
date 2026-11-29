@@ -276,13 +276,14 @@ def summarize(scores: dict, items) -> dict:
     s = lambda it: scores[it.key]
     bona = np.array([s(it) for it in items if it.label == 1])
     out = {'n_bona': int(len(bona))}
-    systems = sorted({it.meta['attack'] for it in items if it.label == 0})
+    att = lambda it: (it.meta or {}).get('attack') or 'spoof'
+    systems = sorted({att(it) for it in items if it.label == 0})
     for sysname in systems:
-        sp = np.array([s(it) for it in items if it.label == 0 and it.meta['attack'] == sysname])
+        sp = np.array([s(it) for it in items if it.label == 0 and att(it) == sysname])
         out[sysname] = {'eer': 100 * compute_eer(bona, sp)[0], 'n': int(len(sp)), 'spoof_mean': float(sp.mean())}
     for tag, group in (('pooled_all', systems), ('pooled_held_out', [x for x in systems if x in HELD_OUT]),
                        ('pooled_seen', [x for x in systems if x in SEEN])):
-        sp = np.array([s(it) for it in items if it.label == 0 and it.meta['attack'] in group])
+        sp = np.array([s(it) for it in items if it.label == 0 and att(it) in group])
         if len(sp):
             out[tag] = {'eer': 100 * compute_eer(bona, sp)[0], 'n': int(len(sp))}
     out['bona_mean'] = float(bona.mean())
