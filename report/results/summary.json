@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-11-29T10:21+00:00",
+ "generated_at": "2026-11-29T10:25+00:00",
  "jobs": {
   "eval": {
    "steps": [
@@ -29,7 +29,7 @@
  },
  "training": {
   "status": "partial",
-  "epochs": 54,
+  "epochs": 55,
   "invalid_epochs": [
    24,
    25
@@ -39,7 +39,7 @@
    0.005144071246393514,
    47
   ],
-  "dev_eer_last": 0.117,
+  "dev_eer_last": 0.314,
   "dev_eer_by_epoch": {
    "1": 20.525,
    "2": 7.615,
@@ -94,7 +94,8 @@
    "51": 0.117,
    "52": 0.117,
    "53": 0.119,
-   "54": 0.117
+   "54": 0.117,
+   "55": 0.314
   }
  },
  "english": {
@@ -529,18 +530,35 @@
    {
     "group": "A1_nest_ratio",
     "cfg": "{\"Nes_ratio\": [8, 16], \"backend\": \"nes2net_x\"}",
-    "n_seeds": 2,
+    "n_seeds": 3,
     "dev_eer": {
-     "mean": 0.962,
-     "std": 0.056
+     "mean": 1.094,
+     "std": 0.193
     },
     "asv19_test_n4000_eer": {
-     "mean": 2.074,
-     "std": 0.776
+     "mean": 2.333,
+     "std": 0.732
     },
     "hfbench_InTheWild_n4000_eer": {
-     "mean": 25.4,
-     "std": 2.499
+     "mean": 25.882,
+     "std": 2.152
+    }
+   },
+   {
+    "group": "A1_nest_ratio",
+    "cfg": "{\"Nes_ratio\": [16, 4], \"backend\": \"nes2net_x\"}",
+    "n_seeds": 1,
+    "dev_eer": {
+     "mean": 1.359,
+     "std": 0.0
+    },
+    "asv19_test_n4000_eer": {
+     "mean": 3.88,
+     "std": 0.0
+    },
+    "hfbench_InTheWild_n4000_eer": {
+     "mean": 25.9,
+     "std": 0.0
     }
    }
   ]
@@ -550,7 +568,7 @@
  },
  "vi_bench": {
   "status": "partial",
-  "run": "v2 (Colab)",
+  "run": "v2 (vast rerun)",
   "systems_available": {
    "mms": 347,
    "gtts": 347,
@@ -789,7 +807,119 @@
    ],
    "epochs": 3,
    "lr": 1e-06,
-   "init": "runB3/avg.pth"
+   "init": "runB3/avg.pth",
+   "history": [
+    {
+     "epoch": 1,
+     "train_loss": 0.2501379167335741,
+     "val_loss_wo_aug": 0.03781162672260146,
+     "val_loss_w_aug": NaN,
+     "val_eer_wo_aug": 0.0,
+     "val_eer_w_aug": NaN,
+     "saved": true,
+     "sec": 113.87235569953918,
+     "train_sec": 88.69514107704163,
+     "val_sec": 24.01233410835266
+    },
+    {
+     "epoch": 2,
+     "train_loss": 0.07774656383004855,
+     "val_loss_wo_aug": 0.024891617561575798,
+     "val_loss_w_aug": NaN,
+     "val_eer_wo_aug": 0.0,
+     "val_eer_w_aug": NaN,
+     "saved": true,
+     "sec": 106.44644379615784,
+     "train_sec": 83.6916151046753,
+     "val_sec": 21.69874882698059
+    },
+    {
+     "epoch": 3,
+     "train_loss": 0.05303923895384193,
+     "val_loss_wo_aug": 0.013332033294659451,
+     "val_loss_w_aug": NaN,
+     "val_eer_wo_aug": 0.0,
+     "val_eer_w_aug": NaN,
+     "saved": true,
+     "sec": 106.51178669929504,
+     "train_sec": 83.64666295051575,
+     "val_sec": 21.793282747268677
+    }
+   ]
+  },
+  "runB3_vi_ft": {
+   "raw": {
+    "n_bona": 347,
+    "edge_f": {
+     "eer": 0.0,
+     "n": 347,
+     "spoof_mean": -4.546796199567724
+    },
+    "edge_m": {
+     "eer": 0.0,
+     "n": 347,
+     "spoof_mean": -4.360219290345821
+    },
+    "gtts": {
+     "eer": 0.0,
+     "n": 347,
+     "spoof_mean": -4.8737279358789625
+    },
+    "mms": {
+     "eer": 0.0,
+     "n": 347,
+     "spoof_mean": -4.885370699747838
+    },
+    "pooled_all": {
+     "eer": 0.0,
+     "n": 1388
+    },
+    "pooled_held_out": {
+     "eer": 0.0,
+     "n": 694
+    },
+    "pooled_seen": {
+     "eer": 0.0,
+     "n": 694
+    },
+    "bona_mean": 2.4780906655259365
+   },
+   "norm": {
+    "n_bona": 347,
+    "edge_f": {
+     "eer": 0.0,
+     "n": 347,
+     "spoof_mean": -3.9763542417146973
+    },
+    "edge_m": {
+     "eer": 0.0,
+     "n": 347,
+     "spoof_mean": -4.2708209035032425
+    },
+    "gtts": {
+     "eer": 0.0,
+     "n": 347,
+     "spoof_mean": -4.553212806195965
+    },
+    "mms": {
+     "eer": 0.0,
+     "n": 347,
+     "spoof_mean": -4.684969943263689
+    },
+    "pooled_all": {
+     "eer": 0.0,
+     "n": 1388
+    },
+    "pooled_held_out": {
+     "eer": 0.0,
+     "n": 694
+    },
+    "pooled_seen": {
+     "eer": 0.0,
+     "n": 694
+    },
+    "bona_mean": 2.0419556015850144
+   }
   }
  },
  "vi_bench_v1": {

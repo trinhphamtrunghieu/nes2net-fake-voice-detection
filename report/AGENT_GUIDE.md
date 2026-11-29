@@ -52,7 +52,7 @@ All EERs are **percent**. `status` is `done`, `partial` (job still running, numb
 | `vi_probe.runB3`, `vi_probe.released` | `"<probe> \| <raw/norm> \| <4s/full utt>"` → `eer`, `n` | Table II |
 | `ablation.rows` | Per (group, cfg): mean / std over 3 seeds of `dev_eer`, `asv19_test_n4000_eer` (LA19 eval subset), `hfbench_InTheWild_n4000_eer` (ITW subset); see `column_meaning` | Section V ablation table |
 | `layers.rows` | Per SSL layer set (`L8`, `L12`, `L18`, `L24`, `mix[...]`): mean / std of `dev_eer`, `itw_eer` | Section V layer table/figure |
-| `vi_bench` | Multi-system Vietnamese study, see below. `run` says which run: v2 (Colab, with viXTTS cloning, VIVOS bona fide and VSASV) supersedes v1 (vast, without them; kept as `vi_bench_v1`) | Table III, VSASV and fine-tune paragraphs |
+| `vi_bench` | Multi-system Vietnamese study, see below. `run` says which run: v2 (vast rerun, adds VSASV; viXTTS and VIVOS still missing, planned on Kaggle) supersedes v1 (kept as `vi_bench_v1`) | Table III, VSASV and fine-tune paragraphs |
 
 `vi_bench` layout: `systems_available` {system: sentences synthesised}; `n_bona_test`; for each detector
 (`nes2net_official`, `runB3`, `aasist`, `runB3_vi_ft`) and each set (`raw`, `norm`, `raw_vivos_bona`; `vsasv` if

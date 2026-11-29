@@ -2,6 +2,15 @@
 
 Newest first. One entry per manifest version.
 
+## v12 · 2026-11-29T10:25+00:00 (auto)
+
+- `history_runB3` (runB3/history.json): updated
+- `ablation` (runB3_eval/partC_ablation.csv): updated, status partial
+- `vi_bench_v2` (runB3_vi2/results.json): updated, status partial
+- Regenerate: Fig. dev EER, Fine-tune paragraph, Section V (ablation grid), Table III (multi-system Vietnamese), Training section, VSASV paragraph
+- Note: Vietnamese v2 zero-shot + fine-tune done (VSASV running). Fine-tuned runB3 (3 epochs, FLEURS-train vs MMS + gTTS) reaches 0.00% EER on every system including the held-out Edge-TTS voices -> this probe saturates: with FLEURS as the only bona fide source it cannot measure domain shift. VSASV (real Vietnamese data, VC / adversarial / ... attacks) is the meaningful test. v2 ran on vast, not Colab (label fixed).
+- Note: epoch 55: dev loss spike 0.4041 / aug 0.6752 with dev EER 0.31% / 0.24% (same kind of one-epoch loss spike as epoch 40, BN recalibration on); watch epoch 56.
+
 ## v11 · 2026-11-29T10:21+00:00 (auto)
 
 - `ablation` (runB3_eval/partC_ablation.csv): updated, status partial

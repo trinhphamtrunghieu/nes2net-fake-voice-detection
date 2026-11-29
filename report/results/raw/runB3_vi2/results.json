@@ -237,6 +237,118 @@
   ],
   "epochs": 3,
   "lr": 1e-06,
-  "init": "runB3/avg.pth"
+  "init": "runB3/avg.pth",
+  "history": [
+   {
+    "epoch": 1,
+    "train_loss": 0.2501379167335741,
+    "val_loss_wo_aug": 0.03781162672260146,
+    "val_loss_w_aug": NaN,
+    "val_eer_wo_aug": 0.0,
+    "val_eer_w_aug": NaN,
+    "saved": true,
+    "sec": 113.87235569953918,
+    "train_sec": 88.69514107704163,
+    "val_sec": 24.01233410835266
+   },
+   {
+    "epoch": 2,
+    "train_loss": 0.07774656383004855,
+    "val_loss_wo_aug": 0.024891617561575798,
+    "val_loss_w_aug": NaN,
+    "val_eer_wo_aug": 0.0,
+    "val_eer_w_aug": NaN,
+    "saved": true,
+    "sec": 106.44644379615784,
+    "train_sec": 83.6916151046753,
+    "val_sec": 21.69874882698059
+   },
+   {
+    "epoch": 3,
+    "train_loss": 0.05303923895384193,
+    "val_loss_wo_aug": 0.013332033294659451,
+    "val_loss_w_aug": NaN,
+    "val_eer_wo_aug": 0.0,
+    "val_eer_w_aug": NaN,
+    "saved": true,
+    "sec": 106.51178669929504,
+    "train_sec": 83.64666295051575,
+    "val_sec": 21.793282747268677
+   }
+  ]
+ },
+ "runB3_vi_ft": {
+  "raw": {
+   "n_bona": 347,
+   "edge_f": {
+    "eer": 0.0,
+    "n": 347,
+    "spoof_mean": -4.546796199567724
+   },
+   "edge_m": {
+    "eer": 0.0,
+    "n": 347,
+    "spoof_mean": -4.360219290345821
+   },
+   "gtts": {
+    "eer": 0.0,
+    "n": 347,
+    "spoof_mean": -4.8737279358789625
+   },
+   "mms": {
+    "eer": 0.0,
+    "n": 347,
+    "spoof_mean": -4.885370699747838
+   },
+   "pooled_all": {
+    "eer": 0.0,
+    "n": 1388
+   },
+   "pooled_held_out": {
+    "eer": 0.0,
+    "n": 694
+   },
+   "pooled_seen": {
+    "eer": 0.0,
+    "n": 694
+   },
+   "bona_mean": 2.4780906655259365
+  },
+  "norm": {
+   "n_bona": 347,
+   "edge_f": {
+    "eer": 0.0,
+    "n": 347,
+    "spoof_mean": -3.9763542417146973
+   },
+   "edge_m": {
+    "eer": 0.0,
+    "n": 347,
+    "spoof_mean": -4.2708209035032425
+   },
+   "gtts": {
+    "eer": 0.0,
+    "n": 347,
+    "spoof_mean": -4.553212806195965
+   },
+   "mms": {
+    "eer": 0.0,
+    "n": 347,
+    "spoof_mean": -4.684969943263689
+   },
+   "pooled_all": {
+    "eer": 0.0,
+    "n": 1388
+   },
+   "pooled_held_out": {
+    "eer": 0.0,
+    "n": 694
+   },
+   "pooled_seen": {
+    "eer": 0.0,
+    "n": 694
+   },
+   "bona_mean": 2.0419556015850144
+  }
  }
 }

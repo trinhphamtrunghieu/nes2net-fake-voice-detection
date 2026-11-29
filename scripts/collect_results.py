@@ -179,11 +179,11 @@ def summarize():
     S['layers'] = {'status': 'done', 'rows': agg(ly, ['layers'], ['dev_eer', 'itw_eer'])} if ly else {'status': 'pending'}
 
     # multi-system Vietnamese study
-    # v2 (Colab rerun: + viXTTS cloning, VIVOS bona fide, VSASV) supersedes v1 (vast run without them) once present
+    # v2 (rerun: + VSASV; viXTTS and VIVOS could not run on the box) supersedes v1 once present
     vb2, vb = load('vi_bench_v2'), load('vi_bench')
     vi2_log = load('log_vi2') or ''
     if vb2:
-        S['vi_bench'] = {'status': 'done' if 'VI2 ALL DONE' in vi2_log else 'partial', 'run': 'v2 (Colab)', **vb2}
+        S['vi_bench'] = {'status': 'done' if 'VI2 ALL DONE' in vi2_log else 'partial', 'run': 'v2 (vast rerun)', **vb2}
         if vb:
             S['vi_bench_v1'] = {'status': 'done' if 'VI ALL DONE' in vi_log else 'partial', 'run': 'v1 (vast, superseded)', **vb}
     elif vb:
