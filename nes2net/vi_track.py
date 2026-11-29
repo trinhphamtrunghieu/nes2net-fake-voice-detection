@@ -37,7 +37,17 @@ VARIANTS = {
     'V0': {'bn_recal_batches': 0, 'multi_bona': False},     # author's fine-tuning pipeline
     'V1': {'bn_recal_batches': 200, 'multi_bona': False},   # + exact BatchNorm recalibration (our change)
     'V2': {'bn_recal_batches': 200, 'multi_bona': True},    # + bona fide from FLEURS and VIVOS train
+    'V0b': {'bn_recal_batches': 0, 'multi_bona': False, 'freeze_ssl': True},  # back-end-only (XLS-R frozen)
 }
+
+
+def wise_state(ft_sd, orig_sd, alpha):
+    """WiSE-FT: alpha * fine-tuned + (1 - alpha) * original for float tensors; integer buffers from fine-tuned."""
+    out = {}
+    for k, v in ft_sd.items():
+        o = orig_sd[k]
+        out[k] = (alpha * v.float() + (1 - alpha) * o.float()).to(v.dtype) if v.is_floating_point() else v.clone()
+    return out
 
 
 def split_of(speaker: str) -> str:
@@ -180,13 +190,15 @@ def main(argv=None):
     p.add_argument('--epochs', type=int, default=3)
     p.add_argument('--lr', type=float, default=1e-6)
     p.add_argument('--itw_n', type=int, default=2000)
+    p.add_argument('--wise', default='', help='comma-separated WiSE-FT alphas scored after fine-tuning, e.g. 0.25,0.5')
     a = p.parse_args(argv)
     logging.basicConfig(level=logging.INFO, format='%(asctime)s %(levelname)s %(name)s | %(message)s')
     if a.cmd == 'build':
         print(build(a.work)); return
     dev = 'cuda'; workers = min(8, os.cpu_count() or 2)
     root = os.path.join(a.work, 'vi_track'); os.makedirs(root, exist_ok=True)
-    tag = a.variant if a.variant == 'P0' else (f'{a.variant}_s{a.seed}' if a.epochs == 3 else f'{a.variant}_e{a.epochs}_s{a.seed}')
+    tag = a.variant if a.variant == 'P0' else (a.variant + ('' if a.epochs == 3 else f'_e{a.epochs}')
+                                               + ('' if a.lr == 1e-6 else f'_lr{a.lr:g}') + f'_s{a.seed}')
     rp = os.path.join(root, f'{tag}.json')
     vs = load_vsasv(a.work)
     sets = {'vsasv_test': vs['test']}
@@ -202,7 +214,8 @@ def main(argv=None):
         train = list(vs['train']) + (extra_bona(a.work) if cfg['multi_bona'] else [])
         res.update(cfg=cfg, epochs=a.epochs, lr=a.lr, n_train=len(train), n_train_bona=sum(i.label for i in train))
         engine.set_seed(a.seed)
-        m = load_official_checkpoint(ck, gradient_checkpointing=True)
+        frz = cfg.get('freeze_ssl', False)
+        m = load_official_checkpoint(ck, gradient_checkpointing=not frz, freeze_ssl=frz)
         out = os.path.join(root, f'ft_{tag}')
         t0 = time.time()
         hist = engine.train(m, train, vs['dev'], out, epochs=a.epochs, lr=a.lr, bs=12, algo=4, val_aug=False,
@@ -213,6 +226,20 @@ def main(argv=None):
         m.load_state_dict(torch.load(best, map_location='cpu'))
         m.to(dev)
     res['eval'] = evaluate(m, sets, dev, workers)
+    _save(res, root, tag)
+    if a.wise and a.variant != 'P0':
+        ft_sd = {k: v.detach().cpu().clone() for k, v in m.state_dict().items()}
+        orig_sd = load_official_checkpoint(ck).state_dict()
+        for al in [float(x) for x in a.wise.split(',') if x]:
+            m.load_state_dict(wise_state(ft_sd, orig_sd, al)); m.to(dev)
+            r2 = {k: v for k, v in res.items() if k != 'history'}
+            r2.update(variant=f'{a.variant}+wise', wise_alpha=al, eval=evaluate(m, sets, dev, workers))
+            _save(r2, root, f'{tag}_wise{al:g}')
+
+
+def _save(res, root, tag):
+    from huggingface_hub import HfApi
+    rp = os.path.join(root, f'{tag}.json')
     json.dump(res, open(rp, 'w'), indent=1)
     log.info('%s: %s', tag, {k: v.get('pooled_all', {}).get('eer') for k, v in res['eval'].items()})
     try:

@@ -41,3 +41,13 @@ def test_summary_without_attack_meta():
     items = [Item('a', None, 1, {}), Item('b', None, 0, None), Item('c', None, 0, {'attack': 'x'})]
     out = V.summarize({'a': 1.0, 'b': -1.0, 'c': -2.0}, items)
     assert out['spoof']['eer'] == 0 and out['x']['eer'] == 0
+
+
+def test_wise_state_interpolates_floats_keeps_ints():
+    import torch
+    from nes2net.vi_track import wise_state, VARIANTS
+    ft = {'w': torch.ones(3), 'n': torch.tensor(7)}
+    orig = {'w': torch.zeros(3), 'n': torch.tensor(1)}
+    out = wise_state(ft, orig, 0.25)
+    assert torch.allclose(out['w'], torch.full((3,), 0.25)) and int(out['n']) == 7
+    assert VARIANTS['V0b']['freeze_ssl'] is True
