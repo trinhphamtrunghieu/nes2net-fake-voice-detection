@@ -1,6 +1,6 @@
 {
- "version": 4,
- "updated_at": "2026-11-29T08:30+00:00",
+ "version": 5,
+ "updated_at": "2026-11-29T09:03+00:00",
  "jobs": {
   "eval": {
    "steps": [
@@ -72,7 +72,7 @@
   "english_full_partial": {
    "hf_path": "runB3_eval/partA_full_results.json",
    "local": "report/results/raw/runB3_eval/partA_full_results.json",
-   "sha256_16": "f06e49407953ecf7",
+   "sha256_16": "456a84d95503c679",
    "feeds": [
     "Table I (in progress)"
    ],
@@ -117,7 +117,7 @@
   "vi_bench": {
    "hf_path": "runB3_vi/results.json",
    "local": "report/results/raw/runB3_vi/results.json",
-   "sha256_16": "405a334d360e88e1",
+   "sha256_16": "55763572487feaf6",
    "feeds": [
     "Table III (multi-system Vietnamese)",
     "VSASV paragraph",
@@ -148,6 +148,15 @@
   "log_vi2": {
    "hf_path": "runB3_vi2/vi2.log",
    "local": "report/results/raw/runB3_vi2/vi2.log",
+   "sha256_16": "fe13f6927c893b1b",
+   "feeds": [
+    "job status"
+   ],
+   "status": null
+  },
+  "log_itw": {
+   "hf_path": "runB3_itwdiag/itw.log",
+   "local": "report/results/raw/runB3_itwdiag/itw.log",
    "sha256_16": "e3b0c44298fc1c14",
    "feeds": [
     "job status"
@@ -157,7 +166,7 @@
   "log_eval": {
    "hf_path": "runB3_eval_logs/eval_stdout.log",
    "local": "report/results/raw/runB3_eval_logs/eval_stdout.log",
-   "sha256_16": "341fc1f94fb96608",
+   "sha256_16": "a0165d9d69bf8fa5",
    "feeds": [
     "job status"
    ],
@@ -166,7 +175,7 @@
   "log_vi": {
    "hf_path": "runB3_vi_logs/vi_stdout.log",
    "local": "report/results/raw/runB3_vi_logs/vi_stdout.log",
-   "sha256_16": "b1ae37d71101d229",
+   "sha256_16": "0adaee835afcca97",
    "feeds": [
     "job status"
    ],

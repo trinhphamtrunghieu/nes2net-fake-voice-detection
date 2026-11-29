@@ -2,6 +2,12 @@
 
 Newest first. One entry per manifest version.
 
+## v5 · 2026-11-29T09:03+00:00 (auto)
+
+- `english_full_partial` (runB3_eval/partA_full_results.json): updated, status partial
+- `vi_bench` (runB3_vi/results.json): updated, status partial
+- Regenerate: Fine-tune paragraph, Table I (in progress), Table III (multi-system Vietnamese), VSASV paragraph
+
 ## v4 · 2026-11-29T08:30+00:00 (auto)
 
 - `vi_bench_v2` (runB3_vi2/results.json): not available yet, status pending

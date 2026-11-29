@@ -1,0 +1,3 @@
+===== 08:30 vi_bench synth,score,finetune,score_ft
+2026-11-29 08:33:32,433 INFO nes2net.vi_bench | mms: 347/347 new sentences in 2.1 min
+2026-11-29 08:35:44,054 INFO nes2net.vi_bench | gtts: 347/347 new sentences in 2.2 min

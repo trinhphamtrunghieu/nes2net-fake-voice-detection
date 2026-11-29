@@ -32,8 +32,10 @@ pip uninstall -y -q torchvision torchaudio
 # old brotli/zstandard from the conda image break httpx2's decoder (process() takes no keyword arguments)
 pip install -q -U brotli zstandard
 pip install -q gtts edge-tts uv && uv pip install -q --system coqui-tts
-# coqui-tts needs torchaudio: install the build that matches the upgraded torch
-pip install -q "torchaudio==$(python -c 'import torch;print(torch.__version__.split("+")[0])')"
+# coqui-tts needs torchaudio; there is no torchaudio build per torch 2.1x release, and recent torchaudio is
+# almost pure Python: take the newest one without touching torch, keep it only if transformers still imports
+pip install -q --no-deps -U torchaudio
+python -c "import torchaudio, transformers; from transformers import Wav2Vec2Model" || pip uninstall -y -q torchaudio
 python -c "import transformers, torch; from TTS.tts.models.xtts import Xtts; print('coqui OK', transformers.__version__, torch.__version__)"
 python -c "from transformers import AutoConfig; AutoConfig.from_pretrained('facebook/wav2vec2-xls-r-300m'); print('hub OK')"
 python -c "from transformers import Wav2Vec2Model; print('transformers OK')"

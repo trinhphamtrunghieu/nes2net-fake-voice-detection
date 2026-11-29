@@ -228,5 +228,16 @@
    "bona_mean": 0.9959000208836467
   }
  },
- "vsasv_counts": {}
+ "vsasv_counts": {},
+ "finetune": {
+  "n_train": 4048,
+  "n_dev": 298,
+  "seen_systems": [
+   "mms",
+   "gtts"
+  ],
+  "epochs": 3,
+  "lr": 1e-06,
+  "init": "runB3/avg.pth"
+ }
 }

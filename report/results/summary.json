@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-11-29T08:30+00:00",
+ "generated_at": "2026-11-29T09:03+00:00",
  "jobs": {
   "eval": {
    "steps": [
@@ -266,7 +266,25 @@
    "breakdown_eer": {}
   },
   "DF21 all shards": {
-   "status": "pending"
+   "status": "done",
+   "eer_all_trials": 5.147,
+   "eer_eval_phase": 4.681,
+   "breakdown_eer": {
+    "codec=high_m4a": 4.464,
+    "codec=high_mp3": 4.57,
+    "codec=high_ogg": 4.265,
+    "codec=low_m4a": 4.374,
+    "codec=low_mp3": 5.97,
+    "codec=low_ogg": 4.753,
+    "codec=mp3m4a": 5.234,
+    "codec=nocodec": 4.325,
+    "codec=oggm4a": 4.492,
+    "vocoder=neural_vocoder_autoregressive": 7.452,
+    "vocoder=neural_vocoder_nonautoregressive": 3.148,
+    "vocoder=traditional_vocoder": 3.665,
+    "vocoder=unknown": 3.329,
+    "vocoder=waveform_concatenation": 4.039
+   }
   },
   "LA21": {
    "status": "pending"
@@ -580,7 +598,18 @@
     "bona_mean": 0.9959000208836467
    }
   },
-  "vsasv_counts": {}
+  "vsasv_counts": {},
+  "finetune": {
+   "n_train": 4048,
+   "n_dev": 298,
+   "seen_systems": [
+    "mms",
+    "gtts"
+   ],
+   "epochs": 3,
+   "lr": 1e-06,
+   "init": "runB3/avg.pth"
+  }
  },
  "itw_diag": {
   "status": "pending",
