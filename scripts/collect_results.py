@@ -228,6 +228,14 @@ def summarize():
                      'note': 'init = released checkpoint; vsasv_test is speaker-disjoint from train/dev; tts_* = '
                              'cross-source probe (P3); itw_subset = English forgetting check; '
                              '<V>_e10_s<seed> = same variant fine-tuned 10 epochs instead of 3'}
+    v2 = {}
+    for f in sorted(glob.glob(os.path.join(RAW, 'runB3_vitrack2', '*.json'))):
+        r = json.load(open(f))
+        v2[os.path.basename(f)[:-5]] = {k: r.get(k) for k in ('variant', 'seed', 'cfg', 'lr', 'n_train', 'n_trainable',
+                                                              'train_min', 'chosen', 'dev', 'test')}
+    S['vi_track2'] = {'status': 'partial' if v2 else 'pending', 'runs': v2,
+                      'note': 'round 2 (vi_track2.py docstring): test[alpha][set][group] = {eer, thr, n_bona, n_spoof}; '
+                              'chosen = alpha picked on dev (mean of VSASV-dev and TTS-dev pooled EER) + dev threshold'}
     qx = {}
     for f in sorted(glob.glob(os.path.join(RAW, 'runB3_quick', '*.json'))):
         qx[os.path.basename(f)[:-5]] = json.load(open(f))
@@ -243,7 +251,7 @@ def main():
     ap.add_argument('--offline', action='store_true')
     a = ap.parse_args()
     if not a.offline:
-        pull(); pull_dir('runB3_vitrack/'); pull_dir('runB3_eval75/'); pull_dir('runB3_quick/')
+        pull(); pull_dir('runB3_vitrack/'); pull_dir('runB3_eval75/'); pull_dir('runB3_quick/'); pull_dir('runB3_vitrack2/')
     S = summarize()
     os.makedirs(os.path.join(ROOT, 'results'), exist_ok=True)
     json.dump(S, open(os.path.join(ROOT, 'results', 'summary.json'), 'w'), indent=1, ensure_ascii=False)
