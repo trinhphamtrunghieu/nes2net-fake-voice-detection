@@ -87,15 +87,17 @@ def _batch_edge(texts, device, voice, conc=8):
 
     async def one(t, sem):
         async with sem:
-            for k in range(4):
+            for k in range(2):
                 try:
-                    buf = bytearray()
-                    async for ch in edge_tts.Communicate(t, voice).stream():
-                        if ch['type'] == 'audio':
-                            buf += ch['data']
-                    return _to16k(bytes(buf))
+                    async def get():
+                        buf = bytearray()
+                        async for ch in edge_tts.Communicate(t, voice).stream():
+                            if ch['type'] == 'audio':
+                                buf += ch['data']
+                        return bytes(buf)
+                    return _to16k(await asyncio.wait_for(get(), timeout=30))
                 except Exception as e:
-                    await asyncio.sleep(2 + 3 * k); err = e
+                    await asyncio.sleep(1 + k); err = e
             log.warning('edge %s failed: %s', voice, err); return None
 
     async def run():

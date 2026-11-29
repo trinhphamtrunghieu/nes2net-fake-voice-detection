@@ -42,7 +42,7 @@ REPO = 'trinhphamtrunghieu/nes2net-runs'
 TAR = 'vi_tts2/tts2.tar'
 ALPHAS = (0.5, 0.6, 0.75, 0.9, 1.0)
 SEEN_VI, UNSEEN_VI, UNSEEN_EN = ('mms', 'edge_f'), ('gtts', 'edge_m'), ('gtts_en', 'edge_en')
-N_TR, N_DV, N_EN = 1500, 300, 300
+N_TR, N_DV, N_EN = 1000, 300, 300
 VARIANTS = {
     'V0': {}, 'V3': {'tts': True}, 'V4': {'tts': True, 'codec': True}, 'V5': {'tts': True, 'freeze_layers': 12},
     'V6': {'tts': True, 'rehearsal': 3000}, 'V3noVC': {'tts': True, 'drop': 'voice_conversion'},
