@@ -2,6 +2,13 @@
 
 Newest first. One entry per manifest version.
 
+## v21 · 2026-11-29T12:27+00:00 (auto)
+
+- `history_runB3` (runB3/history.json): updated
+- `ablation` (runB3_eval/partC_ablation.csv): updated, status partial
+- Regenerate: Fig. dev EER, Section V (ablation grid), Training section
+- Note: queued VI runs: V0_e10_s{0,1} (10-epoch V0), V0b_lr{0.0001,1e-05}_s0 (back-end-only fine-tune, XLS-R frozen), V0_s2 + V0_s2_wise{0.25,0.5,0.75} (WiSE-FT interpolation with the released checkpoint).
+
 ## v20 · 2026-11-29T12:15+00:00 (auto)
 
 - `history_runB3` (runB3/history.json): updated

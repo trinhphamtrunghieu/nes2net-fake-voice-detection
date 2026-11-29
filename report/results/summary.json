@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-11-29T12:15+00:00",
+ "generated_at": "2026-11-29T12:27+00:00",
  "jobs": {
   "eval": {
    "steps": [
@@ -29,7 +29,7 @@
  },
  "training": {
   "status": "partial",
-  "epochs": 63,
+  "epochs": 65,
   "invalid_epochs": [
    24,
    25
@@ -103,7 +103,9 @@
    "60": 0.157,
    "61": 0.157,
    "62": 0.126,
-   "63": 0.117
+   "63": 0.117,
+   "64": 0.117,
+   "65": 0.117
   }
  },
  "english": {
@@ -754,6 +756,23 @@
     "hfbench_InTheWild_n4000_eer": {
      "mean": 22.634,
      "std": 1.58
+    }
+   },
+   {
+    "group": "A4_dilation_kernel",
+    "cfg": "{\"backend\": \"nes2net_x\", \"dilation\": 3}",
+    "n_seeds": 3,
+    "dev_eer": {
+     "mean": 0.868,
+     "std": 0.324
+    },
+    "asv19_test_n4000_eer": {
+     "mean": 2.417,
+     "std": 0.684
+    },
+    "hfbench_InTheWild_n4000_eer": {
+     "mean": 23.252,
+     "std": 1.501
     }
    }
   ]
