@@ -126,7 +126,8 @@ def summarize():
     for k, name in (('In-the-Wild (full utt)', 'ITW full utt'), ('ASVspoof2021 DF', 'DF21 all shards'), ('ASVspoof2021 LA', 'LA21')):
         if k in full:
             r = full[k]
-            eng[name] = {'status': 'partial' if part else 'done',
+            # a dataset key is written to the results file only after that dataset is fully scored
+            eng[name] = {'status': 'done',
                          'eer_all_trials': r2(r.get('all_trials', {}).get('eer')),
                          'eer_eval_phase': r2(r.get('phase_eval', {}).get('eer')),
                          'breakdown_eer': {a: r2(v) for a, v in (r.get('phase_eval_breakdown_eer') or {}).items()}}
@@ -188,7 +189,10 @@ def main():
 
     mp = os.path.join(ROOT, 'manifest.json')
     old = json.load(open(mp)) if os.path.exists(mp) else {'version': 0, 'artifacts': {}}
-    status = {'english_avg': S['english']['status'], 'english_full': S['english'].get('DF21 all shards', {}).get('status'),
+    fs = [S['english'][k]['status'] for k in ('ITW full utt', 'DF21 all shards', 'LA21')]
+    status = {'english_avg': S['english']['status'],
+              'english_full': 'done' if all(x == 'done' for x in fs) else ('partial' if 'done' in fs else 'pending'),
+              'english_full_partial': 'done' if all(x == 'done' for x in fs) else ('partial' if 'done' in fs else 'pending'),
               'ablation': S['ablation']['status'], 'layers': S['layers']['status'], 'vi_bench': S['vi_bench']['status'],
               'training': S['training']['status']}
     arts = {}

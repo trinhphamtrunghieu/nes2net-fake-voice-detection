@@ -7,3 +7,5 @@
 2026-11-29 08:01:43,018 INFO nes2net.vi_bench | gtts: 347/347 new sentences in 1.6 min
 2026-11-29 08:03:05,418 WARNING nes2net.vi_bench | edge vi-VN-HoaiMyNeural failed: No audio was received. Please verify that your parameters are correct.
 2026-11-29 08:06:01,467 INFO nes2net.vi_bench | edge_f: 346/347 new sentences in 4.3 min
+2026-11-29 08:09:20,379 WARNING nes2net.vi_bench | edge vi-VN-NamMinhNeural failed: No audio was received. Please verify that your parameters are correct.
+2026-11-29 08:09:51,053 WARNING nes2net.vi_bench | edge vi-VN-NamMinhNeural failed: No audio was received. Please verify that your parameters are correct.

@@ -1,6 +1,6 @@
 {
- "version": 1,
- "updated_at": "2026-11-29T08:10+00:00",
+ "version": 2,
+ "updated_at": "2026-11-29T08:12+00:00",
  "jobs": {
   "eval": {
    "steps": [
@@ -67,7 +67,7 @@
     "Table I (ITW full, DF all, LA21)",
     "Abstract"
    ],
-   "status": "pending"
+   "status": "partial"
   },
   "english_full_partial": {
    "hf_path": "runB3_eval/partA_full_results.json",
@@ -76,7 +76,7 @@
    "feeds": [
     "Table I (in progress)"
    ],
-   "status": null
+   "status": "partial"
   },
   "vi_probe_runB3": {
    "hf_path": "runB3_eval/partVI_results_runB3.json",
@@ -128,7 +128,7 @@
   "log_eval": {
    "hf_path": "runB3_eval_logs/eval_stdout.log",
    "local": "report/results/raw/runB3_eval_logs/eval_stdout.log",
-   "sha256_16": "5a225321c1a6e1ac",
+   "sha256_16": "8d96d0d6c7a96ba0",
    "feeds": [
     "job status"
    ],
@@ -137,7 +137,7 @@
   "log_vi": {
    "hf_path": "runB3_vi_logs/vi_stdout.log",
    "local": "report/results/raw/runB3_vi_logs/vi_stdout.log",
-   "sha256_16": "669a2b3053857fa6",
+   "sha256_16": "876428f0291bf0e5",
    "feeds": [
     "job status"
    ],
