@@ -2,6 +2,15 @@
 
 Newest first. One entry per manifest version.
 
+## v23 · 2026-11-29T13:00+00:00 (auto)
+
+- `history_runB3` (runB3/history.json): updated
+- `ablation` (runB3_eval/partC_ablation.csv): updated, status done
+- `official_full` (official_eval/partA_full_results_official.json): updated
+- Regenerate: Fig. dev EER, Section V (ablation grid), Table I (released checkpoint column: ITW full, DF all), Training section
+- Note: RELEASED checkpoint scored with our code on DF21 all 80 shards: eval-phase EER 1.66% (paper 1.65%) - our evaluation pipeline reproduces the paper's number; all-trials 3.62%. With ITW full 6.31% (paper 5.52/6.60) this localises the English gap to our training run, not the model/eval code.
+- Note: VI V0b (back-end-only, XLS-R frozen, lr 1e-4, 3 ep) s0: VSASV 14.3 (P0 31.9, V0 7.1), but TTS-FLEURS 35.7, TTS-VIVOS 32.0, ITW 34.5 - back-end-only adaptation forgets MUCH more than full fine-tuning at this lr (lr 1e-5 run next). V0 10-epoch: dev loss/EER best around epoch 4, then overfits (selection = best dev EER).
+
 ## v22 · 2026-11-29T12:49+00:00 (auto)
 
 - `history_runB3` (runB3/history.json): updated

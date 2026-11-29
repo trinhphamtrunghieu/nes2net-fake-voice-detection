@@ -1,6 +1,6 @@
 {
- "version": 22,
- "updated_at": "2026-11-29T12:49+00:00",
+ "version": 23,
+ "updated_at": "2026-11-29T13:00+00:00",
  "jobs": {
   "eval": {
    "steps": [
@@ -11,7 +11,7 @@
     "ablation grid",
     "layer study"
    ],
-   "steps_finished": 4,
+   "steps_finished": 5,
    "all_done": false,
    "failed_steps": 0
   },
@@ -42,7 +42,7 @@
   "history_runB3": {
    "hf_path": "runB3/history.json",
    "local": "report/results/raw/runB3/history.json",
-   "sha256_16": "9c4728eeeee0c694",
+   "sha256_16": "18e65f28747e6b34",
    "feeds": [
     "Fig. dev EER",
     "Training section"
@@ -99,11 +99,11 @@
   "ablation": {
    "hf_path": "runB3_eval/partC_ablation.csv",
    "local": "report/results/raw/runB3_eval/partC_ablation.csv",
-   "sha256_16": "709e1db2a961a61b",
+   "sha256_16": "38c0bfdb1620e8e2",
    "feeds": [
     "Section V (ablation grid)"
    ],
-   "status": "partial"
+   "status": "done"
   },
   "layers": {
    "hf_path": "runB3_eval/partC_layers.csv",
@@ -166,7 +166,7 @@
   "official_full": {
    "hf_path": "official_eval/partA_full_results_official.json",
    "local": "report/results/raw/official_eval/partA_full_results_official.json",
-   "sha256_16": "0fee207b91e01f43",
+   "sha256_16": "55b41ff3af5d77b5",
    "feeds": [
     "Table I (released checkpoint column: ITW full, DF all)"
    ],
@@ -175,7 +175,7 @@
   "log_official": {
    "hf_path": "official_eval_logs/official.log",
    "local": "report/results/raw/official_eval_logs/official.log",
-   "sha256_16": "0ec9b3915005b5e6",
+   "sha256_16": "2ce63bf04d08e12e",
    "feeds": [
     "job status"
    ],
@@ -193,7 +193,7 @@
   "log_eval": {
    "hf_path": "runB3_eval_logs/eval_stdout.log",
    "local": "report/results/raw/runB3_eval_logs/eval_stdout.log",
-   "sha256_16": "c4a3c0c0606a0487",
+   "sha256_16": "61c5278ec3a08825",
    "feeds": [
     "job status"
    ],

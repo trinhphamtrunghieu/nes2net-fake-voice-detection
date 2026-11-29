@@ -2227,3 +2227,6 @@ DF eval-phase 10 shards: 100%|█████████▉| 2085/2086 [05:12<0
 09:14:12 INFO  nes2net.run | ASVspoof2021_LA: shard 24/24 scored (7548 trials)
 ===== exit 0
 ===== 09:14 --preset full_eval --set run.sanity=false --set run.A_full=false --set run.L=false
+===== exit 0
+===== 12:55 --preset full_eval --set run.sanity=false --set run.A_full=false --set run.C=false
+12:58:06 INFO  nes2net.run | layer L8 seed 0: ITW EER 21.90%
