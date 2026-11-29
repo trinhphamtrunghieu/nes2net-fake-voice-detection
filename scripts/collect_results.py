@@ -42,6 +42,7 @@ ARTIFACTS = {
     'itw_diag': ('runB3_itwdiag/results.json', ['ITW analysis (checkpoints, BatchNorm variants, long utterances)']),
     'vi_bench_v2': ('runB3_vi2/results.json', ['Table III (multi-system Vietnamese)', 'VSASV paragraph', 'Fine-tune paragraph']),
     'log_vi2': ('runB3_vi2/vi2.log', ['job status']),
+    'log_itw': ('runB3_itwdiag/itw.log', ['job status']),
     'log_eval': ('runB3_eval_logs/eval_stdout.log', ['job status']),
     'log_vi': ('runB3_vi_logs/vi_stdout.log', ['job status']),
     'notes': ('NOTES.md', ['Reproducibility', 'Limitations']),
