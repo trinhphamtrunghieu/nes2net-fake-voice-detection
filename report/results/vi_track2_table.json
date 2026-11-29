@@ -129,82 +129,19 @@
    }
   },
   "V4": {
-   "n_seeds": 1,
+   "n_seeds": 2,
    "seeds": [
+    1,
     2
    ],
    "alphas": null,
    "vsasv": {
-    "mean": 7.76,
-    "std": 0.0
+    "mean": 7.52,
+    "std": 0.25
    },
    "replay": {
-    "mean": 1.67,
-    "std": 0.0
-   },
-   "vi_seen": {
-    "mean": 0.0,
-    "std": 0.0
-   },
-   "vi_unseen": {
-    "mean": 0.07,
-    "std": 0.0
-   },
-   "en": {
-    "mean": 12.67,
-    "std": 0.0
-   },
-   "itw": {
-    "mean": 16.06,
-    "std": 0.0
-   }
-  },
-  "V5": {
-   "n_seeds": 2,
-   "seeds": [
-    0,
-    1
-   ],
-   "alphas": null,
-   "vsasv": {
-    "mean": 10.43,
-    "std": 0.53
-   },
-   "replay": {
-    "mean": 7.74,
-    "std": 1.27
-   },
-   "vi_seen": {
-    "mean": 0.07,
-    "std": 0.0
-   },
-   "vi_unseen": {
-    "mean": 0.0,
-    "std": 0.0
-   },
-   "en": {
-    "mean": 6.83,
-    "std": 2.17
-   },
-   "itw": {
-    "mean": 18.45,
-    "std": 0.2
-   }
-  },
-  "V6": {
-   "n_seeds": 2,
-   "seeds": [
-    0,
-    1
-   ],
-   "alphas": null,
-   "vsasv": {
-    "mean": 6.8,
-    "std": 0.87
-   },
-   "replay": {
-    "mean": 2.83,
-    "std": 0.39
+    "mean": 3.74,
+    "std": 2.08
    },
    "vi_seen": {
     "mean": 0.0,
@@ -215,12 +152,78 @@
     "std": 0.04
    },
    "en": {
-    "mean": 6.54,
-    "std": 0.46
+    "mean": 8.0,
+    "std": 4.67
    },
    "itw": {
-    "mean": 11.28,
-    "std": 0.73
+    "mean": 14.85,
+    "std": 1.2
+   }
+  },
+  "V5": {
+   "n_seeds": 3,
+   "seeds": [
+    0,
+    1,
+    2
+   ],
+   "alphas": null,
+   "vsasv": {
+    "mean": 10.81,
+    "std": 0.69
+   },
+   "replay": {
+    "mean": 7.6,
+    "std": 1.06
+   },
+   "vi_seen": {
+    "mean": 0.07,
+    "std": 0.0
+   },
+   "vi_unseen": {
+    "mean": 0.0,
+    "std": 0.0
+   },
+   "en": {
+    "mean": 8.14,
+    "std": 2.56
+   },
+   "itw": {
+    "mean": 19.15,
+    "std": 1.0
+   }
+  },
+  "V6": {
+   "n_seeds": 3,
+   "seeds": [
+    0,
+    1,
+    2
+   ],
+   "alphas": null,
+   "vsasv": {
+    "mean": 6.85,
+    "std": 0.71
+   },
+   "replay": {
+    "mean": 3.03,
+    "std": 0.44
+   },
+   "vi_seen": {
+    "mean": 0.0,
+    "std": 0.0
+   },
+   "vi_unseen": {
+    "mean": 0.02,
+    "std": 0.03
+   },
+   "en": {
+    "mean": 8.61,
+    "std": 2.95
+   },
+   "itw": {
+    "mean": 11.03,
+    "std": 0.69
    }
   }
  },
@@ -354,82 +357,86 @@
    }
   },
   "V4": {
-   "n_seeds": 1,
+   "n_seeds": 3,
    "seeds": [
+    0,
+    1,
     2
    ],
    "alphas": null,
    "vsasv": {
-    "mean": 6.09,
-    "std": 0.0
+    "mean": 6.2,
+    "std": 0.56
    },
    "replay": {
-    "mean": 8.35,
-    "std": 0.0
+    "mean": 10.66,
+    "std": 3.82
    },
    "vi_seen": {
     "mean": 0.0,
     "std": 0.0
    },
    "vi_unseen": {
-    "mean": 0.0,
-    "std": 0.0
+    "mean": 0.1,
+    "std": 0.14
    },
    "en": {
-    "mean": 9.0,
-    "std": 0.0
+    "mean": 7.0,
+    "std": 1.52
    },
    "itw": {
-    "mean": 10.7,
-    "std": 0.0
+    "mean": 10.13,
+    "std": 0.4
    }
   },
   "V5": {
-   "n_seeds": 2,
+   "n_seeds": 3,
    "seeds": [
     0,
-    1
+    1,
+    2
    ],
    "alphas": null,
    "vsasv": {
-    "mean": 8.15,
-    "std": 0.11
+    "mean": 8.07,
+    "std": 0.15
    },
    "replay": {
-    "mean": 19.06,
-    "std": 1.57
+    "mean": 18.54,
+    "std": 1.48
    },
    "vi_seen": {
-    "mean": 0.61,
-    "std": 0.04
+    "mean": 0.6,
+    "std": 0.03
    },
    "vi_unseen": {
-    "mean": 0.18,
-    "std": 0.11
+    "mean": 0.12,
+    "std": 0.12
    },
    "en": {
-    "mean": 17.04,
-    "std": 3.96
+    "mean": 18.58,
+    "std": 3.9
    },
    "itw": {
-    "mean": 9.23,
-    "std": 0.07
+    "mean": 9.0,
+    "std": 0.33
    }
   },
   "V6": {
-   "n_seeds": 2,
+   "n_seeds": 3,
    "seeds": [
     0,
-    1
+    1,
+    2
    ],
    "alphas": null,
    "vsasv": {
-    "mean": 6.15,
+    "mean": 6.44,
     "std": 0.71
    },
    "replay": {
-    "mean": 10.81,
-    "std": 0.12
+    "mean": 11.61,
+    "std": 1.13
    },
    "vi_seen": {
     "mean": 0.0,
@@ -440,12 +447,12 @@
     "std": 0.0
    },
    "en": {
-    "mean": 5.0,
-    "std": 1.0
+    "mean": 5.22,
+    "std": 0.87
    },
    "itw": {
-    "mean": 8.94,
-    "std": 0.55
+    "mean": 8.85,
+    "std": 0.47
    }
   }
  },
@@ -591,11 +598,13 @@
    }
   },
   "V4": {
-   "n_seeds": 1,
+   "n_seeds": 2,
    "seeds": [
+    1,
     2
    ],
    "alphas": [
+    0.9,
     0.9
    ],
    "vsasv": {
@@ -603,8 +612,8 @@
     "std": 0.0
    },
    "replay": {
-    "mean": 2.5,
-    "std": 0.0
+    "mean": 5.06,
+    "std": 2.56
    },
    "vi_seen": {
     "mean": 0.0,
@@ -615,82 +624,86 @@
     "std": 0.0
    },
    "en": {
-    "mean": 9.67,
-    "std": 0.0
+    "mean": 6.71,
+    "std": 2.96
    },
    "itw": {
-    "mean": 12.85,
-    "std": 0.0
+    "mean": 12.37,
+    "std": 0.47
    }
   },
   "V5": {
-   "n_seeds": 2,
+   "n_seeds": 3,
    "seeds": [
     0,
-    1
+    1,
+    2
    ],
    "alphas": [
     0.75,
-    0.75
+    0.75,
+    0.6
    ],
    "vsasv": {
-    "mean": 8.15,
-    "std": 0.11
+    "mean": 9.22,
+    "std": 1.51
    },
    "replay": {
-    "mean": 19.06,
-    "std": 1.57
+    "mean": 23.82,
+    "std": 6.85
    },
    "vi_seen": {
-    "mean": 0.61,
-    "std": 0.04
+    "mean": 0.86,
+    "std": 0.36
    },
    "vi_unseen": {
-    "mean": 0.18,
-    "std": 0.11
+    "mean": 0.41,
+    "std": 0.33
    },
    "en": {
-    "mean": 17.04,
-    "std": 3.96
+    "mean": 20.94,
+    "std": 6.4
    },
    "itw": {
-    "mean": 9.23,
-    "std": 0.07
+    "mean": 8.54,
+    "std": 0.98
    }
   },
   "V6": {
-   "n_seeds": 2,
+   "n_seeds": 3,
    "seeds": [
     0,
-    1
+    1,
+    2
    ],
    "alphas": [
+    0.9,
     0.9,
     0.9
    ],
    "vsasv": {
-    "mean": 6.05,
-    "std": 0.88
+    "mean": 6.25,
+    "std": 0.78
    },
    "replay": {
-    "mean": 4.55,
-    "std": 0.45
+    "mean": 4.72,
+    "std": 0.44
    },
    "vi_seen": {
     "mean": 0.0,
     "std": 0.0
    },
    "vi_unseen": {
-    "mean": 0.04,
-    "std": 0.04
+    "mean": 0.02,
+    "std": 0.03
    },
    "en": {
-    "mean": 5.0,
-    "std": 0.33
+    "mean": 6.22,
+    "std": 1.75
    },
    "itw": {
-    "mean": 10.47,
-    "std": 0.77
+    "mean": 10.32,
+    "std": 0.67
    }
   }
  }

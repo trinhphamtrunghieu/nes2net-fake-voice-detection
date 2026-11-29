@@ -138,7 +138,7 @@ def detect_spoof(audio_path: str, model_name: str = M_PAPER, mode: str = P_SLIDE
 DESC = """
 **Nes2Net-X** ([Liu et al., IEEE T-IFS 2025](https://arxiv.org/abs/2504.05657)) gắn một back-end *Nested Res2Net*
 khoảng 511k tham số lên đặc trưng 1024 chiều của wav2vec 2.0 XLS-R, không qua lớp giảm chiều.
-Demo có ba mô hình: checkpoint chính thức của paper và hai bản chúng tôi thích nghi cho tiếng Việt.
+Demo có bốn mô hình: checkpoint chính thức của paper và ba bản chúng tôi thích nghi cho tiếng Việt.
 Code và báo cáo: [GitHub](https://github.com/trinhphamtrunghieu/nes2net-fake-voice-detection) (nhánh `feat/vi-zeroshot`).
 
 ⚠️ Demo phục vụ nghiên cứu, không dùng làm bằng chứng pháp lý. Xem tab *Giới hạn* trước khi đọc kết quả.
@@ -170,7 +170,7 @@ Giao thức gốc lặp audio ngắn cho đủ 4 s. Trên 3000 câu In-the-Wild,
 
 Vì vậy chế độ *Cửa sổ trượt* của demo chấm nguyên câu khi audio ngắn hơn 4 s.
 
-### 3. Tiếng Việt (VSASV, người nói không trùng với tập train)
+### 3. Tiếng Việt, vòng 1 (VSASV, người nói không trùng với tập train)
 Trung bình 3 seed:
 
 | Mô hình | VSASV | Replay | TTS (FLEURS) | TTS (VIVOS) | In-the-Wild |
@@ -179,15 +179,27 @@ Trung bình 3 seed:
 | Fine-tune 3 epoch (V0) | 7.08 | **4.05** | 9.92 | 4.74 | 8.83 |
 | V0 + WiSE-FT α=0.75 | **6.33** | 11.45 | 9.13 | **2.85** | **7.12** |
 
-- Checkpoint chính thức nhận ra TTS tiếng Việt nhưng thua voice conversion, adversarial và replay. Khó khăn nằm ở
-  loại tấn công nhiều hơn ở ngôn ngữ.
-- Fine-tune 3 epoch trên 12.6k câu VSASV đưa EER từ 31.9 xuống 7.1. Mô hình quên bớt khả năng bắt TTS.
-- WiSE-FT trộn 75% trọng số fine-tune với 25% checkpoint gốc. Cách này hạ EER VSASV và In-the-Wild ở cả 3 seed,
-  đổi lại replay kém đi (tập replay chỉ có 120 câu).
-- Không giúp: tính lại BatchNorm (V1), thêm giọng thật FLEURS/VIVOS (V2), fine-tune 10 epoch (overfit sau
-  epoch 3 đến 4), chỉ train back-end.
+Checkpoint chính thức nhận ra TTS tiếng Việt nhưng thua voice conversion, adversarial và replay: khó khăn nằm ở loại
+tấn công nhiều hơn ở ngôn ngữ. Fine-tune trên VSASV sửa phần đó nhưng làm mô hình quên bớt TTS.
 
-### 4. Ablation và layer
+### 4. Tiếng Việt, vòng 2: trộn TTS vào fine-tune
+Chúng tôi thêm 2000 câu TTS tiếng Việt (MMS, Edge giọng nữ) cùng bản ghi thật của các câu đó vào tập fine-tune.
+α của WiSE-FT và ngưỡng quyết định được chọn trên tập dev. Hệ TTS *chưa thấy* là gTTS và Edge giọng nam (tiếng
+Việt), gTTS và Edge (tiếng Anh). Trung bình 3 seed:
+
+| Mô hình | VSASV | Replay | TTS Việt chưa thấy | TTS Anh chưa thấy | In-the-Wild |
+|---|---|---|---|---|---|
+| V0: chỉ VSASV | 7.38 | 20.2 | 7.49 | 35.8 | **6.98** |
+| V3: + TTS | 6.76 | 6.71 | **0.00** | 6.58 | 12.17 |
+| **V6: + TTS + 3000 câu ASVspoof 2019** | **6.25** | **4.72** | 0.02 | **6.22** | 10.32 |
+| V5: + TTS, đóng băng 12 layer dưới của XLS-R | 9.22 | 23.8 | 0.41 | 20.9 | 8.54 |
+
+- Mô hình học được dấu vết TTS chứ không học kênh thu: so với giọng thật VIVOS và VSASV, EER vẫn chỉ 0.3.
+- Cái giá là In-the-Wild kém đi (7.0 lên 10.3 với V6). Trộn lại ASVspoof 2019 lấy lại được một phần.
+- Bỏ hẳn tấn công adversarial khỏi tập train thì EER VSASV lên 16.1: muốn bắt loại tấn công nào thì phải có nó khi train.
+- Demo dùng V6 (seed 0, α=0.9) với ngưỡng 3.85 chọn trên tập dev.
+
+### 5. Ablation và layer
 Với XLS-R đóng băng, layer cuối (L24) cho EER In-the-Wild thấp nhất: 22.3, so với 26 đến 27 ở L8, L12, L18.
 Kết quả này khớp với lựa chọn của paper.
 """
@@ -196,8 +208,10 @@ LIMITS = """
 - Checkpoint chính thức chỉ học các hệ giả mạo của ASVspoof 2019 LA (tiếng Anh, giọng đọc sạch, TTS và VC từ
   khoảng 2018). Mô hình tổng quát kém sang hệ TTS chưa gặp khi train. Ví dụ, một câu Google TTS tiếng Anh vẫn bị
   chấm là giọng thật. Nhiễu, nhạc nền và nén codec cũng làm độ chính xác giảm.
-- Bản tiếng Việt học từ bản công khai của VSASV: chưa có TTS, voice conversion chỉ từ 10 người nói. Chúng tôi
-  mới chạy 3 seed.
+- Bản tiếng Việt học từ bản công khai của VSASV (chưa có TTS, voice conversion chỉ từ 10 người nói) cộng 2000
+  câu TTS từ hai hệ. Hệ TTS đời mới khác hẳn (voice cloning, giọng có cảm xúc) vẫn có thể qua mặt mô hình. Chúng
+  tôi mới chạy 3 seed.
+- Mô hình V6 kém mô hình chính thức trên In-the-Wild (deepfake tiếng Anh ngoài đời): 10.3 so với 8.5.
 - P(bona fide) là softmax chưa hiệu chỉnh, không phải xác suất thật. Ngưỡng 0 chưa tối ưu cho dữ liệu của bạn.
 - Chế độ *Paper* giữ nguyên giao thức gốc (4 s đầu, lặp câu ngắn) để so với số trong paper.
 """
@@ -209,11 +223,13 @@ ABOUT = """
 Nes2Net chia 1024 kênh thành 8 nhóm ở tầng ngoài. Nhóm i nhận `x_i + y_{i-1}` rồi qua một khối Res2Net bên trong
 (scale 8, có SE). Bản X thay phép cộng ở tầng trong bằng tổng có trọng số học được.
 
-### Ba mô hình
+### Bốn mô hình
 * **Paper:** checkpoint chính thức `nes2net_x_DF1.65.pth`.
-* **Tiếng Việt, fine-tune:** checkpoint chính thức train thêm 3 epoch trên VSASV (lr 1e-6, RawBoost, chọn theo
-  EER trên tập dev VSASV).
-* **Tiếng Việt, WiSE-FT:** `0.75 × fine-tune + 0.25 × chính thức`, không train thêm.
+* **Tiếng Việt + TTS (V6, khuyên dùng):** checkpoint chính thức train thêm 3 epoch trên VSASV, 2000 câu TTS tiếng
+  Việt (MMS, Edge) kèm bản ghi thật của chúng và 3000 câu ASVspoof 2019; sau đó `0.9 × fine-tune + 0.1 × chính thức`.
+  Ngưỡng mặc định 3.85 lấy từ tập dev.
+* **Tiếng Việt, WiSE-FT:** fine-tune chỉ trên VSASV, rồi `0.75 × fine-tune + 0.25 × chính thức`.
+* **Tiếng Việt, fine-tune:** fine-tune chỉ trên VSASV, không nội suy.
 
 ### Hai chế độ chấm
 * **Paper (4 s đầu):** giao thức chính thức, lấy 64,600 mẫu đầu và lặp câu ngắn cho đủ.

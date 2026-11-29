@@ -10,7 +10,7 @@ def table(al):
     var = {}
     for k, r in S.items():
         v = get(r, al) if (al != 'dev' or r.get('chosen')) else None
-        if v: var.setdefault(r['variant'], []).append((r['seed'], v, r.get('chosen', {}).get('alpha')))
+        if v: var.setdefault(r['variant'], []).append((r['seed'], v, (r.get('chosen') or {}).get('alpha')))
     out = {}
     for name, rows in sorted(var.items()):
         cols = list(zip(*[v for _, v, _ in rows]))
