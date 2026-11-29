@@ -7,6 +7,8 @@ Newest first. One entry per manifest version.
 - `english_full_partial` (runB3_eval/partA_full_results.json): updated, status partial
 - `vi_bench` (runB3_vi/results.json): updated, status partial
 - Regenerate: Fine-tune paragraph, Table I (in progress), Table III (multi-system Vietnamese), VSASV paragraph
+- Note: ASVspoof 2021 DF, all 80 shards, final: EER 4.68% on the eval phase (official metric; paper 1.65%), 5.15% on all trials. By vocoder (eval phase): autoregressive neural 7.45%, non-autoregressive neural 3.15%, traditional 3.67%, waveform concatenation 4.04%; codecs 4.27-5.97% (low-bitrate mp3 worst). LA21 is running.
+- Note: Colab attempt for the ITW diagnostics / Vietnamese v2 was abandoned (12 GB RAM OOM during BN recalibration; no GPU afterwards) - nothing from it is in the results. Both now run on vast (runB3_itwvi2_logs/).
 
 ## v4 · 2026-11-29T08:30+00:00 (auto)
 
