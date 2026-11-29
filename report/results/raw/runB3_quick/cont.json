@@ -1,0 +1,14 @@
+{
+ "recipe": {
+  "lr": 2.5e-07,
+  "bs": 12,
+  "algo": 4,
+  "bn_recal_batches": 200,
+  "amp": true
+ },
+ "n_train": 25380,
+ "n_itw": 4000,
+ "itw4s_by_epoch": {
+  "0 (released)": 8.651
+ }
+}

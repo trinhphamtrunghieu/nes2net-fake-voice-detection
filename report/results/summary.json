@@ -2976,5 +2976,106 @@
    }
   },
   "note": "init = released checkpoint; vsasv_test is speaker-disjoint from train/dev; tts_* = cross-source probe (P3); itw_subset = English forgetting check; <V>_e10_s<seed> = same variant fine-tuned 10 epochs instead of 3"
+ },
+ "quick_exp": {
+  "status": "partial",
+  "runs": {
+   "cont": {
+    "recipe": {
+     "lr": 2.5e-07,
+     "bs": 12,
+     "algo": 4,
+     "bn_recal_batches": 200,
+     "amp": true
+    },
+    "n_train": 25380,
+    "n_itw": 4000,
+    "itw4s_by_epoch": {
+     "0 (released)": 8.651
+    }
+   },
+   "crops": {
+    "n": 3000,
+    "released": {
+     "first4s": {
+      "all": 8.4,
+      "<4s": {
+       "eer": 10.731,
+       "n": 1742
+      },
+      "4-8s": {
+       "eer": 4.06,
+       "n": 886
+      },
+      "8-16s": {
+       "eer": 5.227,
+       "n": 320
+      },
+      ">=16s": {
+       "eer": 2.174,
+       "n": 52
+      }
+     },
+     "full_utt": {
+      "all": 5.733,
+      "<4s": {
+       "eer": 7.351,
+       "n": 1742
+      },
+      "4-8s": {
+       "eer": 4.06,
+       "n": 886
+      },
+      "8-16s": {
+       "eer": 5.0,
+       "n": 320
+      },
+      ">=16s": {
+       "eer": 2.174,
+       "n": 52
+      }
+     },
+     "multicrop_tiled": {
+      "all": 11.467,
+      "<4s": {
+       "eer": 10.682,
+       "n": 1742
+      },
+      "4-8s": {
+       "eer": 9.938,
+       "n": 886
+      },
+      "8-16s": {
+       "eer": 8.091,
+       "n": 320
+      },
+      ">=16s": {
+       "eer": 13.768,
+       "n": 52
+      }
+     },
+     "overlap_4s_hop2s": {
+      "all": 8.2,
+      "<4s": {
+       "eer": 10.682,
+       "n": 1742
+      },
+      "4-8s": {
+       "eer": 3.731,
+       "n": 886
+      },
+      "8-16s": {
+       "eer": 4.045,
+       "n": 320
+      },
+      ">=16s": {
+       "eer": 1.087,
+       "n": 52
+      }
+     }
+    }
+   }
+  },
+  "note": "cont = released ckpt continued on LA19 with our pipeline, ITW@4000 4 s EER per epoch (degrades -> our loop hurts generalisation); crops = long-utterance scoring modes on an ITW 3000 subset by duration bucket"
  }
 }

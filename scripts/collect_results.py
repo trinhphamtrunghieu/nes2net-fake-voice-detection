@@ -228,6 +228,13 @@ def summarize():
                      'note': 'init = released checkpoint; vsasv_test is speaker-disjoint from train/dev; tts_* = '
                              'cross-source probe (P3); itw_subset = English forgetting check; '
                              '<V>_e10_s<seed> = same variant fine-tuned 10 epochs instead of 3'}
+    qx = {}
+    for f in sorted(glob.glob(os.path.join(RAW, 'runB3_quick', '*.json'))):
+        qx[os.path.basename(f)[:-5]] = json.load(open(f))
+    S['quick_exp'] = {'status': 'partial' if qx else 'pending', 'runs': qx,
+                      'note': 'cont = released ckpt continued on LA19 with our pipeline, ITW@4000 4 s EER per epoch '
+                              '(degrades -> our loop hurts generalisation); crops = long-utterance scoring modes on '
+                              'an ITW 3000 subset by duration bucket'}
     return S
 
 
@@ -236,7 +243,7 @@ def main():
     ap.add_argument('--offline', action='store_true')
     a = ap.parse_args()
     if not a.offline:
-        pull(); pull_dir('runB3_vitrack/'); pull_dir('runB3_eval75/')
+        pull(); pull_dir('runB3_vitrack/'); pull_dir('runB3_eval75/'); pull_dir('runB3_quick/')
     S = summarize()
     os.makedirs(os.path.join(ROOT, 'results'), exist_ok=True)
     json.dump(S, open(os.path.join(ROOT, 'results', 'summary.json'), 'w'), indent=1, ensure_ascii=False)
