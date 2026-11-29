@@ -96,3 +96,11 @@ Khác code gốc: bản augment cố định giữa các epoch, nên val loss gi
 - `B.init_from` = {'weights', 'history', 'upto_epoch'} (files in `B.hub_repo`): a run folder with no state yet starts
   from those weights with a fresh optimiser and inherits the history up to that epoch. Used to restart the broken
   runB2 (DDP epochs 23-24) as runB3 from runB2/best_eer.pth (epoch-22 weights).
+- `B.bn_recal_batches` (default 200; **deviation from the official code**): before every validation the
+  BatchNorm running statistics are recomputed exactly (cumulative average, `engine.recalibrate_bn`) over
+  200 training batches with RawBoost as in training; only BN buffers change. Without it the momentum-0.1
+  stats follow the last ~10 batches of 12 utterances and the eval-mode output swings: val loss
+  0.004 -> 0.15 -> 0.006 within 100 steps at lr 2.5e-7, and runB2/runB3 epoch 24 reported val EER 91-94 %
+  although the same weights score 0.2 % on the full dev set once the stats are recalibrated (diagnosed on
+  vast.ai 28-29/11, see NOTES.md in the run repo). The earlier "DDP broke eval" diagnosis was this effect.
+  `B.bn_recal_batches=0` restores the official behaviour.

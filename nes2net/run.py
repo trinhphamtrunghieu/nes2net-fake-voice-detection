@@ -247,7 +247,7 @@ def train(cfg: dict, env: Env):
                         device=env.device, amp=True, workers=env.workers, time_budget_h=b['time_budget_h'],
                         resume=True, keep_best_k=b['keep_best_k'], save_every_steps=b['save_every_steps'],
                         log_every=b['log_every'], eval_bs=b.get('eval_bs'),
-                        val_aug_cache=aug_dir,
+                        val_aug_cache=aug_dir, bn_recal_batches=b.get('bn_recal_batches', 0),
                         on_save=sync.request if sync else None, init_weights=init_w, init_hist=init_h)
     if sync:
         sync.close()

@@ -229,6 +229,42 @@ def _attn_impl(model) -> str:
     return getattr(getattr(m, 'config', None), '_attn_implementation', '?')
 
 
+_BN_TYPES = (nn.BatchNorm1d, nn.BatchNorm2d, nn.SyncBatchNorm)
+
+
+@torch.no_grad()
+def recalibrate_bn(model, items, n_batches, bs, algo=0, seed=0, device='cuda', amp=True, workers=4):
+    """Precise BatchNorm: replace the running statistics with an exact (cumulative) average over
+    ``n_batches`` training batches of the current weights, as ``model.eval()`` would see them.
+
+    Why: with momentum 0.1 the running stats follow the last ~10 RawBoost batches of 12 utterances,
+    so the eval-mode output at the end of an epoch depends on which batches happened to come last.
+    Seen in runB3: val loss 0.004 -> 0.15 -> 0.006 within 100 steps at lr 2.5e-7 (weights ~unchanged),
+    and val EER 94 % at epoch 24 while the same weights with recalibrated stats score 0.2 %.
+    Only the BatchNorm buffers change; dropout stays off. Deterministic for a given seed."""
+    bns = [m for m in model.modules() if isinstance(m, _BN_TYPES)]
+    if not bns or n_batches <= 0:
+        return 0
+    g = torch.Generator(); g.manual_seed(int(seed))
+    idx = torch.randperm(len(items), generator=g)[:n_batches * bs].tolist()
+    dl = DataLoader(WaveDataset([items[i] for i in idx], algo=algo), batch_size=bs, num_workers=workers,
+                    drop_last=True, pin_memory=torch.cuda.is_available())
+    was_training = model.training
+    model.eval()
+    mom = [m.momentum for m in bns]
+    for m in bns:
+        m.reset_running_stats(); m.momentum = None; m.train()          # None = cumulative average
+    n = 0
+    for x, _, _ in dl:
+        with torch.autocast('cuda', dtype=torch.float16, enabled=amp and device.startswith('cuda')):
+            model(x.to(device, non_blocking=True))
+        n += 1
+    for m, mo in zip(bns, mom):
+        m.momentum = mo
+    model.train(was_training)
+    return n
+
+
 def _prune(out_dir, hist, keep_k):
     """Keep only the keep_k best saved epochs (by val loss w/o aug, then w/ aug) on disk."""
     keep = set(best_epochs(hist, keep_k, 'val_loss_wo_aug')) | set(best_epochs(hist, keep_k, 'val_loss_w_aug'))
@@ -257,7 +293,7 @@ def train(model, train_items, dev_items, out_dir, epochs=100, lr=1e-6, wd=1e-4, 
           keep_best_k: int | None = None, save_every_steps: int | None = None,
           log_every: int = 50, tb: bool = True, eval_bs: int | None = None,
           val_aug_cache: str | None = None, val_aug_seed: int = 0, on_save=None,
-          init_weights: str | None = None, init_hist: list | None = None):
+          init_weights: str | None = None, init_hist: list | None = None, bn_recal_batches: int = 0):
     """Official recipe: Adam(lr, wd=1e-4), weighted CE, RawBoost on train; keep a checkpoint
     whenever val loss (w/ or w/o aug) improves. Returns history list.
 
@@ -273,6 +309,9 @@ def train(model, train_items, dev_items, out_dir, epochs=100, lr=1e-6, wd=1e-4, 
       val_aug_cache=DIR    RawBoost the dev set once (fixed per-utterance seed) and reuse it every epoch
                            for "val loss w/ aug" instead of re-augmenting on the CPU (official code
                            re-augments each epoch; on 2-CPU runtimes that pass took ~35 min)
+      bn_recal_batches=N   before each validation, recompute the BatchNorm running stats exactly over N
+                           training batches (RawBoost as in training; see recalibrate_bn). Deviation from
+                           the official code (which keeps momentum-0.1 stats); 0 = off
 
     Logging (see nes2net/logutil.py): every ``log_every`` steps a line with loss, lr, throughput,
     data-loading share, GPU memory and epoch ETA -> console + out_dir/train.log; the same values
@@ -463,6 +502,10 @@ def train(model, train_items, dev_items, out_dir, epochs=100, lr=1e-6, wd=1e-4, 
         if world > 1:
             run, n = ddp.all_reduce_sum(run, n, device=device)
         t_train = time.time() - te; tv = time.time()
+        if bn_recal_batches:
+            nb = recalibrate_bn(model, train_items, bn_recal_batches, bs_local, algo=algo,
+                                seed=sampler.seed * 31 + ep, device=device, amp=amp, workers=workers)
+            log(f'BatchNorm stats recalibrated on {nb} train batches ({time.time() - tv:.0f} s)')
         l0, e0 = val_loss(model, dv0, crit, device, amp, return_eer=True)
         l1, e1 = val_loss(model, dv1, crit, device, amp, return_eer=True) if dv1 is not None else (float('nan'),) * 2
         t_val = time.time() - tv
