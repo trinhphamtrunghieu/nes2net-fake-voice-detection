@@ -73,7 +73,7 @@ def _batch_gtts(texts, device, workers=8, lang='vi'):
     def one(t):
         for k in range(4):
             try:
-                buf = io.BytesIO(); gTTS(t, lang=lang).write_to_fp(buf)
+                buf = io.BytesIO(); gTTS(t, lang=lang, timeout=20).write_to_fp(buf)
                 return _to16k(buf.getvalue())
             except Exception as e:
                 time.sleep(2 + 3 * k); err = e
