@@ -2,6 +2,13 @@
 
 Newest first. One entry per manifest version.
 
+## v25 · 2026-11-29T13:24+00:00 (auto)
+
+- `history_runB3` (runB3/history.json): updated
+- Regenerate: Fig. dev EER, Training section
+- Note: KEY RESULT - WiSE-FT (alpha*fine-tuned + (1-alpha)*released) on V0_s2: alpha=0.75 gives VSASV 5.51 (V0_s2 itself 6.27, P0 31.9), TTS-FLEURS 5.80 (V0 7.2, P0 4.9), TTS-VIVOS 2.61, ITW 7.05 (P0 8.5) - removes the TTS forgetting and beats full fine-tuning on VSASV. alpha=0.5: VSASV 9.4 (replay 32), alpha=0.25: 19.6. Replay needs alpha>=0.75. Single seed (s2) - needs seeds 0/1 to confirm.
+- Note: V0_e10_s0 equals V0_s0 (best dev EER at epoch 3, selected); V0_s2 (3rd seed): VSASV 6.27, TTS-FLEURS 7.2, ITW 8.5. V0 over 3 seeds: VSASV 7.11/7.79/6.27, TTS-FLEURS 19.9/9.5/7.2 (high variance).
+
 ## v24 · 2026-11-29T13:13+00:00 (auto)
 
 - `history_runB3` (runB3/history.json): updated
