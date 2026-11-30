@@ -1,0 +1,18 @@
+09:18:05 INFO  nes2net.run | averaged epochs [47, 42, 38]; BatchNorm stats recalibrated on 200 train batches -> avg.pth
+{'averaged_epochs': [47, 42, 38], 'missing_best_epochs': [], 'avg_bn_recal_batches': 200}
+===== avg exit 0
+2026-11-29 09:25:36,505 INFO nes2net.itw_diag | D1 runB2_ep22: ITW 4s EER 18.25%
+2026-11-29 09:29:11,315 INFO nes2net.itw_diag | D1 runB3_ep38: ITW 4s EER 16.97%
+2026-11-29 09:32:25,100 INFO nes2net.itw_diag | D1 runB3_ep41: ITW 4s EER 14.07%
+2026-11-29 09:35:11,049 INFO nes2net.itw_diag | D1 runB3_ep42: ITW 4s EER 15.04%
+2026-11-29 09:38:01,384 INFO nes2net.itw_diag | D1 runB3_ep47: ITW 4s EER 13.36%
+2026-11-29 09:40:47,212 INFO nes2net.itw_diag | D1 runB3_best_eer: ITW 4s EER 12.94%
+2026-11-29 09:46:43,767 INFO nes2net.itw_diag | D2 runB3_last_state_ep50 | as_saved: ITW 4s EER 13.02%
+2026-11-29 09:49:14,508 INFO nes2net.itw_diag | D2 runB3_last_state_ep50 | recal_clean_LA19: ITW 4s EER 13.64%
+2026-11-29 09:51:45,742 INFO nes2net.itw_diag | D2 runB3_last_state_ep50 | recal_rawboost_LA19: ITW 4s EER 13.12%
+2026-11-29 09:54:16,535 INFO nes2net.itw_diag | D2 runB3_last_state_ep50 | adabn_ITW_unlabeled_DIAGNOSTIC: ITW 4s EER 12.46%
+2026-11-29 09:56:36,488 INFO nes2net.itw_diag | D2 runB3_avg | as_saved: ITW 4s EER 15.00%
+2026-11-29 09:59:07,255 INFO nes2net.itw_diag | D2 runB3_avg | recal_clean_LA19: ITW 4s EER 15.76%
+2026-11-29 10:01:38,853 INFO nes2net.itw_diag | D2 runB3_avg | recal_rawboost_LA19: ITW 4s EER 14.77%
+2026-11-29 10:04:09,651 INFO nes2net.itw_diag | D2 runB3_avg | adabn_ITW_unlabeled_DIAGNOSTIC: ITW 4s EER 12.83%
+== ITW DIAG DONE 0

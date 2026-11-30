@@ -55,3 +55,56 @@
 
 ### 4.3 Ablation (frozen XLS-R L24, mean ± std, 3 seed)
 Xem `partC_ablation.csv` / `partC_ablation.png`.
+
+## Lỗi dropout của front-end (đã sửa)
+
+Các lần train `paper_train` đầu tiên (thư mục `runB/`) có train loss giảm nhưng val loss tăng, val EER kẹt ở 26–50%.
+Nguyên nhân: config HF của `facebook/wav2vec2-xls-r-300m` bật dropout 0.1 (hidden, attention, feat_proj).
+File `xlsr2_300m.pt` của fairseq mà code gốc fine-tune lại đặt mọi dropout và layerdrop bằng 0.
+
+| checkpoint chính thức, 1,200 câu train | loss | EER |
+|---|---|---|
+| chế độ eval | 0.0005 | 0.00% |
+| chế độ train, dropout HF 0.1 | 0.96 (RawBoost: 1.37) | 8.6% (18.5%) |
+| chế độ train, dropout fairseq 0 | 0.0026 | 0.00% |
+
+Từ bản sửa, `B.ssl_dropout='fairseq'` là mặc định (mọi dropout = 0), và lần train mới ghi vào `runB2/`.
+
+## Cache tập dev đã augment
+
+"val loss w/ aug" cần RawBoost trên toàn bộ 24,844 câu dev. Code gốc augment lại mỗi epoch; trên runtime 2 CPU, lượt này mất khoảng 35 phút trong khi GPU đứng không.
+Mặc định giờ là `B.val_aug_cache=True`: dev được augment **một lần** (seed cố định theo từng câu), lưu vào `TMP/dev_aug_*`, rồi các epoch sau đọc lại.
+Khác code gốc: bản augment cố định giữa các epoch, nên val loss giữa các epoch so sánh được với nhau. Muốn chạy đúng như code gốc thì đặt `B.val_aug_cache=false`.
+
+## Multi-GPU (DDP) and Hub sync
+
+- **DDP is OFF by default (`B.ddp=False`).** On Kaggle T4 x2 the eval-mode model broke within two epochs
+  (epoch 24: train loss 0.014, dev EER 91 %) while the 1-GPU run had been stable; suspected SyncBatchNorm + AMP.
+  The code path is kept for experiments (`B.ddp='auto'`).
+- `B.ddp='auto'`: with more than one visible GPU (Kaggle "GPU T4 x2"), `run.train` relaunches itself
+  with `torchrun` (one process per GPU, `nes2net/ddp.py`). The recipe does not change: the global batch
+  stays `B.bs` = 12 (6 per GPU), the weighted CE is normalised over the global batch, BatchNorm is
+  synchronised (SyncBatchNorm), and every step sees the same utterances as on one GPU (the
+  (seed, epoch) shuffle is dealt round-robin). Validation is sharded; rank 0 writes all files.
+  Gradient checkpointing is skipped under DDP (`grad_ckpt='auto'`). If the DDP run exits with an
+  error, training falls back to one GPU and resumes from the last saved state. `tests/test_ddp.py`
+  checks on CPU that 2 processes give the same losses and weights as 1.
+- `B.hub_repo` (paper_train: a private HF repo): with an HF token (env `HF_TOKEN`, or a Kaggle/Colab
+  secret `HF_TOKEN`) the run directory is pulled when absent and pushed back (state, `epoch_*.pth`,
+  history, logs) at most every 10 min and on exit, so a run can move between Colab, Kaggle and
+  rented GPUs. Without a token and without local state, training stops instead of restarting at epoch 1.
+- `B.init_from` = {'weights', 'history', 'upto_epoch'} (files in `B.hub_repo`): a run folder with no state yet starts
+  from those weights with a fresh optimiser and inherits the history up to that epoch. Used to restart the broken
+  runB2 (DDP epochs 23-24) as runB3 from runB2/best_eer.pth (epoch-22 weights).
+- `B.bn_recal_batches` (default 200; **deviation from the official code**): before every validation the
+  BatchNorm running statistics are recomputed exactly (cumulative average, `engine.recalibrate_bn`) over
+  200 training batches with RawBoost as in training; only BN buffers change. Without it the momentum-0.1
+  stats follow the last ~10 batches of 12 utterances and the eval-mode output swings: val loss
+  0.004 -> 0.15 -> 0.006 within 100 steps at lr 2.5e-7, and runB2/runB3 epoch 24 reported val EER 91-94 %
+  although the same weights score 0.2 % on the full dev set once the stats are recalibrated (diagnosed on
+  vast.ai 28-29/11, see NOTES.md in the run repo). The earlier "DDP broke eval" diagnosis was this effect.
+  `B.bn_recal_batches=0` restores the official behaviour. `eval_trained` also recalibrates the BN stats of the
+  averaged checkpoint (averaged weights + averaged stats do not match) and saves it as `<out>/avg.pth`.
+- `ckpt.path` (relative to WORK): parts A, A_full and VI score this trained checkpoint (e.g. `runB3/avg.pth`)
+  instead of the released one, with the same code. `scripts/vast_eval_runB3.sh` runs the whole evaluation
+  (avg + LA19/ITW/DF10, VI zero-shot for both models, ITW full / DF all shards / LA21, ablation grid, layer study).

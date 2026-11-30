@@ -1,0 +1,104 @@
+{
+ "released": {
+  "eer_fleurs_bona_vs_vi_tts": {
+   "eer": 4.899,
+   "thr": 1.1187,
+   "n_bona": 347,
+   "n_spoof": 1388
+  },
+  "eer_vivos_bona_vs_vi_tts": {
+   "eer": 4.884,
+   "thr": 1.1458,
+   "n_bona": 760,
+   "n_spoof": 1388
+  },
+  "eer_vsasv_bona_vs_vi_tts": {
+   "eer": 27.233,
+   "thr": -3.7373,
+   "n_bona": 3000,
+   "n_spoof": 1388
+  },
+  "eer_itw": {
+   "eer": 8.249,
+   "thr": -6.1504,
+   "n_bona": 1260,
+   "n_spoof": 740
+  },
+  "mean_log_odds": {
+   "vi_tts_spoof": -4.887,
+   "fleurs_bona": 9.769,
+   "vivos_bona": 9.988,
+   "vsasv_bona": 1.479,
+   "itw_bona": 2.388,
+   "itw_spoof": -6.918
+  }
+ },
+ "V0_s2": {
+  "eer_fleurs_bona_vs_vi_tts": {
+   "eer": 8.934,
+   "thr": 1.8657,
+   "n_bona": 347,
+   "n_spoof": 1388
+  },
+  "eer_vivos_bona_vs_vi_tts": {
+   "eer": 4.986,
+   "thr": 2.1118,
+   "n_bona": 760,
+   "n_spoof": 1388
+  },
+  "eer_vsasv_bona_vs_vi_tts": {
+   "eer": 3.099,
+   "thr": 2.3086,
+   "n_bona": 3000,
+   "n_spoof": 1388
+  },
+  "eer_itw": {
+   "eer": 9.492,
+   "thr": 2.0415,
+   "n_bona": 1260,
+   "n_spoof": 740
+  },
+  "mean_log_odds": {
+   "vi_tts_spoof": -2.418,
+   "fleurs_bona": 2.69,
+   "vivos_bona": 3.628,
+   "vsasv_bona": 4.507,
+   "itw_bona": 3.613,
+   "itw_spoof": -8.751
+  }
+ },
+ "V3_s0_a1": {
+  "eer_fleurs_bona_vs_vi_tts": {
+   "eer": 0.0,
+   "thr": 1.1567,
+   "n_bona": 347,
+   "n_spoof": 1388
+  },
+  "eer_vivos_bona_vs_vi_tts": {
+   "eer": 0.276,
+   "thr": 0.8335,
+   "n_bona": 760,
+   "n_spoof": 1388
+  },
+  "eer_vsasv_bona_vs_vi_tts": {
+   "eer": 0.294,
+   "thr": 0.8251,
+   "n_bona": 3000,
+   "n_spoof": 1388
+  },
+  "eer_itw": {
+   "eer": 12.299,
+   "thr": 1.9282,
+   "n_bona": 1260,
+   "n_spoof": 740
+  },
+  "mean_log_odds": {
+   "vi_tts_spoof": -13.648,
+   "fleurs_bona": 3.567,
+   "vivos_bona": 3.198,
+   "vsasv_bona": 4.202,
+   "itw_bona": 3.08,
+   "itw_spoof": -8.518
+  }
+ }
+}

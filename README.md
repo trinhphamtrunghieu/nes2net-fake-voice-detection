@@ -63,11 +63,13 @@ score = m(wave_4s_16k[None])[:, 1]     # cao hơn = bona fide
 | `smoke` | tập con rất nhỏ của mọi phần, chỉ để kiểm tra pipeline | ~30 phút |
 | `default` | A (checkpoint chính thức trên tập con) + C (ablation) + C2 (chọn layer) | ~3–4 giờ |
 | `full_eval` | A trên toàn bộ LA19 / ITW / 2021 LA / 2021 DF + C + C2 | ~6–8 giờ |
+| `vi_zeroshot` | checkpoint chính thức, zero-shot trên tập thử tiếng Việt (FLEURS vi so với cùng câu do MMS-TTS đọc) + đối chứng tiếng Anh | ~30–45 phút |
+| `diag_data` | kiểm tra dữ liệu train (nhãn, thống kê audio theo split/lớp, EER checkpoint chính thức trên train/dev/test) | ~15 phút |
 | `paper_train` | B: train đúng công thức paper, resume qua nhiều phiên | ~80–100 giờ |
 
 3. Ghi đè bất kỳ tham số nào qua `OVERRIDES`, ví dụ `{'B': {'lr': 2e-6}, 'run': {'L': False}}`.
    Cấu hình đầy đủ nằm ở `nes2net/presets.py`; chỉ `time_budget_h` thay đổi theo nền tảng.
-4. **Train nhiều phiên:** chạy lại notebook với cùng preset là train tiếp từ `WORK/runB/last_state.pth`. Với các lần
+4. **Train nhiều phiên:** chạy lại notebook với cùng preset là train tiếp từ `WORK/runB2/last_state.pth`. Với các lần
    train dài, đặt `REPO_REF` thành một commit cố định để code không đổi giữa các phiên.
 
 **Sửa code:** chỉ sửa trong `nes2net/` rồi push. Notebook clone repo lúc chạy nên không cần sửa notebook, trừ khi bạn

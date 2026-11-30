@@ -72,7 +72,7 @@ def test_resume_and_prune(tmp_path):
     # 1) stop mid-epoch through the time budget -> state saved with step > 0
     h = engine.train(_tiny_model(), items, items, out, epochs=3, time_budget_h=1e-9, **kw)
     st = torch.load(os.path.join(out, 'last_state.pth'), weights_only=False)
-    assert h == [] and st['epoch'] == 1 and st['step'] == 1
+    assert h == [] and st['epoch'] == 1 and st['step'] == 1 and 'shuffle_seed' in st
     # 2) resume: finishes epoch 1 (remaining steps) then epochs 2-3
     h = engine.train(_tiny_model(), items, items, out, epochs=3, **kw)
     assert [x['epoch'] for x in h] == [1, 2, 3]
@@ -111,3 +111,69 @@ def test_full_eval_shardwise(tmp_path, monkeypatch):
     res2 = full_eval.score_hfbench_full(m, 'X/Fake', out, device='cpu', bs=4, workers=0,
                                         shard_dir=str(tmp_path / 'sh'))      # resumable: nothing rescored
     assert res2['all_trials']['n'] == 16
+
+
+def test_epoch_sampler_exact_resume():
+    from torch.utils.data import DataLoader
+    s = engine.EpochSampler(23, seed=7)
+    full = s.order(3)
+    assert sorted(full) == list(range(23)) and full == engine.EpochSampler(23, 7).order(3)
+    assert full != s.order(4)                                     # reshuffled every epoch
+    s.set_epoch(3, skip=8)                                        # resumed after 2 batches of 4
+    assert list(s) == full[8:] and len(s) == 15
+    # through a DataLoader with drop_last: the resumed batches are exactly the remaining ones
+    dl = DataLoader(list(range(23)), batch_size=4, sampler=s, drop_last=True)
+    got = [i for b in dl for i in b.tolist()]
+    assert got == full[8:8 + 12]
+    s.set_epoch(4)
+    assert list(s) == s.order(4)
+
+
+def test_recalibrate_bn_exact_and_restores(tmp_path):
+    """recalibrate_bn: running stats = exact average over the batches, momentum/mode restored,
+    weights untouched, eval output independent of what the momentum stats were before."""
+    from nes2net.data import Item
+    items = [Item(f'k{i}', _wav_bytes(8000 + 500 * i, i), i % 2) for i in range(12)]
+
+    class Net(torch.nn.Module):
+        def __init__(self):
+            super().__init__()
+            self.bn = torch.nn.BatchNorm1d(1); self.drop = torch.nn.Dropout(0.5)
+
+        def forward(self, x):
+            return self.drop(self.bn(x[:, None, :400]))[:, 0, :2]
+
+    torch.manual_seed(0)
+    m = Net(); m.train()
+    m.bn.running_mean.fill_(5.0); m.bn.running_var.fill_(9.0)
+    w = m.bn.weight.clone()
+    n = engine.recalibrate_bn(m, items, n_batches=3, bs=4, algo=0, seed=1, device='cpu', amp=False, workers=0)
+    assert n == 3 and m.training and m.bn.momentum == 0.1 and torch.equal(m.bn.weight, w)
+    g = torch.Generator(); g.manual_seed(1)
+    idx = torch.randperm(len(items), generator=g)[:12].tolist()
+    ds = WaveDataset([items[i] for i in idx])
+    xs = torch.stack([ds[i][0][:400] for i in range(12)]).view(3, 4, 400)
+    means = xs.mean(dim=(1, 2)); vars_ = torch.stack([b.var(unbiased=True) for b in xs.view(3, -1)])
+    assert torch.allclose(m.bn.running_mean, means.mean().view(1), atol=1e-6)
+    assert torch.allclose(m.bn.running_var, vars_.mean().view(1), atol=1e-6)
+    a = m.bn.running_mean.clone()
+    m.bn.running_mean.fill_(-3.0)
+    engine.recalibrate_bn(m, items, n_batches=3, bs=4, algo=0, seed=1, device='cpu', amp=False, workers=0)
+    assert torch.allclose(m.bn.running_mean, a)                       # deterministic, prior stats irrelevant
+    assert engine.recalibrate_bn(torch.nn.Linear(2, 2), items, 3, 4, device='cpu', workers=0) == 0
+
+
+def test_official_model_loads_local_trained_ckpt(tmp_path, monkeypatch):
+    """ckpt.path -> parts A / A_full / VI score OUR checkpoint (plain state_dict or last_state)."""
+    from types import SimpleNamespace
+    from nes2net import run, model as M
+    m = _tiny_model()
+    torch.save({'model': m.state_dict(), 'epoch': 3}, tmp_path / 'last_state.pth')
+    torch.save(m.state_dict(), tmp_path / 'avg.pth')
+    monkeypatch.setattr(M, 'SSLNes2Net', lambda **kw: _tiny_model())
+    env = SimpleNamespace(work=str(tmp_path), device='cpu')
+    for f in ('avg.pth', 'last_state.pth'):
+        got = run._official_model({'ckpt': {'path': f}, 'B': {'backend': 'nes2net_x'}}, env)
+        assert not got.training
+        for k, v in m.state_dict().items():
+            assert torch.equal(got.state_dict()[k], v), k

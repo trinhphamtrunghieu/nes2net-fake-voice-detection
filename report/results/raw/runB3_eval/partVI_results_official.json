@@ -1,0 +1,70 @@
+{
+ "vi (FLEURS vs MMS-TTS) | raw | 4s": {
+  "n": 694,
+  "eer": 7.204610951008646,
+  "minDCF": 0.3285302593659942,
+  "eer_bona_male": 7.204610951008646,
+  "score_mean_bona": 5.59398983122636,
+  "score_mean_spoof": -1.5224350811081593
+ },
+ "vi (FLEURS vs MMS-TTS) | raw | full utt": {
+  "n": 694,
+  "eer": 14.121037463976945,
+  "minDCF": 0.3804034582132565,
+  "eer_bona_male": 14.121037463976945,
+  "score_mean_bona": 3.5593340431235365,
+  "score_mean_spoof": -2.724022593209654
+ },
+ "vi (FLEURS vs MMS-TTS) | norm | 4s": {
+  "n": 694,
+  "eer": 4.322766570605188,
+  "minDCF": 0.4034582132564842,
+  "eer_bona_male": 4.322766570605188,
+  "score_mean_bona": 6.223294744574027,
+  "score_mean_spoof": -1.8364193611254953
+ },
+ "vi (FLEURS vs MMS-TTS) | norm | full utt": {
+  "n": 694,
+  "eer": 8.357348703170029,
+  "minDCF": 0.19020172910662825,
+  "eer_bona_male": 8.357348703170029,
+  "score_mean_bona": 4.967575161189099,
+  "score_mean_spoof": -3.058883271231088
+ },
+ "en control (FLEURS vs MMS-TTS) | raw | 4s": {
+  "n": 700,
+  "eer": 19.142857142857142,
+  "minDCF": 0.8257142857142857,
+  "eer_bona_male": 13.55005624296963,
+  "eer_bona_female": 21.476617552850737,
+  "score_mean_bona": 4.374041399274554,
+  "score_mean_spoof": 0.5578003801618303
+ },
+ "en control (FLEURS vs MMS-TTS) | raw | full utt": {
+  "n": 700,
+  "eer": 20.857142857142858,
+  "minDCF": 0.8257142857142857,
+  "eer_bona_male": 17.37570303712036,
+  "eer_bona_female": 22.35361947469571,
+  "score_mean_bona": 3.3822462681361607,
+  "score_mean_spoof": -1.1827355521065848
+ },
+ "en control (FLEURS vs MMS-TTS) | norm | 4s": {
+  "n": 700,
+  "eer": 9.428571428571429,
+  "minDCF": 0.4257142857142857,
+  "eer_bona_male": 8.759280089988751,
+  "eer_bona_female": 9.422805893657912,
+  "score_mean_bona": 5.675345938546317,
+  "score_mean_spoof": -1.1909968784877232
+ },
+ "en control (FLEURS vs MMS-TTS) | norm | full utt": {
+  "n": 700,
+  "eer": 9.142857142857142,
+  "minDCF": 0.2857142857142857,
+  "eer_bona_male": 14.908886389201351,
+  "eer_bona_female": 5.40486867392697,
+  "score_mean_bona": 5.184903041294643,
+  "score_mean_spoof": -2.4773076847621374
+ }
+}
